@@ -2,7 +2,12 @@ import type { NextConfig } from "next"
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { join } from "node:path"
-import { comingSoon, offSite, showComingSoon } from "./lib/coming-soon"
+import {
+  comingSoon,
+  isOffSite,
+  offSitePages,
+  showComingSoon,
+} from "./lib/coming-soon"
 
 // Read rather than imported: Next.js loads this file as CommonJS or, on
 // Node's own TypeScript support, as ESM, and JSON imports differ between them.
@@ -84,8 +89,9 @@ const nextConfig: NextConfig = {
       // on the index.
       ...catalog.items
         .filter(
-          ({ name }) =>
-            offSite.has(name) || (!showComingSoon && comingSoon.has(name))
+          (item) =>
+            !item.categories?.includes("utility") &&
+            (isOffSite(item) || (!showComingSoon && comingSoon.has(item.name)))
         )
         .map(({ name, categories }) => {
           const section = categories?.includes("helper")
@@ -93,10 +99,16 @@ const nextConfig: NextConfig = {
             : "/docs/components"
           return {
             source: `${section}/${name}`,
-            destination: section,
+            destination: offSitePages[section] ?? section,
             permanent: false,
           }
         }),
+      // Sections off the site with their items.
+      ...Object.entries(offSitePages).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: false,
+      })),
       // Charts open on their first type, as on shadcn/ui.
       { source: "/charts", destination: "/charts/area", permanent: false },
       // Themes live in Create, as on shadcn/ui.

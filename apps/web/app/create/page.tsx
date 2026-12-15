@@ -5,9 +5,10 @@ import {
   aiItems,
   componentGroups,
   docsMetadata,
-  helperItems,
+  listedHelpers,
   registryItems,
   shadcn,
+  listedUtilities,
 } from "@/lib/registry"
 import { site } from "@/lib/site"
 
@@ -26,9 +27,16 @@ const groups: CreateGroup[] = [
     items: pick(registryItems.filter((item) => item.group === id)),
   })),
   { title: "AI Elements", items: pick(aiItems) },
-  { title: "Helpers", items: pick(helperItems) },
-  { title: "Utilities", items: [{ name: "utilities", title: "Utilities" }] },
-]
+  { title: "Helpers", items: pick(listedHelpers) },
+  ...(listedUtilities.length
+    ? [
+        {
+          title: "Utilities",
+          items: [{ name: "utilities", title: "Utilities" }],
+        },
+      ]
+    : []),
+].filter(({ items }) => items.length > 0)
 
 // A workspace rather than a page, as on shadcn/ui: no footer.
 export default function Page() {

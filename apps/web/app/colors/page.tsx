@@ -74,15 +74,6 @@ export default async function Page() {
           >
             Create
           </Link>
-          <Link
-            href="/docs/utilities/severity"
-            className={cn(
-              buttonVariants({ size: "sm", variant: "secondary" }),
-              "h-[35px] px-4"
-            )}
-          >
-            Severity colours
-          </Link>
         </PageHeader>
         <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12 px-4 pb-16 lg:px-8">
           {vars && (
