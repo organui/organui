@@ -3,7 +3,16 @@ import { expect, test } from "@playwright/test"
 import { readFile } from "node:fs/promises"
 import { registrySchema, registryItemSchema } from "shadcn/schema"
 import { heartModel } from "@workspace/registry/heart"
-import { comingSoon, offSite } from "../../../../apps/web/lib/coming-soon.js"
+import {
+  comingSoon,
+  isOffSite,
+  offSite,
+  offSitePages,
+} from "../../../../apps/web/lib/coming-soon.js"
+
+// Whether a whole category is off the site, such as the conditions.
+const categoryOffSite = (category: string) =>
+  isOffSite({ name: "", categories: [category] })
 import { fixtureGlb } from "../../scripts/fixture-glb.js"
 import { dicomFile } from "../../../registry/tests/fixture-dicom.js"
 
@@ -234,7 +243,8 @@ test("guides and the component index pass an accessibility scan without overflow
     ["/docs/utilities", "Utilities"],
     ["/docs/helpers", "Helpers"],
     ["/docs/ai-elements", "AI Elements"],
-  ] as const) {
+  ] as const satisfies [string, string][]) {
+    if (path in offSitePages) continue
     await page.goto(path)
     await expect(
       page.getByRole("heading", { name: title, level: 1 })
@@ -300,7 +310,7 @@ test("component index lists every component inside the docs layout", async ({
       !categories?.includes("helper") &&
       !categories?.includes("ai") &&
       !comingSoon.has(name) &&
-      !offSite.has(name)
+      !isOffSite({ name, categories })
   )
   const organs = components.filter(({ categories }) =>
     categories?.includes("organ")
@@ -325,7 +335,7 @@ test("component index lists every component inside the docs layout", async ({
   ).toHaveAttribute("href", "/docs/components/organs")
   await expect(
     index.getByRole("link", { name: "Conditions", exact: true })
-  ).toHaveAttribute("href", "/docs/components/conditions")
+  ).toHaveCount(categoryOffSite("condition") ? 0 : 1)
   const titles = await index.getByRole("link").allTextContents()
   expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)))
   const pages = await Promise.all(
@@ -343,9 +353,11 @@ test("component index lists every component inside the docs layout", async ({
     await menu.press("Enter")
     await expect(menu).toHaveAttribute("aria-expanded", "true")
   }
+  // The sidebar lists the component groups, not the index, which is in the
+  // header.
   await expect(
     docs.getByRole("link", { name: "Components", exact: true })
-  ).toHaveAttribute("aria-current", "page")
+  ).toHaveCount(0)
   // The sidebar lists every component, the organs among them; the conditions
   // are browsed in their gallery.
   const conditions = components.filter(({ categories }) =>
@@ -355,16 +367,10 @@ test("component index lists every component inside the docs layout", async ({
     await expect(
       docs.getByRole("link", { name: item.title ?? item.name, exact: true })
     ).toHaveCount(conditions.includes(item) ? 0 : 1)
+  // The conditions are off the site, gallery included.
   await expect(
     docs.getByRole("link", { name: "Conditions", exact: true })
-  ).toHaveAttribute("href", "/docs/components/conditions")
-  if (narrow) {
-    // Tapping the current page still closes the menu.
-    await docs.getByRole("link", { name: "Components", exact: true }).click()
-    await expect(docs).toBeHidden()
-    await expect(menu).toHaveAttribute("aria-expanded", "false")
-    await menu.click()
-  }
+  ).toHaveCount(0)
   await docs.getByRole("link", { name: "Anatomy tree" }).click()
   await expect(page).toHaveURL(/\/docs\/components\/anatomy-tree$/)
   await expect(
@@ -386,18 +392,20 @@ test("component index lists every component inside the docs layout", async ({
   await expect(
     docs.getByRole("link", { name: organ!.title ?? organ!.name, exact: true })
   ).toHaveAttribute("aria-current", "page")
-  // A condition's page is under Conditions, which the sidebar lists instead.
-  await page.goto(`/docs/components/${conditions[0]!.name}`)
-  if (narrow) await menu.click()
-  await expect(
-    docs.getByRole("link", { name: "Conditions", exact: true })
-  ).toHaveAttribute("aria-current", "page")
+  if (narrow) {
+    // Tapping the current page still closes the menu.
+    await docs
+      .getByRole("link", { name: organ!.title ?? organ!.name, exact: true })
+      .click()
+    await expect(docs).toBeHidden()
+    await expect(menu).toHaveAttribute("aria-expanded", "false")
+  }
   expect(errors).toEqual([])
 })
 
-// Items still being designed are listed in the sidebar without a link and
-// left out of the index; an installed item's docs link lands on its index.
-test("coming soon items are listed but not linked", async ({
+// Items still being designed are left out of the sidebar and the index
+// outside next dev; an installed item's docs link lands on its index.
+test("coming soon items are left out and redirect", async ({
   page,
   request,
 }) => {
@@ -419,14 +427,15 @@ test("coming soon items are listed but not linked", async ({
     expect(response.status()).toBe(307)
     expect(
       new URL(response.headers().location!, "http://localhost").pathname
-    ).toBe(section)
+    ).toBe(offSitePages[section] ?? section)
   }
   await page.goto("/docs/components")
   // On a phone the sidebar is in the menu.
   if ((page.viewportSize()?.width ?? 0) < 768)
     await page.getByRole("button", { name: "Menu", exact: true }).click()
   const sidebar = page.getByRole("navigation", { name: "Documentation" })
-  await expect(sidebar.getByText("Patient banner")).toContainText("Soon")
+  await expect(sidebar.getByText("Patient banner")).toHaveCount(0)
+  await expect(sidebar.getByText("Soon")).toHaveCount(0)
   for (const { name, section } of sections)
     await expect(page.locator(`a[href="${section}/${name}"]`)).toHaveCount(0)
 })
@@ -473,12 +482,11 @@ test("the header links each section and searches the whole site", async ({
   const main = page.getByRole("navigation", { name: "Main" })
   if (narrow)
     await page.getByRole("button", { name: "Menu", exact: true }).click()
+  // Create and the unlisted sections are left out of the header.
   await expect(main.getByRole("link")).toHaveText([
     "Docs",
     "Components",
     "Organs",
-    "Charts",
-    "Create",
   ])
   await main.getByRole("link", { name: "Organs", exact: true }).click()
   await expect(page).toHaveURL(/\/docs\/components\/organs$/)
@@ -514,10 +522,11 @@ test("the header links each section and searches the whole site", async ({
   ).toBeVisible()
   await input.fill("licen")
   await expect(dialog.getByRole("option", { name: /Licences/ })).toBeVisible()
+  // Blocks and the unlisted pages are left out.
   await input.fill("explorer 02")
-  await expect(
-    dialog.getByRole("option", { name: /Explorer 02/ })
-  ).toBeVisible()
+  await expect(dialog.getByRole("option", { name: /Explorer 02/ })).toHaveCount(
+    0
+  )
   await input.fill("medication")
   await dialog.getByRole("option", { name: /^Medication schedule/ }).click()
   await expect(page).toHaveURL(/\/docs\/components\/medication-schedule$/)
@@ -552,7 +561,10 @@ test("the organs gallery shows every organ as a picture and a link", async ({
   page.on("pageerror", (error) => errors.push(error.message))
   const organs = registrySchema
     .parse(await (await request.get("/r/registry.json")).json())
-    .items.filter(({ categories }) => categories?.includes("organ"))
+    .items.filter(
+      ({ categories, name }) =>
+        categories?.includes("organ") && !isOffSite({ name, categories })
+    )
   await page.goto("/docs/components/organs")
   await expect(
     page.getByRole("heading", { name: "Organs", level: 1 })
@@ -605,6 +617,7 @@ test("the conditions gallery shows every condition and filters by body system", 
   page,
   request,
 }, info) => {
+  test.skip(categoryOffSite("condition"), "The conditions are off the site")
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   const items = registrySchema.parse(
@@ -685,6 +698,7 @@ test("the conditions gallery shows every condition and filters by body system", 
 test("a condition's timeline moves the model and panel through its course", async ({
   page,
 }) => {
+  test.skip(categoryOffSite("condition"), "The conditions are off the site")
   await page.goto("/docs/components/myocardial-infarction")
   const demo = page.locator('[data-example="myocardial-infarction-demo"]')
   const course = demo.getByRole("list", { name: "Course" })
@@ -961,6 +975,7 @@ test("a public organ component loads its attributed hosted model", async ({
   page,
   request,
 }, info) => {
+  test.skip(offSite.has("breast"), "Breast is off the site")
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("console", (message) => {
@@ -1160,7 +1175,11 @@ test("tree, sequence field and option groups remain usable in dark mode", async 
     "dna-helix",
     "ecg-trace",
     "vital-signs",
-  ].filter((name) => !comingSoon.has(name))) {
+  ].filter(
+    (name) =>
+      !comingSoon.has(name) &&
+      !(name === "dna-helix" && categoryOffSite("molecular"))
+  )) {
     await page.goto(`/docs/components/${name}`)
     await expect(page.locator("html")).toHaveClass(/dark/)
     if (name === "anatomy-tree") {
@@ -1414,6 +1433,10 @@ test("helper and utility pages show a working example and pass an accessibility 
   page,
   request,
 }) => {
+  test.skip(
+    categoryOffSite("helper") && categoryOffSite("utility"),
+    "Helpers and utilities are off the site"
+  )
   // An accessibility scan per page; the list grows with every helper.
   test.setTimeout(90_000)
   const errors: string[] = []

@@ -1,17 +1,17 @@
 import {
-  componentGroups,
+  shownGroups,
   componentsIndex,
   guides,
   installationGuides,
   mainNav,
-  registryBlocks,
   registryItems,
   utilitiesIndex,
-  utilityItems,
+  listedUtilities,
   helpersIndex,
-  helperItems,
+  listedHelpers,
   aiIndex,
-  aiItems,
+  aiListed,
+  listedAi,
 } from "@/lib/registry"
 
 export type SearchEntry = {
@@ -29,10 +29,7 @@ export type SearchGroup = { heading: string; entries: SearchEntry[] }
 export const searchIndex: SearchGroup[] = [
   {
     heading: "Pages",
-    entries: [
-      ...mainNav.map(({ title, href }) => ({ title, href })),
-      { title: "Colours", href: "/colors" },
-    ],
+    entries: [...mainNav.map(({ title, href }) => ({ title, href }))],
   },
   {
     heading: "Docs",
@@ -40,12 +37,12 @@ export const searchIndex: SearchGroup[] = [
       ...guides,
       ...installationGuides,
       componentsIndex,
-      aiIndex,
-      helpersIndex,
-      utilitiesIndex,
+      ...(aiListed ? [aiIndex] : []),
+      ...(listedHelpers.length ? [helpersIndex] : []),
+      ...(listedUtilities.length ? [utilitiesIndex] : []),
     ],
   },
-  ...componentGroups.map(({ id, title }) => ({
+  ...shownGroups.map(({ id, title }) => ({
     heading: title,
     entries: registryItems
       .filter((item) => item.group === id)
@@ -58,7 +55,7 @@ export const searchIndex: SearchGroup[] = [
   })),
   {
     heading: "AI Elements",
-    entries: aiItems.map(({ title, href, description, install }) => ({
+    entries: listedAi.map(({ title, href, description, install }) => ({
       title,
       href,
       description,
@@ -67,7 +64,7 @@ export const searchIndex: SearchGroup[] = [
   },
   {
     heading: "Helpers",
-    entries: helperItems.map(({ title, href, description, install }) => ({
+    entries: listedHelpers.map(({ title, href, description, install }) => ({
       title,
       href,
       description,
@@ -76,20 +73,11 @@ export const searchIndex: SearchGroup[] = [
   },
   {
     heading: "Utilities",
-    entries: utilityItems.map(({ title, href, description, install }) => ({
+    entries: listedUtilities.map(({ title, href, description, install }) => ({
       title,
       href,
       description,
       install,
     })),
   },
-  {
-    heading: "Blocks",
-    entries: registryBlocks.map(({ title, href, description, install }) => ({
-      title,
-      href,
-      description,
-      install,
-    })),
-  },
-]
+].filter(({ entries }) => entries.length > 0)
