@@ -10,7 +10,8 @@ import {
   helpersIndex,
   listedHelpers,
   aiIndex,
-  aiItems,
+  aiListed,
+  listedAi,
 } from "@/lib/registry"
 
 export type SearchEntry = {
@@ -36,7 +37,7 @@ export const searchIndex: SearchGroup[] = [
       ...guides,
       ...installationGuides,
       componentsIndex,
-      aiIndex,
+      ...(aiListed ? [aiIndex] : []),
       ...(listedHelpers.length ? [helpersIndex] : []),
       ...(listedUtilities.length ? [utilitiesIndex] : []),
     ],
@@ -54,7 +55,7 @@ export const searchIndex: SearchGroup[] = [
   })),
   {
     heading: "AI Elements",
-    entries: aiItems.map(({ title, href, description, install }) => ({
+    entries: listedAi.map(({ title, href, description, install }) => ({
       title,
       href,
       description,

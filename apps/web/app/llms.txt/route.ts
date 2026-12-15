@@ -11,7 +11,8 @@ import {
   helpersIndex,
   listedHelpers,
   aiIndex,
-  aiItems,
+  aiListed,
+  listedAi,
 } from "@/lib/registry"
 import { site } from "@/lib/site"
 
@@ -51,11 +52,17 @@ export function GET() {
         .filter((item) => item.group === id)
         .map((item) => entry(item.title, item.href, item.description)),
     ]),
-    [
-      `## ${aiIndex.title}`,
-      entry(aiIndex.title, aiIndex.href, aiIndex.description),
-      ...aiItems.map((item) => entry(item.title, item.href, item.description)),
-    ],
+    ...(aiListed
+      ? [
+          [
+            `## ${aiIndex.title}`,
+            entry(aiIndex.title, aiIndex.href, aiIndex.description),
+            ...listedAi.map((item) =>
+              entry(item.title, item.href, item.description)
+            ),
+          ],
+        ]
+      : []),
     ...(listedHelpers.length
       ? [
           [

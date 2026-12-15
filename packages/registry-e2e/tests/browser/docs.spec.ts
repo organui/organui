@@ -482,11 +482,11 @@ test("the header links each section and searches the whole site", async ({
   const main = page.getByRole("navigation", { name: "Main" })
   if (narrow)
     await page.getByRole("button", { name: "Menu", exact: true }).click()
+  // Create and the unlisted sections are left out of the header.
   await expect(main.getByRole("link")).toHaveText([
     "Docs",
     "Components",
     "Organs",
-    "Create",
   ])
   await main.getByRole("link", { name: "Organs", exact: true }).click()
   await expect(page).toHaveURL(/\/docs\/components\/organs$/)

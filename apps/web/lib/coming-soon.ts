@@ -74,4 +74,6 @@ export const unlistedPages: ReadonlySet<string> = new Set([
   "/blocks",
   "/colors",
   "/charts",
+  "/create",
+  "/docs/ai-elements",
 ])

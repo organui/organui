@@ -365,6 +365,10 @@ export const componentsIndex: NavLink & { description: string } = {
   description: "Every OrganUI component, grouped by category.",
 }
 
+// The AI Elements the site lists: none while their section is unlisted.
+export const aiListed = !unlistedPages.has("/docs/ai-elements")
+export const listedAi = aiListed ? aiItems : []
+
 export const aiIndex: NavLink & { description: string } = {
   title: "AI Elements",
   href: "/docs/ai-elements",
@@ -413,7 +417,7 @@ export const mainNav: NavLink[] = [
   // Blocks need additional work.
   // { title: "Blocks", href: "/blocks" },
   { title: "Create", href: "/create" },
-]
+].filter(({ href }) => !unlistedPages.has(href))
 
 // Pages added in the latest release, marked with a dot in the sidebar.
 export const pagesNew: string[] = [
@@ -440,7 +444,7 @@ export const docsNav: DocsNavSection[] = [
         ? [
             {
               title: aiIndex.title,
-              items: aiItems.map(({ title, href }) => ({ title, href })),
+              items: listedAi.map(({ title, href }) => ({ title, href })),
             },
             {
               title: helpersIndex.title,
@@ -498,8 +502,8 @@ export const pageOrder: NavLink[] = [
     ...(name === conditions[0]?.name ? [conditionsPage] : []),
     { title, href },
   ]),
-  aiIndex,
-  ...aiItems.map(({ title, href }) => ({ title, href })),
+  ...(aiListed ? [aiIndex] : []),
+  ...listedAi.map(({ title, href }) => ({ title, href })),
   ...(listedHelpers.length ? [helpersIndex] : []),
   ...listedHelpers.map(({ title, href }) => ({ title, href })),
   ...(listedUtilities.length ? [utilitiesIndex] : []),

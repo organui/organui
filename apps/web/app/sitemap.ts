@@ -10,7 +10,8 @@ import {
   helpersIndex,
   listedHelpers,
   aiIndex,
-  aiItems,
+  aiListed,
+  listedAi,
 } from "@/lib/registry"
 import { site } from "@/lib/site"
 
@@ -23,10 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...installationGuides.map((guide) => guide.href),
     componentsIndex.href,
     organsPage.href,
-    "/create",
     ...registryItems.map((item) => item.href),
-    aiIndex.href,
-    ...aiItems.map((item) => item.href),
+    ...(aiListed ? [aiIndex.href] : []),
+    ...listedAi.map((item) => item.href),
     ...(listedHelpers.length ? [helpersIndex.href] : []),
     ...listedHelpers.map((item) => item.href),
     ...(listedUtilities.length ? [utilitiesIndex.href] : []),
