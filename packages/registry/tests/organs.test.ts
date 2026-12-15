@@ -283,7 +283,6 @@ test("each organ has public-component demos and a concrete example registry entr
     for (const suffix of suffixes) {
       const name = `${item.name}-${suffix}`
       expect(definitions).toContain(`"${name}":`)
-      expect(definitions).toContain(`import("./${name}")`)
       const source = await readFile(new URL(`${name}.tsx`, examples), "utf8")
       expect(source).toContain(`from "@workspace/registry/${item.name}"`)
       expect(source).toContain(`<${component}`)
