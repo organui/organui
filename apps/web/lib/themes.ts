@@ -12,7 +12,7 @@ export type Theme = {
 
 // shadcn's base colours, which set every token, then its accent themes,
 // which set primary, secondary and chart tokens over a base colour.
-export const themes: Theme[] = [
+const themes: Theme[] = [
   {
     name: "neutral",
     title: "Neutral",
