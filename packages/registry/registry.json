@@ -945,7 +945,7 @@
       "name": "tongue",
       "type": "registry:component",
       "title": "Tongue",
-      "description": "The tongue from the OrganUI tongue explorer: 13 selectable structures and 3 named views. Model licensed CC BY-SA 2.1 JP.",
+      "description": "The tongue from the OrganUI tongue explorer: 13 selectable structures and 4 named views. Model licensed CC BY-SA 2.1 JP.",
       "registryDependencies": ["@organui/organ-viewer"],
       "categories": ["organ", "digestive"],
       "files": [
