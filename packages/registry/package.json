@@ -125,10 +125,10 @@
     "test": "bun test tests"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.0",
-    "recharts": "3.10.1",
+    "cn": "^0.5.2",
+    "recharts": "3.11.3",
     "three": "^0.188.0"
   },
   "peerDependencies": {
@@ -136,19 +136,19 @@
     "react-dom": "^19"
   },
   "devDependencies": {
-    "@hugeicons/core-free-icons": "^4.3.5",
+    "@hugeicons/core-free-icons": "^4.5.1",
     "@phosphor-icons/react": "^2.1.10",
     "@remixicon/react": "^4.9.0",
-    "@tabler/icons-react": "^3.49.0",
-    "@types/bun": "1.4.3",
-    "@types/react": "^19.3.0",
+    "@tabler/icons-react": "^3.61.0",
+    "@types/bun": "1.5.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.5",
-    "lucide-react": "1.47.0",
-    "radix-ui": "1.4.3",
+    "lucide-react": "1.94.0",
+    "radix-ui": "1.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "4.24.1",
