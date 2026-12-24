@@ -129,7 +129,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.0",
     "recharts": "3.10.1",
-    "three": "^0.186.1"
+    "three": "^0.187.0"
   },
   "peerDependencies": {
     "react": "^19",
@@ -143,7 +143,7 @@
     "@types/bun": "1.4.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.186.0",
+    "@types/three": "^0.187.0",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.5",
