@@ -15,16 +15,32 @@ export const esophagusModel: OrganModel = {
     {
       name: "Anterior",
       direction: [0, 0, 1],
+      structureIds: ["esophagus", "stomach", "trachea", "thyroid-gland"],
     },
     {
       name: "Posterior",
       direction: [0, 0, -1],
+      structureIds: ["esophagus", "stomach", "trachea", "thyroid-gland"],
     },
     {
       name: "Left lateral",
       direction: [1, 0, 0],
+      structureIds: ["esophagus", "stomach", "trachea", "thyroid-gland"],
+    },
+    {
+      name: "Behind the heart",
+      direction: [0, 0, 1],
+      structureIds: ["left-atrium", "aortic-arch", "main-bronchi"],
+    },
+    {
+      name: "Gastroesophageal junction",
+      direction: [0, 0, 1],
+      structureIds: ["stomach", "left-gastric-artery", "left-gastric-vein"],
     },
   ],
+  // The heart and the great vessels lie in front of the esophagus, so they
+  // are see-through: the esophagus stays visible all the way down.
+  translucentIds: ["left-atrium", "aortic-arch", "trachea", "main-bronchi"],
   structures: [
     {
       id: "esophagus",

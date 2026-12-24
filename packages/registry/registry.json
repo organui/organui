@@ -465,7 +465,7 @@
       "name": "esophagus",
       "type": "registry:component",
       "title": "Esophagus",
-      "description": "The esophagus from the OrganUI esophagus explorer: 17 selectable structures and 3 named views. Model licensed CC BY-SA 2.1 JP.",
+      "description": "The esophagus from the OrganUI esophagus explorer: 17 selectable structures and 5 named views. Model licensed CC BY-SA 2.1 JP.",
       "registryDependencies": ["@organui/organ-viewer"],
       "categories": ["organ", "digestive"],
       "files": [
