@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const thyroidModel: OrganModel = {
   name: "Thyroid",
-  src: "https://cdn.jsdelivr.net/gh/organui/thyroid-3d@2c5ef5a464cc6bfcb322c7d074dec79543346f86/public/models/thyroid.glb",
-  bytes: 1833032,
+  src: "https://cdn.jsdelivr.net/gh/organui/thyroid-3d@28971893cc3d44464877032867ee199f20d80c48/public/models/thyroid.glb",
+  bytes: 404424,
   defaultView: "Anterior",
   views: [
     {

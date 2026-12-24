@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const kidneysModel: OrganModel = {
   name: "Kidneys",
-  src: "https://cdn.jsdelivr.net/gh/organui/kidneys-3d@880b7c9cdf9f2272eee7741b01ccb34454adb30c/public/models/kidneys.glb",
-  bytes: 380208,
+  src: "https://cdn.jsdelivr.net/gh/organui/kidneys-3d@16a7f84071adcab71fe2aad38cfc47b4c3cb7ff1/public/models/kidneys.glb",
+  bytes: 82692,
   defaultView: "Anterior",
   views: [
     {

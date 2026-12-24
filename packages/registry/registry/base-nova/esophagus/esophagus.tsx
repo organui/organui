@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const esophagusModel: OrganModel = {
   name: "Esophagus",
-  src: "https://cdn.jsdelivr.net/gh/organui/esophagus-3d@ba0fddba344ae586f266586a9a30f3fce10f2aec/public/models/esophagus.glb",
-  bytes: 4001332,
+  src: "https://cdn.jsdelivr.net/gh/organui/esophagus-3d@30f14be0794a698311a82ed5af41446c1defca96/public/models/esophagus.glb",
+  bytes: 761676,
   defaultView: "Anterior",
   views: [
     {
