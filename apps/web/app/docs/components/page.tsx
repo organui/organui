@@ -4,6 +4,7 @@ import { DocsHeading } from "@/components/docs-heading"
 import { DocsPager } from "@/components/docs-pager"
 import {
   componentsIndex,
+  conditions,
   conditionsPage,
   docsMetadata,
   organsPage,
@@ -24,7 +25,9 @@ const links = [
     .filter((item) => !item.organ && !item.condition)
     .map(({ title, href }) => ({ title, href })),
   { title: organsPage.title, href: organsPage.href },
-  { title: conditionsPage.title, href: conditionsPage.href },
+  ...(conditions.length
+    ? [{ title: conditionsPage.title, href: conditionsPage.href }]
+    : []),
 ].sort((a, b) => a.title.localeCompare(b.title))
 
 export default function Page() {
@@ -36,10 +39,6 @@ export default function Page() {
           project first in{" "}
           <Link href="/docs/installation" className="underline">
             Installation
-          </Link>
-          ; for whole layouts, see the{" "}
-          <Link href="/blocks" className="underline">
-            blocks
           </Link>
           .
         </p>
@@ -64,11 +63,7 @@ export default function Page() {
         <a className="underline" href="/r/registry.json">
           /r/registry.json
         </a>
-        , and the{" "}
-        <Link href="/blocks" className="underline">
-          blocks
-        </Link>{" "}
-        combine components into full layouts.
+        .
       </p>
       <DocsPager href={componentsIndex.href} />
     </div>

@@ -13,6 +13,11 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # On 0.x a minor is breaking: the registry items' three ranges, the
+      # packages and a changeset move together by hand. Kept apart so it
+      # doesn't hold back the other updates.
+      three:
+        patterns: ["three", "@types/three"]
       minor-and-patch:
         update-types: [minor, patch]
     ignore:

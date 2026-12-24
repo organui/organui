@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const spleenModel: OrganModel = {
   name: "Spleen",
-  src: "https://cdn.jsdelivr.net/gh/organui/spleen-3d@5059a958d2c39547294d39de8ec296fda3888148/public/models/spleen.glb",
-  bytes: 1695732,
+  src: "https://cdn.jsdelivr.net/gh/organui/spleen-3d@5610ab89f739df6c90539756cacaf3595712ec9b/public/models/spleen.glb",
+  bytes: 311220,
   defaultView: "Posterior",
   views: [
     {

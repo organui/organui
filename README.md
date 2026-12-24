@@ -7,7 +7,7 @@
 <h1 align="center">OrganUI</h1>
 
 <p align="center">
-  The interfaces healthcare deserves.<br />
+  Healthcare &amp; life science UI for humans and agents.<br />
   Open-source components for healthcare and life sciences, installed as source with the shadcn CLI.
 </p>
 
@@ -32,7 +32,7 @@ In a React 19 project set up with shadcn and Tailwind CSS 4, add any item by
 name:
 
 ```bash
-bunx shadcn@4.22.1 add @organui/heart
+bunx shadcn@4.24.1 add @organui/heart
 ```
 
 ```tsx
@@ -63,7 +63,8 @@ OrganUI to `components.json` once, so the CLI fetches the Radix build:
 ```
 
 See [Base UI and Radix](https://organui.com/docs/base-ui) for which items ship
-a copy for each library.
+a copy for each library. shadcn's React Aria and UI SDK styles aren't supported
+yet.
 
 ## What's inside
 

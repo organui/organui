@@ -124,6 +124,21 @@ export default async function Page() {
           at <code>{site.url}/r/styles/radix-nova/&lt;name&gt;.json</code>.
         </p>
       </section>
+      <section id="other-libraries" className="flex scroll-m-24 flex-col gap-4">
+        <DocsHeading id="react-aria-and-ui-sdk">
+          React Aria and UI SDK
+        </DocsHeading>
+        <p>
+          shadcn also offers React Aria (<code>aria-</code> styles) and UI SDK (
+          <code>ui-sdk-</code> styles, in beta). OrganUI doesn&apos;t support
+          them yet: a <code>{"{style}"}</code> address has no build for them,
+          and the Base UI build doesn&apos;t fit their components. React Aria
+          tooltip triggers take no <code>render</code> prop, and UI SDK has no{" "}
+          <code>TooltipProvider</code> and a different select placeholder, so
+          the viewers&apos; toolbars don&apos;t compile there. Items without a
+          toolbar, select or sheet may still install, untested.
+        </p>
+      </section>
       <DocsPager href="/docs/base-ui" />
     </div>
   )

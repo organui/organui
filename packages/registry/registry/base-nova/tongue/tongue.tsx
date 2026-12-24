@@ -4,27 +4,51 @@ import {
   type OrganViewerProps,
 } from "@/components/organ-viewer"
 
+// The nerves climb far above the tongue toward the skull, so the named views
+// frame the tongue, its muscles and the floor of the mouth instead.
+const TONGUE_AND_FLOOR = [
+  "tongue",
+  "genioglossus",
+  "hyoglossus",
+  "geniohyoid",
+  "mylohyoid",
+  "hyoid-bone",
+  "epiglottis",
+  "submandibular-glands",
+  "sublingual-glands",
+]
+
 // Generated from organui/tongue-3d at 38841f8. The GLB stays in that
 // repository under its own licence; see attribution.source.
 export const tongueModel: OrganModel = {
   name: "Tongue",
-  src: "https://cdn.jsdelivr.net/gh/organui/tongue-3d@38841f8ebc82849f56e891b79b2daca9591e0806/public/models/tongue.glb",
-  bytes: 1295752,
+  src: "https://cdn.jsdelivr.net/gh/organui/tongue-3d@c1ffe403e31e6df8050773efcc572d482bc69adf/public/models/tongue.glb",
+  bytes: 275664,
   defaultView: "Left lateral",
   views: [
     {
       name: "Left lateral",
       direction: [1, 0, 0],
+      structureIds: TONGUE_AND_FLOOR,
     },
     {
       name: "Anterior",
       direction: [0, 0, 1],
+      structureIds: TONGUE_AND_FLOOR,
     },
     {
       name: "Superior",
       direction: [0, 1, 0.35],
+      structureIds: TONGUE_AND_FLOOR,
+    },
+    {
+      name: "Nerves and vessels",
+      direction: [1, 0.25, 0.35],
     },
   ],
+  // The salivary glands sit over the side of the tongue, so they are
+  // see-through: the tongue and its muscles show from the side.
+  translucentIds: ["submandibular-glands", "sublingual-glands"],
   structures: [
     {
       id: "tongue",

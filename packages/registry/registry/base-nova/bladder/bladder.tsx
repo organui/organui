@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const bladderModel: OrganModel = {
   name: "Bladder",
-  src: "https://cdn.jsdelivr.net/gh/organui/bladder-3d@36674f5d09ba1c9c58a3f76c944705c23ee91375/public/models/bladder.glb",
-  bytes: 1817148,
+  src: "https://cdn.jsdelivr.net/gh/organui/bladder-3d@8578b8a78d8ff04d1fec3862a54e370ed2335190/public/models/bladder.glb",
+  bytes: 456148,
   defaultView: "Anterior",
   views: [
     {
