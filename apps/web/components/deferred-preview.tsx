@@ -26,7 +26,11 @@ export function DeferredPreview({ children }: { children: ReactNode }) {
       {visible ? (
         children
       ) : (
-        <Skeleton aria-hidden="true" className="h-[28rem] w-full rounded-xl" />
+        <Skeleton
+          aria-hidden="true"
+          data-deferred-preview
+          className="h-[28rem] w-full rounded-xl"
+        />
       )}
     </div>
   )

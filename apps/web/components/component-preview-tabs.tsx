@@ -6,6 +6,14 @@ import * as React from "react"
 import { cn } from "@workspace/ui/lib/utils"
 import { Button } from "@workspace/ui/components/button"
 
+const HydratedContext = React.createContext<() => void>(() => {})
+
+// Called by each example once it has hydrated (see examples/_preview.tsx).
+export function useExampleHydrated() {
+  const markHydrated = React.useContext(HydratedContext)
+  React.useEffect(markHydrated, [markHydrated])
+}
+
 export function ComponentPreviewTabs({
   className,
   previewClassName,
@@ -24,6 +32,8 @@ export function ComponentPreviewTabs({
   sourcePreview?: React.ReactNode
 }) {
   const [isMobileCodeVisible, setIsMobileCodeVisible] = React.useState(false)
+  const [hydrated, setHydrated] = React.useState(false)
+  const markHydrated = React.useCallback(() => setHydrated(true), [])
   const codeRef = React.useRef<HTMLDivElement>(null)
   const toggled = React.useRef(false)
   // After either button, focus what replaced it: the code, or View Code.
@@ -37,6 +47,7 @@ export function ComponentPreviewTabs({
     <div
       data-slot="component-preview"
       data-not-typeset
+      data-hydrated={hydrated || undefined}
       className={cn(
         "group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border",
         className
@@ -51,7 +62,7 @@ export function ComponentPreviewTabs({
             previewClassName
           )}
         >
-          {component}
+          <HydratedContext value={markHydrated}>{component}</HydratedContext>
         </div>
       </div>
       {!hideCode && (
