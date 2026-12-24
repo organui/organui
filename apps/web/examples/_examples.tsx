@@ -22,6 +22,10 @@ export const examples: Record<string, ExampleDefinition> = {
     title: "Condition viewer",
     lazy: true,
   },
+  "organ-tour-demo": {
+    title: "Organ tour",
+    lazy: true,
+  },
   ...Object.fromEntries(
     Object.entries({ ...organExamples, ...conditionExamples }).map(
       ([name, item]) => [name, { ...item, lazy: true }]

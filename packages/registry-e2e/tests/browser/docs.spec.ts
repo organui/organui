@@ -635,6 +635,47 @@ test("the organs gallery shows every organ as a picture and a link", async ({
   expect(errors).toEqual([])
 })
 
+test("the organ tour steps through a chapter and collects what to go over", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/organ-tour")
+  const tour = page.locator('[data-slot="organ-tour"]').first()
+  await expect(tour.getByText("step 1 of 6")).toBeVisible({ timeout: 30_000 })
+  const scale = tour.locator('[data-slot="organ-tour-scale"]')
+  await expect(scale).toHaveText("×2.3 · 12 cm")
+  for (const step of [2, 3, 4, 5]) {
+    await tour.getByRole("button", { name: "Next", exact: true }).click()
+    await expect(tour.getByText(`step ${step} of 6`)).toBeVisible()
+  }
+  await tour.getByRole("button", { name: "Check understanding" }).click()
+  const next = tour.getByRole("button", { name: "Next: Through the lungs" })
+  await expect(next).toBeDisabled()
+  // A wrong answer is final, explained, and offers the chapter again.
+  await tour.getByRole("button", { name: /^To my brain/ }).click()
+  await expect(tour.getByRole("alert")).toContainText("Not quite")
+  await expect(
+    tour.getByRole("button", { name: /^To my lungs/ })
+  ).toHaveAttribute("aria-disabled", "true")
+  await expect(next).toBeEnabled()
+  await next.click()
+  await expect(scale).toHaveText("×1 · 28 cm")
+  await tour.getByRole("button", { name: /^Feeding the heart/ }).click()
+  await expect(
+    tour.getByRole("list", { name: "Chapters" }).getByRole("button", {
+      name: /^Feeding the heart/,
+    })
+  ).toHaveAttribute("aria-current", "step")
+  for (const name of ["Next", "Check understanding"])
+    await tour.getByRole("button", { name, exact: true }).click()
+  await tour
+    .getByRole("button", { name: /^Carry blood to the heart muscle/ })
+    .click()
+  await tour.getByRole("button", { name: "Finish" }).click()
+  await expect(tour.getByText("1 of 4 understood")).toBeVisible()
+  await tour.getByRole("button", { name: "Go over Into the heart" }).click()
+  await expect(tour.getByText("step 1 of 6")).toBeVisible()
+})
+
 test("the conditions gallery shows every condition and filters by body system", async ({
   page,
   request,
