@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test } from "@playwright/test"
+import { expect, test as base } from "@playwright/test"
 import { readFile } from "node:fs/promises"
 import { registrySchema, registryItemSchema } from "shadcn/schema"
 import { heartModel } from "@workspace/registry/heart"
@@ -15,6 +15,28 @@ const categoryOffSite = (category: string) =>
   isOffSite({ name: "", categories: [category] })
 import { fixtureGlb } from "../../scripts/fixture-glb.js"
 import { dicomFile } from "../../../registry/tests/fixture-dicom.js"
+
+// Examples hydrate with their own chunks, after the page. Input before then
+// does nothing, so every visit waits for each example on screen to mark
+// itself hydrated. Deferred previews mount on the client once scrolled to,
+// so there is nothing to race until then.
+const test = base.extend({
+  page: async ({ page }, use) => {
+    const goto = page.goto.bind(page)
+    page.goto = async (url, options) => {
+      const response = await goto(url, options)
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll("[data-example]")].every(
+          (example) =>
+            example.hasAttribute("data-hydrated") ||
+            example.querySelector("[data-deferred-preview]")
+        )
+      )
+      return response
+    }
+    await use(page)
+  },
+})
 
 test("documentation interaction, styling and registry serving", async ({
   page,

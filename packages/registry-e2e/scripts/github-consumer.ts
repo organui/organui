@@ -112,7 +112,7 @@ export function Smoke() {
 }`
   )
   await run(["bun", "install"])
-  await run([
+  const add = [
     "node",
     cli,
     "add",
@@ -121,7 +121,21 @@ export function Smoke() {
       ...(ref ? organs.map(({ name }) => name) : ["heart"]),
     ].map((name) => `organui/organui/${name}${ref ? `#${ref}` : ""}`),
     "--yes",
-  ])
+  ]
+  // shadcn fetches every source file from GitHub and gives up on the first
+  // failed request, so try again before calling it a failure.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await run(add)
+      break
+    } catch (error) {
+      if (attempt === 3) throw error
+      console.warn(
+        `GitHub consumer: shadcn add failed, attempt ${attempt} of 3`
+      )
+      await Bun.sleep(attempt * 10_000)
+    }
+  }
   // These imports force the root registry include and the organ's viewer
   // dependency to resolve through the CLI. Compile the actual installed sources.
   for (const name of ["ui/anatomy-tree", "heart", "organ-viewer"])
