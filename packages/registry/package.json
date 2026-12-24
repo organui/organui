@@ -151,7 +151,7 @@
     "radix-ui": "1.4.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "shadcn": "4.22.1",
+    "shadcn": "4.24.1",
     "typescript": "^5.9.3"
   },
   "license": "MIT"

@@ -139,7 +139,7 @@ export function CreateStudio({
   groups,
   children,
 }: {
-  // The pinned CLI, such as shadcn@4.22.1.
+  // The pinned CLI, such as shadcn@4.24.1.
   shadcn: string
   site: string
   groups: CreateGroup[]
