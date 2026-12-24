@@ -57,7 +57,7 @@ test("documentation interaction, styling and registry serving", async ({
   ).toBe(true)
   const command = page.getByRole("region", { name: "Installation command" })
   await expect(command).toHaveText(
-    "bunx shadcn@4.22.1 add https://organui.com/r/anatomy-tree.json"
+    "bunx shadcn@4.24.1 add https://organui.com/r/anatomy-tree.json"
   )
   await command.focus()
   await expect(command).toBeFocused()
@@ -139,7 +139,7 @@ test("docs are served as Markdown and listed in llms.txt and RSS", async ({
   expect(markdown.startsWith("# ECG trace\n")).toBe(true)
   expect(markdown).toContain("## Installation")
   expect(markdown).toContain(
-    "bunx shadcn@4.22.1 add https://organui.com/r/ecg-trace.json"
+    "bunx shadcn@4.24.1 add https://organui.com/r/ecg-trace.json"
   )
   // Previews and controls stay out.
   expect(markdown).not.toContain("View Code")
@@ -840,7 +840,7 @@ test("organ pages pair the viewer with the anatomy tree", async ({
   ).toContainText("<Heart")
   await expect(
     page.getByRole("region", { name: "Installation command" })
-  ).toHaveText("bunx shadcn@4.22.1 add @organui/heart")
+  ).toHaveText("bunx shadcn@4.24.1 add @organui/heart")
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth
@@ -919,7 +919,7 @@ test("blocks gallery previews and installs every block", async ({
     await expect(section).toHaveAttribute("id", block.name)
     await expect(
       section.getByRole("button", {
-        name: `bunx shadcn@4.22.1 add @organui/${block.name}`,
+        name: `bunx shadcn@4.24.1 add @organui/${block.name}`,
         exact: true,
       })
     ).toBeVisible()
@@ -1042,7 +1042,7 @@ test("vital signs example switches readings and states each status", async ({
   await expect(spo2).toContainText("89%Low")
   await expect(
     page.getByRole("region", { name: "Installation command" })
-  ).toHaveText("bunx shadcn@4.22.1 add https://organui.com/r/vital-signs.json")
+  ).toHaveText("bunx shadcn@4.24.1 add https://organui.com/r/vital-signs.json")
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth

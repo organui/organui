@@ -11,7 +11,7 @@ import { site } from "@/lib/site"
 
 export { showComingSoon }
 
-export const shadcn = "shadcn@4.22.1"
+export const shadcn = "shadcn@4.24.1"
 
 // Items that depend on other OrganUI items, such as an organ on the viewer,
 // are shown installing by name; shadcn's registry directory resolves
