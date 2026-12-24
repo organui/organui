@@ -585,7 +585,7 @@
       "name": "larynx",
       "type": "registry:component",
       "title": "Larynx",
-      "description": "The larynx from the OrganUI larynx explorer: 20 selectable structures and 4 named views. Model licensed CC BY-SA 2.1 JP.",
+      "description": "The larynx from the OrganUI larynx explorer: 20 selectable structures and 5 named views. Model licensed CC BY-SA 2.1 JP.",
       "registryDependencies": ["@organui/organ-viewer"],
       "categories": ["organ", "respiratory"],
       "files": [
@@ -660,7 +660,7 @@
       "name": "muscles",
       "type": "registry:component",
       "title": "Muscles",
-      "description": "The muscles from the OrganUI muscles explorer: 177 selectable structures and 3 named views. Model licensed CC BY-SA 2.1 JP.",
+      "description": "The muscles from the OrganUI muscles explorer: 177 selectable structures and 10 named views. Model licensed CC BY-SA 2.1 JP.",
       "registryDependencies": ["@organui/organ-viewer"],
       "categories": ["organ", "musculoskeletal"],
       "files": [
@@ -855,7 +855,7 @@
       "name": "spinal-cord",
       "type": "registry:component",
       "title": "Spinal cord",
-      "description": "The spinal cord from the OrganUI spinal cord explorer: 63 selectable structures and 3 named views. Model licensed CC BY-SA 2.1 JP.",
+      "description": "The spinal cord from the OrganUI spinal cord explorer: 63 selectable structures and 8 named views. Model licensed CC BY-SA 2.1 JP.",
       "registryDependencies": ["@organui/organ-viewer"],
       "categories": ["organ", "nervous"],
       "files": [
