@@ -1,5 +1,18 @@
 # @workspace/registry
 
+## 0.7.0
+
+### Minor Changes
+
+- eccf752: `organ-viewer` reads meshopt-compressed models (`EXT_meshopt_compression`), loading three's bundled decoder only when a model downloads. The `pharynx` model is the first to use it: 7.1 MB down to 1.3 MB. Update `organ-viewer` together with `pharynx`: an older viewer shows "setMeshoptDecoder must be called before loading compressed files" for the new model.
+
+### Patch Changes
+
+- 4a80786: `esophagus` shows its esophagus all the way down: the left atrium, aortic arch, trachea and main bronchi in front of it are now see-through, and the named views frame the esophagus instead of the nerves and aorta. Two close views are new: "Behind the heart" and "Gastroesophageal junction".
+- e6f8bfa: The other 28 organ models are now meshopt-compressed too, 89.7 MB down to 19.8 MB in total with the same structures and picture. They need the `organ-viewer` from this release: update `organ-viewer` together with any organ you reinstall.
+- 3bdb2a5: `muscles` gets seven region views that fade the rest of the body: "Head and neck", "Chest and abdomen", "Back", "Arms", "Hips", "Thighs" and "Lower legs and feet". `spinal-cord` gets "Cord and nerves" and "Cauda equina", which fade the spine to show what it hides, and close views of the "Cervical", "Thoracic" and "Lumbar and sacrum" regions. The `larynx` "Vocal cords" view now looks from above and behind, as a laryngoscope does, and fades the walls of the larynx around the cords and the muscles that move them; `laryngeal-cancer` opens in it.
+- 3f72422: `tongue` frames the tongue, its muscles and the floor of the mouth in its named views, instead of the nerves that climb toward the skull, so the tongue fills the stage. The salivary glands over its side are now see-through, and a new "Nerves and vessels" view shows the whole model.
+
 ## 0.6.0
 
 ### Minor Changes
