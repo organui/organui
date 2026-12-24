@@ -1,5 +1,6 @@
 import { cache } from "react"
 import { examples } from "./_examples"
+import { ExamplePreview } from "./_preview"
 
 export const organExampleVariants = [
   {
@@ -29,8 +30,8 @@ export const getRegistryExample = cache(async (name: string) => {
     return {
       name,
       title: definition.title,
-      file: definition.file,
-      component: await definition.render(),
+      file: `${name}.tsx`,
+      component: <ExamplePreview name={name} />,
       lazy: definition.lazy ?? false,
     }
 
