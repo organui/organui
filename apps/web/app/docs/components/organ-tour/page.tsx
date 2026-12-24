@@ -11,40 +11,40 @@ import { site } from "@/lib/site"
 
 export const metadata = docsMetadata(
   "Organ tour",
-  "A guided walk through organ models, from an organ down to a cell, with questions that show what to explain again.",
+  "A guided walk through organ models, one structure at a time, with questions that show what to explain again.",
   "/docs/components/organ-tour"
 )
 
-const usage = `import { OrganTour, type Tour } from "@/components/organ-tour"
-import { conditionModel } from "@/components/condition-model"
-import { kidneyStones } from "@/lib/kidney-stones"
+const usage = `import { heartModel } from "@/components/heart"
+import { OrganTour, type Tour } from "@/components/organ-tour"
 
 const tour: Tour = {
-  name: "Understanding kidney stones",
+  name: "How your heart feeds itself",
   chapters: [
     {
-      id: "kidneys",
-      label: "Your kidneys",
-      model: conditionModel(kidneyStones),
+      id: "coronaries",
+      label: "Coronary arteries",
+      model: heartModel,
       // How wide the subject is in life, in millimetres.
-      span: 300,
+      span: 120,
       captions: [
         {
-          text: "A stone has stuck in the tube that drains this kidney.",
-          structureId: "left-ureter",
+          text: "This artery feeds most of the left side of your heart.",
+          structureId: "left-coronary",
+          view: "Anterior",
         },
       ],
       question: {
-        question: "Why is it important to drink more water?",
-        options: ["It helps stop new stones forming", "It dissolves the kidney"],
+        question: "What do the coronary arteries feed?",
+        options: ["The heart muscle", "The lungs"],
         answer: 0,
-        explanation: "Dilute urine makes new stones less likely to form.",
+        explanation: "They bring the heart muscle its own blood.",
       },
     },
   ],
 }
 
-export function KidneyStonesTour() {
+export function CoronaryTour() {
   return <OrganTour tour={tour} />
 }`
 
@@ -59,9 +59,9 @@ export default function Page() {
     <div data-docs-wide className="flex flex-col gap-10">
       <DocsHeader href="/docs/components/organ-tour" title="Organ tour">
         <p className="text-[1.05rem] text-balance text-muted-foreground sm:text-base md:max-w-[80%]">
-          A guided walk through organ models for explaining a condition to a
-          patient: from the organ down to a cell, one structure at a time, with
-          questions that show what to explain again.
+          A guided walk through organ models for explaining anatomy to a patient
+          or a student, one structure at a time, with questions that show what
+          to explain again.
         </p>
       </DocsHeader>
       <ComponentPreview name="organ-tour-demo" hideCode />
@@ -78,8 +78,7 @@ export default function Page() {
               organ viewer
             </Link>{" "}
             and shadcn&apos;s <code>alert</code>, <code>badge</code> and{" "}
-            <code>button</code>. Install the organs and conditions your tour
-            shows as well.
+            <code>button</code>. Install the organs your tour shows as well.
           </p>
           <a className="underline" href={`${site.url}/r/organ-tour.json`}>
             View registry item JSON
@@ -89,15 +88,11 @@ export default function Page() {
           <DocsHeading id="usage">Usage</DocsHeading>
           <p>
             A tour is data. Each chapter has a model, its width in life, its
-            captions and a question. A chapter can show any organ model, or a
-            condition through{" "}
-            <Link
-              href="/docs/components/condition-viewer"
-              className="underline"
-            >
-              <code>conditionModel</code>
+            captions and a question. A chapter can show any{" "}
+            <Link href="/docs/components/organs" className="underline">
+              organ model
             </Link>
-            , so affected structures stay amber.
+            , and different chapters can show different organs.
           </p>
           <CodeSnippet label="Organ tour example" code={usage} />
           <p>
@@ -112,8 +107,7 @@ export default function Page() {
           <p>
             The scale readout over the model comes from each chapter&apos;s{" "}
             <code>span</code>: its width in life, and how far it is magnified
-            from the tour&apos;s widest chapter. A schematic model, such as the
-            liver lobule, is shown at the scale of what it stands for.
+            from the tour&apos;s widest chapter.
           </p>
         </section>
         <section className="flex flex-col gap-4">

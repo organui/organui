@@ -51,6 +51,9 @@ const tour: Tour = {
   ],
 }
 
+// The magnification has its own element, as a narrow tour hides it.
+const textOf = (html: string) => html.replace(/<[^>]+>/g, "")
+
 test("sizes read in the unit that suits them", () => {
   expect(formatSpan(220)).toBe("22 cm")
   expect(formatSpan(10)).toBe("1 cm")
@@ -70,7 +73,7 @@ test("magnification counts from the widest chapter, wherever it comes", () => {
 test("a tour opens on its first caption, with the scale and every chapter", () => {
   const html = renderToStaticMarkup(createElement(OrganTour, { tour }))
   expect(html).toContain("The whole liver.")
-  expect(html).toContain("×1 · 22 cm")
+  expect(textOf(html)).toContain("×1 · 22 cm")
   expect(html).toContain("step 1 of 2")
   expect(html).toContain("Check understanding")
   for (const { label } of tour.chapters) expect(html).toContain(label)
@@ -84,7 +87,7 @@ test("a chapter opens on its own scale, and the last one offers to finish", () =
     createElement(OrganTour, { tour, defaultChapter: "cell" })
   )
   expect(html).toContain("One cell.")
-  expect(html).toContain("×7,300 · 30 µm")
+  expect(textOf(html)).toContain("×7,300 · 30 µm")
   expect(html).toContain("step 1 of 1")
   expect(html).toContain("Finish")
 })

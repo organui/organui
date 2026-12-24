@@ -515,6 +515,9 @@ const examples: Record<string, ComponentType> = {
   "oesophageal-cancer-without-panel": dynamic(() =>
     import("./oesophageal-cancer-without-panel").then(ready)
   ),
+  "organ-tour-demo": dynamic(() =>
+    import("./organ-tour-demo").then((module) => module.Example)
+  ),
   "organ-viewer-demo": dynamic(() => import("./organ-viewer-demo").then(ready)),
   "organ-viewer-models": dynamic(() =>
     import("./organ-viewer-models").then(ready)

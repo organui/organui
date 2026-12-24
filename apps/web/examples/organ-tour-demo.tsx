@@ -1,130 +1,135 @@
-import { autoimmuneHepatitis } from "@workspace/registry/autoimmune-hepatitis"
-import { cellModel } from "@workspace/registry/cell"
-import { conditionModel } from "@workspace/registry/condition-model"
+import { heartModel } from "@workspace/registry/heart"
+import { lungsModel } from "@workspace/registry/lungs"
 import { OrganTour, type Tour } from "@workspace/registry/organ-tour"
 
-// Explaining a new diagnosis: from the organ down to one cell and back, with a
-// question at the end of each chapter to show what to explain again. The models
-// come from the condition, so its amber shows what it affects.
-const understandingAutoimmuneHepatitis: Tour = {
-  name: "Understanding autoimmune hepatitis",
+// Following blood through the heart and lungs and back, with a question at the
+// end of each chapter to show what to explain again.
+const bloodThroughTheHeart: Tour = {
+  name: "How blood moves through your heart",
   chapters: [
     {
-      id: "liver",
-      label: "Your liver",
-      model: conditionModel(autoimmuneHepatitis, "liver"),
-      span: 220,
+      id: "in",
+      label: "Into the heart",
+      model: heartModel,
+      span: 120,
       captions: [
         {
-          text: "Your liver sits under your right ribs. It stores energy, clears your blood and makes many of the proteins you need.",
+          text: "Your heart is a muscle about the size of your fist. It is two pumps side by side, one for your lungs and one for the rest of your body.",
           view: "Anterior",
         },
         {
-          text: "In autoimmune hepatitis your immune system attacks your own liver by mistake. The inflammation runs through the whole organ.",
-          structureId: "liver",
+          text: "Blood that has given up its oxygen comes back from your head and arms through this large vein. A second one brings it back from below.",
+          structureId: "superior-vena-cava",
+        },
+        {
+          text: "It collects here, in the right atrium.",
+          structureId: "right-atrium",
+        },
+        {
+          text: "Then it drops into the right ventricle, the pump for your lungs.",
+          structureId: "right-ventricle",
+        },
+        {
+          text: "Each beat pushes it out through this artery.",
+          structureId: "pulmonary-trunk",
         },
       ],
       question: {
-        question: "What is happening to your liver?",
-        options: [
-          "My immune system is attacking it by mistake",
-          "I caught an infection that I could pass on",
-          "It was caused by something I drank",
-        ],
+        question: "Where does the right side of your heart send blood?",
+        options: ["To my lungs", "To my brain", "Straight back to my legs"],
         answer: 0,
         explanation:
-          "Your immune system is attacking your liver cells by mistake. It is not an infection you can pass on, and you did not cause it.",
+          "The right side pumps blood to your lungs. The left side pumps it to the rest of your body, your brain and legs included.",
       },
     },
     {
-      id: "lobule",
-      label: "Inside the liver",
-      model: conditionModel(autoimmuneHepatitis, "liver-lobule"),
-      span: 1.5,
+      id: "lungs",
+      label: "Through the lungs",
+      model: lungsModel,
+      span: 280,
       captions: [
         {
-          text: "Up close, your liver is built from tiny units like this one, called lobules.",
-          view: "Cross-section",
-        },
-        {
-          text: "Blood comes in at the corners, through the portal tracts. In this condition, immune cells gather there.",
-          structureId: "portal-tract-stroma",
-        },
-        {
-          text: "They then break through this border and damage the liver cells beside it. This is what a biopsy looks for.",
-          structureId: "limiting-plate",
-        },
-      ],
-      question: {
-        question: "What can this inflammation do if it carries on?",
-        options: [
-          "Leave scars in the liver",
-          "Nothing, it always settles by itself",
-          "Spread to other people in my family",
-        ],
-        answer: 0,
-        explanation:
-          "Inflammation that carries on leaves scar tissue, called fibrosis. Treatment calms it, and early scarring can improve.",
-      },
-    },
-    {
-      id: "cell",
-      label: "A liver cell",
-      model: cellModel,
-      span: 0.03,
-      captions: [
-        {
-          text: "Closer still, this is one cell. Liver cells, called hepatocytes, have the same parts as this typical cell.",
-        },
-        {
-          text: "They hold an enzyme called ALT. When the outer wall of the cell is damaged, ALT leaks into your blood.",
-          structureId: "plasma-membrane",
-          view: "Surface",
-        },
-      ],
-      question: {
-        question: "Why do we keep checking your ALT?",
-        options: [
-          "It shows whether liver cells are still being damaged",
-          "It shows how well my kidneys are working",
-          "It shows whether I have eaten recently",
-        ],
-        answer: 0,
-        explanation:
-          "A high ALT means liver cells are still being damaged. When ALT and IgG come back to normal, treatment is working.",
-      },
-    },
-    {
-      id: "treatment",
-      label: "Why treatment matters",
-      model: conditionModel(autoimmuneHepatitis, "liver", "cirrhosis"),
-      span: 220,
-      captions: [
-        {
-          text: "Steroids calm your immune system. Another medicine, azathioprine, is often added so the steroid dose can come down.",
+          text: "Your lungs sit on either side of your heart. The air you breathe in comes down your windpipe.",
+          structureId: "FMA7394",
           view: "Anterior",
         },
         {
-          text: "Without treatment, scarring can become cirrhosis. Blood then struggles to get through the liver, and pressure builds in this vein.",
-          structureId: "portal",
+          text: "The airways branch again and again, down to millions of tiny air sacs. There, blood picks up oxygen and drops off carbon dioxide for you to breathe out.",
+          structureId: "FMA26661",
         },
       ],
       question: {
-        question:
-          "You feel well after a few months. What should you do with your medicine?",
+        question: "What does blood pick up in your lungs?",
+        options: ["Oxygen", "Carbon dioxide", "Sugar"],
+        answer: 0,
+        explanation:
+          "Blood picks up oxygen in your lungs and leaves carbon dioxide behind, which you breathe out.",
+      },
+    },
+    {
+      id: "out",
+      label: "Out to the body",
+      model: heartModel,
+      span: 120,
+      captions: [
+        {
+          text: "Blood full of oxygen comes back to the left atrium, at the back of your heart.",
+          structureId: "left-atrium",
+          view: "Posterior",
+        },
+        {
+          text: "It passes into the left ventricle, the strongest part of your heart.",
+          structureId: "left-ventricle",
+          view: "Anterior",
+        },
+        {
+          text: "One squeeze sends it up into the aorta, your largest artery, and on to your whole body.",
+          structureId: "ascending-aorta",
+        },
+      ],
+      question: {
+        question: "Why is the left ventricle the strongest?",
         options: [
-          "Keep taking it, and talk to my team before changing anything",
-          "Stop it, because feeling well means I am cured",
-          "Only take it on days I feel unwell",
+          "It pumps blood to my whole body",
+          "It holds blood while I sleep",
+          "It pumps blood to my lungs",
         ],
         answer: 0,
         explanation:
-          "Feeling well does not mean the inflammation has gone. Stopping can bring on a flare, and steroids have to be reduced slowly, so your team will guide any change.",
+          "The left ventricle pushes blood all the way around your body. The right ventricle only has to reach your lungs, which are close by.",
+      },
+    },
+    {
+      id: "coronaries",
+      label: "Feeding the heart",
+      model: heartModel,
+      span: 120,
+      captions: [
+        {
+          text: "Your heart muscle needs its own blood supply. This artery feeds most of the left side.",
+          structureId: "left-coronary",
+          view: "Anterior",
+        },
+        {
+          text: "This one feeds most of the right side. Both start where the aorta leaves your heart.",
+          structureId: "right-coronary",
+        },
+      ],
+      question: {
+        question: "What do the coronary arteries do?",
+        options: [
+          "Carry blood to the heart muscle itself",
+          "Carry blood from the heart to the lungs",
+          "Carry used blood back to the heart",
+        ],
+        answer: 0,
+        explanation:
+          "The coronary arteries lie on the surface of your heart and bring its muscle the oxygen it needs to keep beating.",
       },
     },
   ],
 }
 
 export function Example() {
-  return <OrganTour tour={understandingAutoimmuneHepatitis} />
+  return <OrganTour tour={bloodThroughTheHeart} />
 }

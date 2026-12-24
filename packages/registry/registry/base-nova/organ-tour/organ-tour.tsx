@@ -36,7 +36,7 @@ export type TourChapter = {
   id: string
   /** The name the chapter list shows, such as "Inside the liver". */
   label: string
-  /** The model to show, such as an organ's or `conditionModel`'s. */
+  /** The model to show, such as `heartModel`. */
   model: OrganModel
   /** How wide the subject is in life, in millimetres, for the scale readout. */
   span: number
@@ -204,7 +204,11 @@ export function OrganTour({
             data-slot="organ-tour-scale"
             className="pointer-events-none absolute top-3 left-3 font-mono"
           >
-            ×{magnification.toLocaleString("en")} · {formatSpan(chapter.span)}
+            {/* Narrow, the full readout would run under the viewer's controls. */}
+            <span className="hidden @md:inline">
+              ×{magnification.toLocaleString("en")} ·{" "}
+            </span>
+            {formatSpan(chapter.span)}
           </Badge>
         </div>
         {/* Beside the model, the panel takes the height the model sets, rather
