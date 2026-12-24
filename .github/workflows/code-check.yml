@@ -20,9 +20,9 @@ concurrency:
 jobs:
   # A pull request that changes what the registry installs carries a
   # changeset, which becomes its line in the release notes.
-  # Skipped for Dependabot, whose lockfile bumps install nothing new (a
-  # range that must move fails the tests instead), and for the release pull
-  # request, which consumes the changesets this would ask for.
+  # Skipped for Dependabot, which can't write one (a bump outside an item's
+  # range still fails the tests), and for the release pull request, which
+  # consumes the changesets this would ask for.
   changeset:
     name: bunx changeset status
     if: >-
