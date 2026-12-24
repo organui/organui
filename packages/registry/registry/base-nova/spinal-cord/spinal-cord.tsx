@@ -25,6 +25,28 @@ export const spinalCordModel: OrganModel = {
       direction: [0, 0, -1],
     },
     {
+      // The spine hides the cord from every side, so it fades here.
+      name: "Cord and nerves",
+      direction: [0.6, 0, -1],
+      structureIds: [
+        "spinal-cord",
+        "medulla-oblongata",
+        "nerve-c1",
+        "nerve-c2",
+        "nerve-c3",
+        "nerve-c4",
+        "nerve-c5",
+        "nerve-c6",
+        "nerve-c7",
+        "nerve-c8",
+        "nerve-t1",
+        "nerve-t2",
+        "brachial-plexus",
+        "cauda-equina",
+      ],
+      focus: true,
+    },
+    {
       name: "Cervical",
       direction: [1, 0, -0.6],
       structureIds: [
@@ -37,6 +59,8 @@ export const spinalCordModel: OrganModel = {
         "nerve-c6",
         "nerve-c7",
         "nerve-c8",
+        "nerve-t1",
+        "brachial-plexus",
         "vertebra-c1",
         "vertebra-c2",
         "vertebra-c3",
@@ -50,6 +74,7 @@ export const spinalCordModel: OrganModel = {
         "disc-c5-c6",
         "disc-c6-c7",
         "disc-c7-t1",
+        "vertebral-arteries",
       ],
     },
     {
@@ -86,7 +111,6 @@ export const spinalCordModel: OrganModel = {
       name: "Lumbar and sacrum",
       direction: [1, 0, 0],
       structureIds: [
-        "cauda-equina",
         "vertebra-l1",
         "vertebra-l2",
         "vertebra-l3",
@@ -99,6 +123,12 @@ export const spinalCordModel: OrganModel = {
         "disc-l4-l5",
         "disc-l5-s1",
       ],
+    },
+    {
+      name: "Cauda equina",
+      direction: [0.6, 0, -1],
+      structureIds: ["cauda-equina"],
+      focus: true,
     },
   ],
   structures: [
