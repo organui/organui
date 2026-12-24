@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const eyeModel: OrganModel = {
   name: "Eye",
-  src: "https://cdn.jsdelivr.net/gh/organui/eye-3d@99f74f1c096ae2813dd18e1ecb2c9cbbd701c530/public/models/eye.glb",
-  bytes: 3947432,
+  src: "https://cdn.jsdelivr.net/gh/organui/eye-3d@812191cf01f605952cc0e7be4962421493b980f6/public/models/eye.glb",
+  bytes: 740596,
   defaultView: "Anterior",
   views: [
     {
@@ -17,7 +17,7 @@ export const eyeModel: OrganModel = {
       direction: [0, 0, 1],
     },
     {
-      name: "Lateral",
+      name: "Right lateral",
       direction: [-1, 0, 0],
     },
     {

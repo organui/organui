@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const brainModel: OrganModel = {
   name: "Brain",
-  src: "https://cdn.jsdelivr.net/gh/organui/brain-3d@e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb",
-  bytes: 5865004,
+  src: "https://cdn.jsdelivr.net/gh/organui/brain-3d@ffe8e3dbf15c2f8eb9353842ff4504e75077db84/public/models/brain.glb",
+  bytes: 1131376,
   defaultView: "Anterior",
   views: [
     {

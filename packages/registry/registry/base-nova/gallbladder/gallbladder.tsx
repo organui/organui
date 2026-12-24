@@ -8,9 +8,10 @@ import {
 // repository under its own licence; see attribution.source.
 export const gallbladderModel: OrganModel = {
   name: "Gallbladder",
-  src: "https://cdn.jsdelivr.net/gh/organui/gallbladder-3d@15b03b830abe55e1081ac929dcbe6318d84e4067/public/models/gallbladder.glb",
-  bytes: 3838836,
+  src: "https://cdn.jsdelivr.net/gh/organui/gallbladder-3d@4569b38940cc7147601a06f7849b0547d0bd2ecf/public/models/gallbladder.glb",
+  bytes: 704884,
   defaultView: "Anterior",
+  translucentIds: ["liver", "pancreas"],
   views: [
     {
       name: "Anterior",

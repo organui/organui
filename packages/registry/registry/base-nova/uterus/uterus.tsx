@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const uterusModel: OrganModel = {
   name: "Uterus",
-  src: "https://cdn.jsdelivr.net/gh/organui/uterus-3d@404a6039b2d667e2b4e08ae71d4964cd9b963cf1/public/models/reproductive.glb",
-  bytes: 4008116,
+  src: "https://cdn.jsdelivr.net/gh/organui/uterus-3d@fbe69d330f0ee0ccaa7dfb4e8d06e10145e0d53a/public/models/reproductive.glb",
+  bytes: 721000,
   defaultView: "Anterior",
   hiddenIds: ["broad-ligament", "bladder"],
   views: [

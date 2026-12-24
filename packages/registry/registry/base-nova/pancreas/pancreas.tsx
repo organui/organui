@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const pancreasModel: OrganModel = {
   name: "Pancreas",
-  src: "https://cdn.jsdelivr.net/gh/organui/pancreas-3d@72b1c4342d56cb233b9cfc13f183874e883dbece/public/models/pancreas.glb",
-  bytes: 883576,
+  src: "https://cdn.jsdelivr.net/gh/organui/pancreas-3d@bc5de6673abd92c1e6955a0fae742a44ef8892b2/public/models/pancreas.glb",
+  bytes: 199348,
   defaultView: "Anterior",
   views: [
     {

@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const larynxModel: OrganModel = {
   name: "Larynx",
-  src: "https://cdn.jsdelivr.net/gh/organui/larynx-3d@aa18162e23a7617b1db91e5b929f05940fede2b2/public/models/larynx.glb",
-  bytes: 5257920,
+  src: "https://cdn.jsdelivr.net/gh/organui/larynx-3d@c69968a30aec530e9212725557a382f18ad7434a/public/models/larynx.glb",
+  bytes: 1100124,
   defaultView: "Anterior",
   views: [
     {
@@ -193,7 +193,7 @@ export const larynxModel: OrganModel = {
       group: "Neighbouring organs",
       color: "#a5675f",
       description:
-        "A hormone gland wrapped around the front of the upper trachea. Its isthmus crosses the trachea just below the cricoid cartilage.",
+        "A hormone gland wrapped around the front of the upper trachea. Its isthmus crosses the trachea over its second to fourth rings, below the cricoid cartilage.",
     },
   ],
   attribution: {

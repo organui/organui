@@ -1,12 +1,17 @@
 import type { Metadata } from "next"
 import bodySystems from "@workspace/registry/body-systems.json"
 import catalog from "@workspace/registry/registry.json"
-import { comingSoon, offSite, showComingSoon } from "@/lib/coming-soon"
+import {
+  comingSoon,
+  isOffSite,
+  showComingSoon,
+  unlistedPages,
+} from "@/lib/coming-soon"
 import { site } from "@/lib/site"
 
 export { showComingSoon }
 
-export const shadcn = "shadcn@4.22.1"
+export const shadcn = "shadcn@4.24.1"
 
 // Items that depend on other OrganUI items, such as an organ on the viewer,
 // are shown installing by name; shadcn's registry directory resolves
@@ -59,7 +64,7 @@ const catalogItems = catalog.items
       !item.categories?.includes("utility") &&
       !item.categories?.includes("helper") &&
       !item.categories?.includes("ai") &&
-      !offSite.has(item.name)
+      !isOffSite(item)
   )
   .map((item) => {
     const categories: readonly string[] =
@@ -111,6 +116,11 @@ export const registryItems = catalogItems.filter(
 
 export type RegistryItem = (typeof registryItems)[number]
 
+// The groups with an item on the site.
+export const shownGroups = componentGroups.filter(({ id }) =>
+  registryItems.some((item) => item.group === id)
+)
+
 export const organs = registryItems.filter(({ organ }) => organ)
 
 export const conditions = registryItems.filter(({ condition }) => condition)
@@ -159,6 +169,13 @@ export const utilityItems = [
   href: `/docs/utilities/${page.name}`,
   install: install(utilitiesItem),
 }))
+
+// The helpers and utilities the site lists. Off-site ones still build, but
+// their addresses redirect.
+export const listedHelpers = helperItems.filter(
+  ({ name }) => !isOffSite({ name, categories: ["helper"] })
+)
+export const listedUtilities = isOffSite(utilitiesItem) ? [] : utilityItems
 
 // Patterns for AI in clinical interfaces, under /docs/ai-elements, in the
 // order a reviewer meets them.
@@ -273,7 +290,7 @@ export type NavLink = {
 export type DocsNavSection = { title: string; items: NavLink[] }
 
 // The guides under /docs, in reading order.
-export const guides: (NavLink & { description: string })[] = [
+const allGuides: (NavLink & { description: string })[] = [
   {
     title: "Introduction",
     href: "/docs",
@@ -325,6 +342,9 @@ export const guides: (NavLink & { description: string })[] = [
   },
 ]
 
+// Unlisted guides are still served, for the pages that link to them.
+export const guides = allGuides.filter(({ href }) => !unlistedPages.has(href))
+
 // Setting up a new project in each framework the registry is tested with.
 export const installationGuides: (NavLink & { description: string })[] = [
   {
@@ -344,6 +364,10 @@ export const componentsIndex: NavLink & { description: string } = {
   href: "/docs/components",
   description: "Every OrganUI component, grouped by category.",
 }
+
+// The AI Elements the site lists: none while their section is unlisted.
+export const aiListed = !unlistedPages.has("/docs/ai-elements")
+export const listedAi = aiListed ? aiItems : []
 
 export const aiIndex: NavLink & { description: string } = {
   title: "AI Elements",
@@ -392,9 +416,8 @@ export const mainNav: NavLink[] = [
   // },
   // Blocks need additional work.
   // { title: "Blocks", href: "/blocks" },
-  { title: "Charts", href: "/charts/area" },
   { title: "Create", href: "/create" },
-]
+].filter(({ href }) => !unlistedPages.has(href))
 
 // Pages added in the latest release, marked with a dot in the sidebar.
 export const pagesNew: string[] = [
@@ -406,22 +429,13 @@ export const pagesNew: string[] = [
   utilitiesIndex.href,
 ]
 
-// The sidebar lists the guides and every component but the conditions, which
-// grow one by one and are browsed in their gallery instead.
+// The sidebar lists the guides and every component on the site but the
+// conditions, which are browsed in their gallery instead. Items coming soon
+// are listed only in next dev.
 export const docsNav: DocsNavSection[] = [
-  {
-    title: "Sections",
-    items: [
-      ...guides,
-      componentsIndex,
-      conditionsPage,
-      aiIndex,
-      helpersIndex,
-      utilitiesIndex,
-    ],
-  },
+  { title: "Sections", items: guides },
   { title: "Installation", items: installationGuides },
-  ...componentGroups
+  ...shownGroups
     .filter(({ id }) => id !== "conditions")
     .flatMap(({ id, title }) => [
       // AI Elements and utilities come before the organs and what they're
@@ -430,26 +444,39 @@ export const docsNav: DocsNavSection[] = [
         ? [
             {
               title: aiIndex.title,
-              items: aiItems.map(({ title, href }) => ({ title, href })),
+              items: listedAi.map(({ title, href }) => ({ title, href })),
             },
             {
               title: helpersIndex.title,
-              items: catalogHelpers.map(({ title, href, name }) => ({
-                title,
-                href,
-                ...(comingSoon.has(name) && { soon: true }),
-              })),
+              items: catalogHelpers
+                .filter(
+                  ({ name }) =>
+                    !isOffSite({ name, categories: ["helper"] }) &&
+                    (showComingSoon || !comingSoon.has(name))
+                )
+                .map(({ title, href, name }) => ({
+                  title,
+                  href,
+                  ...(comingSoon.has(name) && { soon: true }),
+                })),
             },
             {
               title: utilitiesIndex.title,
-              items: utilityItems.map(({ title, href }) => ({ title, href })),
+              items: listedUtilities.map(({ title, href }) => ({
+                title,
+                href,
+              })),
             },
           ]
         : []),
       {
         title,
         items: catalogItems
-          .filter((item) => item.group === id)
+          .filter(
+            (item) =>
+              item.group === id &&
+              (showComingSoon || !comingSoon.has(item.name))
+          )
           .map(({ title, href, name }) => ({
             title,
             href,
@@ -457,7 +484,7 @@ export const docsNav: DocsNavSection[] = [
           })),
       },
     ]),
-]
+].filter(({ items }) => items.length > 0)
 
 // Reading order for the previous and next links.
 // The organs gallery comes before the organs and the conditions gallery before
@@ -475,12 +502,12 @@ export const pageOrder: NavLink[] = [
     ...(name === conditions[0]?.name ? [conditionsPage] : []),
     { title, href },
   ]),
-  aiIndex,
-  ...aiItems.map(({ title, href }) => ({ title, href })),
-  helpersIndex,
-  ...helperItems.map(({ title, href }) => ({ title, href })),
-  utilitiesIndex,
-  ...utilityItems.map(({ title, href }) => ({ title, href })),
+  ...(aiListed ? [aiIndex] : []),
+  ...listedAi.map(({ title, href }) => ({ title, href })),
+  ...(listedHelpers.length ? [helpersIndex] : []),
+  ...listedHelpers.map(({ title, href }) => ({ title, href })),
+  ...(listedUtilities.length ? [utilitiesIndex] : []),
+  ...listedUtilities.map(({ title, href }) => ({ title, href })),
 ]
 
 export function neighbours(href: string) {
@@ -504,7 +531,7 @@ export function docsMetadata(
   const images = [
     {
       url: `/og?${query}`,
-      alt: `${title} — OrganUI`,
+      alt: `${title} · OrganUI`,
       width: 1200,
       height: 630,
     },
@@ -516,7 +543,7 @@ export function docsMetadata(
     openGraph: {
       type: "website",
       siteName: site.name,
-      title: `${title} — OrganUI`,
+      title: `${title} · OrganUI`,
       description,
       url: path,
       images,
@@ -524,7 +551,7 @@ export function docsMetadata(
     twitter: {
       card: "summary_large_image",
       site: "@organui",
-      title: `${title} — OrganUI`,
+      title: `${title} · OrganUI`,
       description,
       images,
     },
