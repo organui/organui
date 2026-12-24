@@ -150,12 +150,12 @@
       "description": "Rotate, frame and select the structures of a GLB anatomy model, with ghosting and named views.",
       "categories": ["anatomy"],
       "dependencies": [
-        "three@^0.186.0",
+        "three@^0.188.0",
         "@base-ui/react@^1.8.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.0"
       ],
-      "devDependencies": ["@types/three@^0.186.0"],
+      "devDependencies": ["@types/three@^0.188.0"],
       "registryDependencies": [
         "alert",
         "button",
@@ -178,12 +178,12 @@
       "title": "Molecule viewer",
       "description": "Load a PDB or mmCIF structure and explore it as a cartoon, ball and stick or spacefill model, with residue selection and a sequence strip.",
       "dependencies": [
-        "three@^0.186.0",
+        "three@^0.188.0",
         "@base-ui/react@^1.8.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.0"
       ],
-      "devDependencies": ["@types/three@^0.186.0"],
+      "devDependencies": ["@types/three@^0.188.0"],
       "registryDependencies": [
         "alert",
         "button",
@@ -207,12 +207,12 @@
       "title": "DNA helix",
       "description": "A procedural B-DNA double helix built from a sequence, with selectable base pairs and both strands listed below.",
       "dependencies": [
-        "three@^0.186.0",
+        "three@^0.188.0",
         "@base-ui/react@^1.8.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.0"
       ],
-      "devDependencies": ["@types/three@^0.186.0"],
+      "devDependencies": ["@types/three@^0.188.0"],
       "registryDependencies": ["alert", "button", "tooltip"],
       "categories": ["molecular"],
       "files": [
