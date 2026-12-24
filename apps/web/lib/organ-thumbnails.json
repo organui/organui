@@ -49,7 +49,7 @@
   "pancreatic-cancer": "https://cdn.jsdelivr.net/gh/organui/pancreas-3d@72b1c4342d56cb233b9cfc13f183874e883dbece/public/models/pancreas.glb",
   "parathyroid": "https://organui.com/models/parathyroid.glb",
   "peptic-ulcer-disease": "https://cdn.jsdelivr.net/gh/organui/stomach-3d@a945af4e28cc37da63143c685293e7dae7e7f6d5/public/models/stomach.glb",
-  "pharynx": "https://cdn.jsdelivr.net/gh/organui/pharynx-3d@c3759092b524ab4637d691168bdc08bbee1fcfbb/public/models/pharynx.glb",
+  "pharynx": "https://cdn.jsdelivr.net/gh/organui/pharynx-3d@14d14ef2929c0651a76dbd3722595ceec3228d65/public/models/pharynx.glb",
   "pineal": "https://organui.com/models/pineal.glb",
   "pituitary": "https://organui.com/models/pituitary.glb",
   "pituitary-adenoma": "https://organui.com/models/pituitary.glb",

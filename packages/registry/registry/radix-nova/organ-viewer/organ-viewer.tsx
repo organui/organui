@@ -318,6 +318,12 @@ async function loadModel(
   signal: AbortSignal,
   onProgress: (percent: number) => void
 ) {
+  // Models may be meshopt-compressed (EXT_meshopt_compression). The decoder
+  // ships with three (about 8 KB gzipped, WebAssembly inline, no file to host)
+  // and is fetched alongside the model, so pages without a viewer never load it.
+  const decoder = import("three/addons/libs/meshopt_decoder.module.js").then(
+    (module) => module.MeshoptDecoder
+  )
   const response = await fetch(src, { signal })
   if (!response.ok)
     throw new Error(`The model request returned HTTP ${response.status}.`)
@@ -347,7 +353,8 @@ async function loadModel(
     new DataView(data).getUint32(0, true) !== 0x46546c67
   )
     throw new Error("The model file is missing or is not a valid GLB.")
-  return (await new GLTFLoader().parseAsync(data, "")).scene
+  const loader = new GLTFLoader().setMeshoptDecoder(await decoder)
+  return (await loader.parseAsync(data, "")).scene
 }
 
 type Engine = OrganViewerHandle & {
