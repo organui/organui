@@ -29,9 +29,12 @@ export const larynxModel: OrganModel = {
       direction: [0, 1, 0.35],
     },
     {
+      // Seen from above, close, with the walls of the larynx faded so they
+      // no longer fill the frame around the vocal folds.
       name: "Vocal cords",
       direction: [0, 1, 0],
       structureIds: ["vocal-ligaments", "arytenoid-cartilages", "vocalis"],
+      focus: true,
     },
   ],
   structures: [
