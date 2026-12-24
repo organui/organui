@@ -1,18 +1,18 @@
 import {
-  componentGroups,
+  shownGroups,
   componentsIndex,
   guides,
   installationGuides,
   organsPage,
   conditionsPage,
-  registryBlocks,
   registryItems,
   utilitiesIndex,
-  utilityItems,
+  listedUtilities,
   helpersIndex,
-  helperItems,
+  listedHelpers,
   aiIndex,
-  aiItems,
+  aiListed,
+  listedAi,
 } from "@/lib/registry"
 import { site } from "@/lib/site"
 
@@ -34,7 +34,7 @@ export function GET() {
         entry(page.title, page.href, page.description)
       ),
     ],
-    ...componentGroups.map(({ id, title }) => [
+    ...shownGroups.map(({ id, title }) => [
       `## ${title}`,
       ...(id === "organs"
         ? [entry(organsPage.title, organsPage.href, organsPage.description)]
@@ -52,36 +52,47 @@ export function GET() {
         .filter((item) => item.group === id)
         .map((item) => entry(item.title, item.href, item.description)),
     ]),
-    [
-      `## ${aiIndex.title}`,
-      entry(aiIndex.title, aiIndex.href, aiIndex.description),
-      ...aiItems.map((item) => entry(item.title, item.href, item.description)),
-    ],
-    [
-      `## ${helpersIndex.title}`,
-      entry(helpersIndex.title, helpersIndex.href, helpersIndex.description),
-      ...helperItems.map((item) =>
-        entry(item.title, item.href, item.description)
-      ),
-    ],
-    [
-      `## ${utilitiesIndex.title}`,
-      entry(
-        utilitiesIndex.title,
-        utilitiesIndex.href,
-        utilitiesIndex.description
-      ),
-      ...utilityItems.map((item) =>
-        entry(item.title, item.href, item.description)
-      ),
-    ],
-    [
-      "## Blocks",
-      ...registryBlocks.map(
-        (block) =>
-          `- [${block.title}](${new URL(block.href, site.url).href})${block.description ? `: ${block.description}` : ""}`
-      ),
-    ],
+    ...(aiListed
+      ? [
+          [
+            `## ${aiIndex.title}`,
+            entry(aiIndex.title, aiIndex.href, aiIndex.description),
+            ...listedAi.map((item) =>
+              entry(item.title, item.href, item.description)
+            ),
+          ],
+        ]
+      : []),
+    ...(listedHelpers.length
+      ? [
+          [
+            `## ${helpersIndex.title}`,
+            entry(
+              helpersIndex.title,
+              helpersIndex.href,
+              helpersIndex.description
+            ),
+            ...listedHelpers.map((item) =>
+              entry(item.title, item.href, item.description)
+            ),
+          ],
+        ]
+      : []),
+    ...(listedUtilities.length
+      ? [
+          [
+            `## ${utilitiesIndex.title}`,
+            entry(
+              utilitiesIndex.title,
+              utilitiesIndex.href,
+              utilitiesIndex.description
+            ),
+            ...listedUtilities.map((item) =>
+              entry(item.title, item.href, item.description)
+            ),
+          ],
+        ]
+      : []),
   ]
   // Sections are separated by a blank line; a section's lines are not.
   const text = sections

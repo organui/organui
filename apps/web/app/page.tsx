@@ -42,8 +42,8 @@ export default function Page() {
           </h1>
           <p className="max-w-2xl text-base text-balance text-foreground sm:text-lg">
             {registryItems.length} open-source components for healthcare and
-            life sciences: 3D anatomy, clinical charts, molecules and medical
-            images. Install them as source with the shadcn CLI.
+            life sciences: 3D anatomy, clinical charts and medical images.
+            Install them as source with the shadcn CLI.
           </p>
           <div className="flex items-center justify-center gap-2 pt-2">
             <Link

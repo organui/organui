@@ -123,10 +123,7 @@ export default async function Page() {
         <DocsHeading id="data">Sample data</DocsHeading>
         <ul className="flex list-disc flex-col gap-3 pl-5">
           <li>
-            <Link href="/docs/components/molecule-viewer" className="underline">
-              Molecule viewer
-            </Link>{" "}
-            ships no structures. The demo&apos;s crambin (PDB{" "}
+            Molecule viewer ships no structures. The demo&apos;s crambin (PDB{" "}
             <a className="underline" href="https://www.rcsb.org/structure/1CRN">
               1CRN
             </a>
