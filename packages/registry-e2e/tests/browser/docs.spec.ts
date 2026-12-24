@@ -3,6 +3,16 @@ import { expect, test } from "@playwright/test"
 import { readFile } from "node:fs/promises"
 import { registrySchema, registryItemSchema } from "shadcn/schema"
 import { heartModel } from "@workspace/registry/heart"
+import {
+  comingSoon,
+  isOffSite,
+  offSite,
+  offSitePages,
+} from "../../../../apps/web/lib/coming-soon.js"
+
+// Whether a whole category is off the site, such as the conditions.
+const categoryOffSite = (category: string) =>
+  isOffSite({ name: "", categories: [category] })
 import { fixtureGlb } from "../../scripts/fixture-glb.js"
 import { dicomFile } from "../../../registry/tests/fixture-dicom.js"
 
@@ -37,7 +47,9 @@ test("documentation interaction, styling and registry serving", async ({
   await demo
     .getByRole("button", { name: "Left ventricle", exact: true })
     .click()
-  await expect(demo.getByRole("status")).toHaveText("Selected: lv")
+  await expect(
+    demo.getByRole("treeitem", { name: /^Left ventricle, / })
+  ).toHaveAttribute("aria-selected", "true")
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth
@@ -231,7 +243,8 @@ test("guides and the component index pass an accessibility scan without overflow
     ["/docs/utilities", "Utilities"],
     ["/docs/helpers", "Helpers"],
     ["/docs/ai-elements", "AI Elements"],
-  ] as const) {
+  ] as const satisfies [string, string][]) {
+    if (path in offSitePages) continue
     await page.goto(path)
     await expect(
       page.getByRole("heading", { name: title, level: 1 })
@@ -291,28 +304,38 @@ test("component index lists every component inside the docs layout", async ({
   // Blocks are listed on /blocks, AI Elements and utilities on their own
   // pages.
   const components = catalog.items.filter(
-    ({ type, categories }) =>
+    ({ type, categories, name }) =>
       type !== "registry:block" &&
       !categories?.includes("utility") &&
       !categories?.includes("helper") &&
-      !categories?.includes("ai")
+      !categories?.includes("ai") &&
+      !comingSoon.has(name) &&
+      !isOffSite({ name, categories })
   )
   const organs = components.filter(({ categories }) =>
     categories?.includes("organ")
   )
-  // An A–Z list of links, as on shadcn/ui; the organs share one gallery link.
+  const galleried = [
+    ...organs,
+    ...components.filter(({ categories }) => categories?.includes("condition")),
+  ]
+  // An A–Z list of links, as on shadcn/ui; the organs and the conditions each
+  // share one gallery link.
   const index = page.getByRole("main").getByRole("list").first()
-  for (const item of components.filter((item) => !organs.includes(item)))
+  for (const item of components.filter((item) => !galleried.includes(item)))
     await expect(
       index.getByRole("link", { name: item.title ?? item.name, exact: true })
     ).toHaveAttribute("href", `/docs/components/${item.name}`)
-  for (const item of organs)
+  for (const item of galleried)
     await expect(
       index.getByRole("link", { name: item.title ?? item.name, exact: true })
     ).toHaveCount(0)
   await expect(
     index.getByRole("link", { name: "Organs", exact: true })
   ).toHaveAttribute("href", "/docs/components/organs")
+  await expect(
+    index.getByRole("link", { name: "Conditions", exact: true })
+  ).toHaveCount(categoryOffSite("condition") ? 0 : 1)
   const titles = await index.getByRole("link").allTextContents()
   expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)))
   const pages = await Promise.all(
@@ -330,21 +353,24 @@ test("component index lists every component inside the docs layout", async ({
     await menu.press("Enter")
     await expect(menu).toHaveAttribute("aria-expanded", "true")
   }
+  // The sidebar lists the component groups, not the index, which is in the
+  // header.
   await expect(
     docs.getByRole("link", { name: "Components", exact: true })
-  ).toHaveAttribute("aria-current", "page")
-  // The sidebar lists every component, the organs among them.
+  ).toHaveCount(0)
+  // The sidebar lists every component, the organs among them; the conditions
+  // are browsed in their gallery.
+  const conditions = components.filter(({ categories }) =>
+    categories?.includes("condition")
+  )
   for (const item of components)
     await expect(
       docs.getByRole("link", { name: item.title ?? item.name, exact: true })
-    ).toHaveAttribute("href", `/docs/components/${item.name}`)
-  if (narrow) {
-    // Tapping the current page still closes the menu.
-    await docs.getByRole("link", { name: "Components", exact: true }).click()
-    await expect(docs).toBeHidden()
-    await expect(menu).toHaveAttribute("aria-expanded", "false")
-    await menu.click()
-  }
+    ).toHaveCount(conditions.includes(item) ? 0 : 1)
+  // The conditions are off the site, gallery included.
+  await expect(
+    docs.getByRole("link", { name: "Conditions", exact: true })
+  ).toHaveCount(0)
   await docs.getByRole("link", { name: "Anatomy tree" }).click()
   await expect(page).toHaveURL(/\/docs\/components\/anatomy-tree$/)
   await expect(
@@ -366,7 +392,52 @@ test("component index lists every component inside the docs layout", async ({
   await expect(
     docs.getByRole("link", { name: organ!.title ?? organ!.name, exact: true })
   ).toHaveAttribute("aria-current", "page")
+  if (narrow) {
+    // Tapping the current page still closes the menu.
+    await docs
+      .getByRole("link", { name: organ!.title ?? organ!.name, exact: true })
+      .click()
+    await expect(docs).toBeHidden()
+    await expect(menu).toHaveAttribute("aria-expanded", "false")
+  }
   expect(errors).toEqual([])
+})
+
+// Items still being designed are left out of the sidebar and the index
+// outside next dev; an installed item's docs link lands on its index.
+test("coming soon items are left out and redirect", async ({
+  page,
+  request,
+}) => {
+  // Helpers redirect to the helpers index, components to theirs.
+  const sections = registrySchema
+    .parse(await (await request.get("/r/registry.json")).json())
+    .items.filter(({ name }) => comingSoon.has(name))
+    .map(({ name, categories }) => ({
+      name,
+      section: categories?.includes("helper")
+        ? "/docs/helpers"
+        : "/docs/components",
+    }))
+  expect(sections).toHaveLength(comingSoon.size)
+  for (const { name, section } of sections) {
+    const response = await request.get(`${section}/${name}`, {
+      maxRedirects: 0,
+    })
+    expect(response.status()).toBe(307)
+    expect(
+      new URL(response.headers().location!, "http://localhost").pathname
+    ).toBe(offSitePages[section] ?? section)
+  }
+  await page.goto("/docs/components")
+  // On a phone the sidebar is in the menu.
+  if ((page.viewportSize()?.width ?? 0) < 768)
+    await page.getByRole("button", { name: "Menu", exact: true }).click()
+  const sidebar = page.getByRole("navigation", { name: "Documentation" })
+  await expect(sidebar.getByText("Patient banner")).toHaveCount(0)
+  await expect(sidebar.getByText("Soon")).toHaveCount(0)
+  for (const { name, section } of sections)
+    await expect(page.locator(`a[href="${section}/${name}"]`)).toHaveCount(0)
 })
 
 // Items installed from v0.3.0 and earlier print /docs/<name> after install.
@@ -411,13 +482,11 @@ test("the header links each section and searches the whole site", async ({
   const main = page.getByRole("navigation", { name: "Main" })
   if (narrow)
     await page.getByRole("button", { name: "Menu", exact: true }).click()
+  // Create and the unlisted sections are left out of the header.
   await expect(main.getByRole("link")).toHaveText([
     "Docs",
     "Components",
     "Organs",
-    "Blocks",
-    "Charts",
-    "Create",
   ])
   await main.getByRole("link", { name: "Organs", exact: true }).click()
   await expect(page).toHaveURL(/\/docs\/components\/organs$/)
@@ -453,16 +522,17 @@ test("the header links each section and searches the whole site", async ({
   ).toBeVisible()
   await input.fill("licen")
   await expect(dialog.getByRole("option", { name: /Licences/ })).toBeVisible()
+  // Blocks and the unlisted pages are left out.
   await input.fill("explorer 02")
-  await expect(
-    dialog.getByRole("option", { name: /Explorer 02/ })
-  ).toBeVisible()
-  await input.fill("vital")
-  await dialog.getByRole("option", { name: /^Vital signs/ }).click()
-  await expect(page).toHaveURL(/\/docs\/components\/vital-signs$/)
+  await expect(dialog.getByRole("option", { name: /Explorer 02/ })).toHaveCount(
+    0
+  )
+  await input.fill("medication")
+  await dialog.getByRole("option", { name: /^Medication schedule/ }).click()
+  await expect(page).toHaveURL(/\/docs\/components\/medication-schedule$/)
   await expect(dialog).toBeHidden()
   await expect(
-    page.getByRole("heading", { name: "Vital signs", level: 1 })
+    page.getByRole("heading", { name: "Medication schedule", level: 1 })
   ).toBeVisible()
 
   // As on shadcn/ui, phones search from the keyboard shortcut only.
@@ -491,7 +561,10 @@ test("the organs gallery shows every organ as a picture and a link", async ({
   page.on("pageerror", (error) => errors.push(error.message))
   const organs = registrySchema
     .parse(await (await request.get("/r/registry.json")).json())
-    .items.filter(({ categories }) => categories?.includes("organ"))
+    .items.filter(
+      ({ categories, name }) =>
+        categories?.includes("organ") && !isOffSite({ name, categories })
+    )
   await page.goto("/docs/components/organs")
   await expect(
     page.getByRole("heading", { name: "Organs", level: 1 })
@@ -540,6 +613,133 @@ test("the organs gallery shows every organ as a picture and a link", async ({
   expect(errors).toEqual([])
 })
 
+test("the conditions gallery shows every condition and filters by body system", async ({
+  page,
+  request,
+}, info) => {
+  test.skip(categoryOffSite("condition"), "The conditions are off the site")
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  const items = registrySchema.parse(
+    await (await request.get("/r/registry.json")).json()
+  ).items
+  const conditions = items.filter(({ categories }) =>
+    categories?.includes("condition")
+  )
+  // Read at run time, as Node needs an import attribute for JSON modules.
+  const bodySystems = JSON.parse(
+    await readFile(
+      new URL(import.meta.resolve("@workspace/registry/body-systems.json")),
+      "utf8"
+    )
+  ) as { id: string; title: string }[]
+  await page.goto("/docs/components/conditions")
+  await expect(
+    page.getByRole("heading", { name: "Conditions", level: 1 })
+  ).toBeVisible()
+  const main = page.getByRole("main")
+  const cards = main.getByRole("listitem")
+  await expect(cards).toHaveCount(conditions.length)
+  for (const item of conditions) {
+    const card = main.getByRole("link", {
+      name: item.title ?? item.name,
+      exact: true,
+    })
+    await expect(card).toHaveAttribute("href", `/docs/components/${item.name}`)
+    await expect(card.locator("img")).toHaveAttribute(
+      "src",
+      new RegExp(`url=%2Fconditions%2F${item.name}\\.webp`)
+    )
+    // Each card names its body system and the models it is drawn on.
+    const system = bodySystems.find(({ id }) => item.categories?.includes(id))!
+    const base = items.find(
+      ({ name }) =>
+        name !== "condition-viewer" &&
+        item.registryDependencies?.includes(`@organui/${name}`)
+    )
+    const text = cards.filter({
+      has: page.getByRole("link", {
+        name: item.title ?? item.name,
+        exact: true,
+      }),
+    })
+    await expect(text).toContainText(system.title)
+    await expect(text).toContainText(base!.title!, { ignoreCase: true })
+  }
+  // Choosing a body system shows only its conditions.
+  const filter = main.getByRole("group", { name: "Body system" })
+  const first = bodySystems.find(({ id }) =>
+    conditions.some(({ categories }) => categories?.includes(id))
+  )!
+  await filter.getByRole("button", { name: first.title, exact: true }).click()
+  await expect(cards).toHaveCount(
+    conditions.filter(({ categories }) => categories?.includes(first.id)).length
+  )
+  await filter.getByRole("button", { name: "All", exact: true }).click()
+  await expect(cards).toHaveCount(conditions.length)
+  await expect(
+    main.getByRole("link", { name: "Licences", exact: true })
+  ).toHaveAttribute("href", "/docs/licences")
+  await expect(page.locator("canvas")).toHaveCount(0)
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth
+    )
+  ).toBe(true)
+  const axe = await new AxeBuilder({ page }).analyze()
+  expect(axe.violations).toEqual([])
+  await page.screenshot({
+    path: info.outputPath("conditions.png"),
+    fullPage: true,
+  })
+  expect(errors).toEqual([])
+})
+
+test("a condition's timeline moves the model and panel through its course", async ({
+  page,
+}) => {
+  test.skip(categoryOffSite("condition"), "The conditions are off the site")
+  await page.goto("/docs/components/myocardial-infarction")
+  const demo = page.locator('[data-example="myocardial-infarction-demo"]')
+  const course = demo.getByRole("list", { name: "Course" })
+  const stage = (label: string) =>
+    course.getByRole("button", { name: new RegExp(`^${label} `) })
+  const said = demo.locator('[data-slot="condition-timeline"] [aria-live]')
+  await expect(stage("Occlusion")).toHaveAttribute("aria-pressed", "true")
+  await expect(said).toContainText("Occlusion:")
+  // An event opens its stage and says what happens then; the panel's
+  // investigations follow the stage.
+  await course.getByRole("button", { name: "Echo", exact: true }).click()
+  await expect(stage("Acute")).toHaveAttribute("aria-pressed", "true")
+  await expect(said).toContainText("Echo:")
+  await expect(demo.getByText("Q waves forming")).toBeVisible()
+  // Play steps through the rest of the course and stops at its end.
+  await demo.getByRole("button", { name: "Play the course" }).click()
+  await expect(stage("Healed")).toHaveAttribute("aria-pressed", "true", {
+    timeout: 6000,
+  })
+  await expect(said).toContainText("Healed:")
+  await expect(
+    demo.getByRole("button", { name: "Play the course" })
+  ).toBeVisible()
+  // The stages are one tab stop, and the arrow keys move along the course.
+  await stage("Healed").focus()
+  await page.keyboard.press("ArrowLeft")
+  await expect(stage("Acute")).toBeFocused()
+  await expect(stage("Acute")).toHaveAttribute("aria-pressed", "true")
+  await expect(stage("Healed")).toHaveAttribute("tabindex", "-1")
+  await page.keyboard.press("Home")
+  await expect(stage("Occlusion")).toBeFocused()
+  await expect(said).toContainText("Occlusion:")
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .include('[data-example="myocardial-infarction-demo"]')
+        .analyze()
+    ).violations
+  ).toEqual([])
+})
+
 test("organ pages pair the viewer with the anatomy tree", async ({
   page,
   request,
@@ -561,17 +761,15 @@ test("organ pages pair the viewer with the anatomy tree", async ({
     page.getByRole("heading", { name: "Heart", level: 1 })
   ).toBeVisible()
   const demo = page.getByRole("group", { name: "Heart example", exact: true })
-  await expect(
-    demo.getByRole("toolbar", { name: "View controls" })
-  ).toBeVisible()
+  // The demo is bare; the Controls example below shows the toolbar.
+  await expect(demo.locator("canvas")).toHaveCount(1)
+  await expect(demo.getByRole("toolbar")).toHaveCount(0)
   await demo.getByRole("button", { name: "View Code", exact: true }).click()
   await expect(demo.getByLabel("Heart code")).toContainText(
     'from "@/components/heart"'
   )
   await expect(demo.getByLabel("Heart code")).toContainText("<Heart")
-  await expect(demo.getByLabel("Heart code")).not.toContainText(
-    "controls={false}"
-  )
+  await expect(demo.getByLabel("Heart code")).toContainText("controls={false}")
   // Revealing code preserves the live default demo and its context.
   await expect(demo.locator("canvas")).toHaveCount(1)
   const headings = await page
@@ -580,26 +778,26 @@ test("organ pages pair the viewer with the anatomy tree", async ({
   expect(headings.indexOf("Installation")).toBeLessThan(
     headings.indexOf("Usage")
   )
-  expect(headings.indexOf("Usage")).toBeLessThan(
-    headings.indexOf("Without Controls")
-  )
-  const withoutControls = page.getByRole("group", {
-    name: "Heart Without Controls example",
+  expect(headings.indexOf("Usage")).toBeLessThan(headings.indexOf("Controls"))
+  const withControls = page.getByRole("group", {
+    name: "Heart Controls example",
     exact: true,
   })
-  await withoutControls.scrollIntoViewIfNeeded()
+  await withControls.scrollIntoViewIfNeeded()
   await expect(
-    withoutControls.getByRole("region", {
-      name: "Heart without controls example",
+    withControls.getByRole("region", {
+      name: "Heart with controls example",
     })
   ).toBeVisible()
-  await expect(withoutControls.getByRole("toolbar")).toHaveCount(0)
-  await withoutControls
+  await expect(
+    withControls.getByRole("toolbar", { name: "View controls" })
+  ).toBeVisible()
+  await withControls
     .getByRole("button", { name: "View Code", exact: true })
     .click()
   await expect(
-    withoutControls.getByLabel("Heart Without Controls code")
-  ).toContainText("controls={false}")
+    withControls.getByLabel("Heart Controls code")
+  ).not.toContainText("controls={false}")
   const controlled = page.getByRole("group", {
     name: "Heart Controlled Selection example",
     exact: true,
@@ -710,14 +908,8 @@ test("blocks gallery previews and installs every block", async ({
         type === "registry:block" && !categories?.includes("charts")
     )
   expect(blocks.length).toBeGreaterThan(0)
-  await page.goto("/docs")
-  if ((page.viewportSize()?.width ?? 0) < 768)
-    await page.getByRole("button", { name: "Menu", exact: true }).click()
-  await page
-    .getByRole("navigation", { name: "Main" })
-    .getByRole("link", { name: "Blocks", exact: true })
-    .click()
-  await expect(page).toHaveURL(/\/blocks$/)
+  // Blocks are off the header until they get more work, so open the page directly.
+  await page.goto("/blocks")
   await expect(
     page.getByRole("heading", { name: "Blocks", level: 1 })
   ).toBeVisible()
@@ -783,6 +975,7 @@ test("a public organ component loads its attributed hosted model", async ({
   page,
   request,
 }, info) => {
+  test.skip(offSite.has("breast"), "Breast is off the site")
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   page.on("console", (message) => {
@@ -807,7 +1000,15 @@ test("a public organ component loads its attributed hosted model", async ({
   )
   await page.goto("/docs/components/breast")
   await loaded
-  const viewer = page.getByRole("region", { name: "Breast default example" })
+  // The demo is bare, so the credit is checked in the Controls example.
+  const example = page.getByRole("group", {
+    name: "Breast Controls example",
+    exact: true,
+  })
+  await example.scrollIntoViewIfNeeded()
+  const viewer = example.getByRole("region", {
+    name: "Breast with controls example",
+  })
   await expect(viewer.getByRole("toolbar")).toBeVisible()
   await expect(viewer.getByRole("alert")).toHaveCount(0)
   await viewer.getByRole("button", { name: "Model credit" }).click()
@@ -823,6 +1024,7 @@ test("a public organ component loads its attributed hosted model", async ({
 test("vital signs example switches readings and states each status", async ({
   page,
 }, info) => {
+  test.skip(comingSoon.has("vital-signs"), "Vital signs is coming soon")
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/docs/components/vital-signs")
@@ -856,6 +1058,7 @@ test("lab results flag values in words and fit a phone", async ({
   page,
   request,
 }, info) => {
+  test.skip(comingSoon.has("lab-results"), "Lab results is coming soon")
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/docs/components/lab-results")
@@ -960,78 +1163,6 @@ test("the ECG trace page runs a live strip at the chosen rate", async ({
   expect(errors).toEqual([])
 })
 
-// Made-up tables in WHO's anthro layout, served in place of WHO's files so the
-// test neither fetches nor depends on the real standards.
-function anthroTable(median: (day: number) => number, loh = false) {
-  const lines = [`sex\tage\tl\tm\ts${loh ? "\tloh" : ""}`]
-  for (const sex of [1, 2])
-    for (let day = 0; day <= 1856; day++)
-      lines.push(
-        [
-          sex,
-          day,
-          1,
-          median(day),
-          0.1,
-          ...(loh ? [day < 731 ? "L" : "H"] : []),
-        ].join("\t")
-      )
-  return lines.join("\n")
-}
-
-test("the growth chart demo loads its tables and switches measures", async ({
-  page,
-}) => {
-  const errors: string[] = []
-  page.on("pageerror", (error) => errors.push(error.message))
-  const tables: Record<string, string> = {
-    "weianthro.txt": anthroTable((day) => 3.2 + day / 120),
-    "lenanthro.txt": anthroTable((day) => 50 + day / 30, true),
-    "hcanthro.txt": anthroTable((day) => 34 + day / 150),
-  }
-  await page.route(
-    "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/**",
-    (route) => {
-      const name = new URL(route.request().url()).pathname.split("/").at(-1)!
-      return tables[name]
-        ? route.fulfill({
-            body: tables[name],
-            headers: { "access-control-allow-origin": "*" },
-          })
-        : route.abort()
-    }
-  )
-  await page.goto("/docs/components/growth-chart")
-  await expect(
-    page.getByRole("heading", { name: "Growth chart", level: 1 })
-  ).toBeVisible()
-  const chart = page.getByRole("group", { name: "Weight-for-age, girls" })
-  const points = chart.getByRole("img", { name: /^\d+ (months?|years): / })
-  await expect(points).toHaveCount(10)
-  await page.getByRole("button", { name: "Boys", exact: true }).click()
-  await page.getByRole("button", { name: "Head", exact: true }).click()
-  await expect(
-    page.getByRole("group", { name: "Head circumference-for-age, boys" })
-  ).toBeVisible()
-  await page.getByRole("button", { name: "Length/height", exact: true }).click()
-  await page.getByRole("button", { name: "0–5 years", exact: true }).click()
-  const length = page.getByRole("group", {
-    name: "Length/height-for-age, boys",
-  })
-  await length.getByRole("img", { name: /^6 months: 65\.5 cm, / }).focus()
-  await expect(
-    length.getByRole("img", { name: /^6 months: 65\.5 cm, / })
-  ).toBeFocused()
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth
-    )
-  ).toBe(true)
-  const axe = await new AxeBuilder({ page }).analyze()
-  expect(axe.violations).toEqual([])
-  expect(errors).toEqual([])
-})
-
 test("tree, sequence field and option groups remain usable in dark mode", async ({
   page,
 }, info) => {
@@ -1044,7 +1175,11 @@ test("tree, sequence field and option groups remain usable in dark mode", async 
     "dna-helix",
     "ecg-trace",
     "vital-signs",
-  ]) {
+  ].filter(
+    (name) =>
+      !comingSoon.has(name) &&
+      !(name === "dna-helix" && categoryOffSite("molecular"))
+  )) {
     await page.goto(`/docs/components/${name}`)
     await expect(page.locator("html")).toHaveClass(/dark/)
     if (name === "anatomy-tree") {
@@ -1063,6 +1198,10 @@ test("tree, sequence field and option groups remain usable in dark mode", async 
       await heart.press("Enter")
       await expect(heart).toHaveAttribute("aria-selected", "true")
     } else if (name === "dna-helix") {
+      // The example mounts when it scrolls into view, as 3D examples do.
+      await page
+        .locator('[data-example="dna-helix-sequence"]')
+        .scrollIntoViewIfNeeded()
       const sequence = page.getByRole("textbox", { name: "Sequence, 5′ to 3′" })
       await sequence.fill("ATGC")
       await expect(sequence).toHaveValue("ATGC")
@@ -1094,8 +1233,9 @@ test("component previews reveal copyable code without resetting the demo", async
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await page.goto("/docs/components/anatomy-tree")
+  // The example that shows its state, so a reset would show.
   const example = page.getByRole("group", {
-    name: "Anatomy tree example",
+    name: "Selection and Visibility example",
     exact: true,
   })
   await example
@@ -1106,12 +1246,12 @@ test("component previews reveal copyable code without resetting the demo", async
   const reveal = example.getByRole("button", { name: "View Code", exact: true })
   await reveal.focus()
   await reveal.press("Enter")
-  const snippet = example.getByLabel("Anatomy tree code")
+  const snippet = example.getByLabel("Selection and Visibility code")
   await expect(snippet).toBeFocused()
   const expectedSource = (
     await readFile(
       new URL(
-        "examples/anatomy-tree-demo.tsx",
+        "examples/anatomy-tree-state.tsx",
         import.meta.resolve("web/package.json")
       ),
       "utf8"
@@ -1137,7 +1277,7 @@ test("component previews reveal copyable code without resetting the demo", async
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
 
-test("image viewer docs scroll slices, window and read DICOM files", async ({
+test("scan viewer docs scroll slices, window and read DICOM files", async ({
   page,
 }, info) => {
   const errors: string[] = []
@@ -1145,9 +1285,9 @@ test("image viewer docs scroll slices, window and read DICOM files", async ({
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text())
   })
-  await page.goto("/docs/components/image-viewer")
-  // The main demo; the examples below it have their own.
-  const demo = page.locator('[data-example="image-viewer-demo"]')
+  await page.goto("/docs/components/scan-viewer")
+  // The Open DICOM Files example, which shows the viewer's state.
+  const demo = page.locator('[data-example="scan-viewer-dicom"]')
   const state = page.getByRole("status").filter({ hasText: "Slice" })
   await expect(state).toHaveText("Slice 16 of 32 · Window 80 / level 40")
   const stage = page.getByRole("region", { name: "Head phantom" })
@@ -1207,14 +1347,16 @@ test("image viewer docs scroll slices, window and read DICOM files", async ({
       })
     ),
   }))
-  await page.getByLabel("Open DICOM files").setInputFiles(files)
+  await page
+    .getByLabel("Open DICOM files", { exact: true })
+    .setInputFiles(files)
   await expect(state).toHaveText("Slice 2 of 3 · Window 80 / level 40")
   await expect(
     page
       .getByRole("region", { name: "3 DICOM files" })
       .getByRole("img", { name: "3 DICOM files, slice 2 of 3, Head phantom" })
   ).toBeVisible()
-  await page.getByLabel("Open DICOM files").setInputFiles({
+  await page.getByLabel("Open DICOM files", { exact: true }).setInputFiles({
     name: "notes.txt",
     mimeType: "text/plain",
     buffer: Buffer.from("not an image"),
@@ -1224,7 +1366,7 @@ test("image viewer docs scroll slices, window and read DICOM files", async ({
     "This is not a DICOM Part 10 file."
   )
   await page.screenshot({
-    path: info.outputPath("image-viewer.png"),
+    path: info.outputPath("scan-viewer.png"),
     fullPage: true,
   })
   expect(errors).toEqual([])
@@ -1291,11 +1433,20 @@ test("helper and utility pages show a working example and pass an accessibility 
   page,
   request,
 }) => {
+  test.skip(
+    categoryOffSite("helper") && categoryOffSite("utility"),
+    "Helpers and utilities are off the site"
+  )
+  // An accessibility scan per page; the list grows with every helper.
+  test.setTimeout(90_000)
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   const helpers = registrySchema
     .parse(await (await request.get("/r/registry.json")).json())
-    .items.filter(({ categories }) => categories?.includes("helper"))
+    .items.filter(
+      ({ categories, name }) =>
+        categories?.includes("helper") && !comingSoon.has(name)
+    )
   expect(helpers.length).toBeGreaterThan(0)
   const pages = [
     ...helpers.map((item) => ({
@@ -1388,7 +1539,8 @@ test("AI Elements cite sources, mark unsupported claims and record review", asyn
   ).toBeDisabled()
   await example.getByRole("button", { name: "Cancel" }).click()
   await example.getByRole("button", { name: "Approve" }).click()
-  await expect(example).toContainText("Approved by Dr A. Rivera")
+  await expect(example).toContainText("Approved")
+  await expect(example).toContainText("By Dr A. Rivera")
   await expect(example.getByRole("note")).toContainText(
     "AI-generated, reviewed"
   )
@@ -1423,7 +1575,7 @@ test("themes redirect to create, which gives the commands", async ({
   await settings.getByRole("combobox", { name: "Theme" }).click()
   await page.getByRole("option", { name: "Blue" }).click()
   await settings.getByRole("button", { name: /OrganUI items/ }).click()
-  await page.getByRole("checkbox", { name: "Lab results table" }).click()
+  await page.getByRole("checkbox", { name: "Medication schedule" }).click()
   await page.keyboard.press("Escape")
   await expect(settings).not.toContainText("--preset b0")
   await getCode.click()
@@ -1435,7 +1587,7 @@ test("themes redirect to create, which gives the commands", async ({
   ).toContainText("/r/styles/{style}/{name}.json")
   await expect(
     dialog.getByRole("region", { name: "Add OrganUI items" })
-  ).toContainText("@organui/vital-signs @organui/lab-results")
+  ).toContainText("@organui/body-map @organui/medication-schedule")
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   expect(errors).toEqual([])
 })
@@ -1509,19 +1661,14 @@ test("component pages end with examples and an API reference", async ({
     ["body-map", "BodyMap"],
     ["dermatome-map", "DermatomeMap"],
     ["ecg-trace", "EcgTrace"],
-    ["growth-chart", "GrowthChart"],
-    ["lab-results", "LabResultsTable"],
     ["medication-schedule", "MedicationSchedule"],
-    ["vital-signs", "VitalSigns"],
   ] as const) {
     await page.goto(`/docs/components/${name}`)
-    await expect(
-      page.getByRole("heading", { name: "Examples", level: 2 })
-    ).toBeVisible()
-    // Each example has a linkable heading and a live preview.
-    expect(
-      await page.getByRole("heading", { level: 3 }).count()
-    ).toBeGreaterThanOrEqual(2)
+    // As on shadcn/ui, each example is its own section with a linkable
+    // heading and a live preview, after the page's own demo.
+    await expect
+      .poll(() => page.locator("[data-example]").count())
+      .toBeGreaterThanOrEqual(3)
     const props = page.getByRole("table", { name: `${component} props` })
     await expect(props).toBeVisible()
     expect(await props.getByRole("row").count()).toBeGreaterThan(2)

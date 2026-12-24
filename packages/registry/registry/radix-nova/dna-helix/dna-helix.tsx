@@ -54,7 +54,7 @@ export type DnaHelixHandle = {
   reset: () => void
 }
 
-export type DnaHelixProps = {
+export type DnaHelixProps = Omit<React.ComponentProps<"div">, "ref"> & {
   /** One strand, read 5′ to 3′. Whitespace is ignored; only A, C, G and T are allowed. */
   sequence?: string
   /** Base pair index, from 0 at the 5′ end. */
@@ -69,8 +69,6 @@ export type DnaHelixProps = {
   controls?: boolean
   /** The accessible name of the viewer. */
   label?: string
-  /** Classes for the root element. */
-  className?: string
   /** Rotates, zooms and resets the camera from your own controls. */
   ref?: React.Ref<DnaHelixHandle>
 }
@@ -124,6 +122,45 @@ const TWIST = (34.3 * Math.PI) / 180
 const RADIUS = 9
 const MINOR_GROOVE = (140 * Math.PI) / 180
 const STAGE_TONE = new Color("#e4e3dc")
+
+// Faded parts blend towards the stage, so its tone follows the theme: the
+// theme's --muted, resolved through a canvas because three.js cannot parse
+// oklch(), and read again when the theme changes. Returns a count that
+// changes each time, for effects that repaint.
+function useStageTone(host: React.RefObject<HTMLElement | null>) {
+  const [version, setVersion] = React.useState(0)
+  React.useEffect(() => {
+    const read = () => {
+      const muted = host.current
+        ? getComputedStyle(host.current).getPropertyValue("--muted").trim()
+        : ""
+      const context = muted
+        ? document
+            .createElement("canvas")
+            .getContext("2d", { willReadFrequently: true })
+        : null
+      if (!context) return
+      context.fillStyle = muted
+      context.fillRect(0, 0, 1, 1)
+      const [r, g, b] = context.getImageData(0, 0, 1, 1).data
+      STAGE_TONE.setStyle(`rgb(${r}, ${g}, ${b})`)
+      setVersion((count) => count + 1)
+    }
+    read()
+    const observer = new MutationObserver(read)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "style", "data-theme"],
+    })
+    const scheme = matchMedia("(prefers-color-scheme: dark)")
+    scheme.addEventListener("change", read)
+    return () => {
+      observer.disconnect()
+      scheme.removeEventListener("change", read)
+    }
+  }, [host])
+  return version
+}
 const STRAND_COLORS = ["#6b7a8c", "#9a8770"] as const
 const UP = new Vector3(0, 1, 0)
 
@@ -348,9 +385,9 @@ function Strands({
           onFocus={() => setFocus(pair.index)}
           onClick={() => onSelect(pair.index)}
           className={cn(
-            "flex min-w-5 flex-col items-center rounded px-0.5 py-0.5 leading-tight hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring",
-            pair.index === selected &&
-              "bg-primary text-primary-foreground hover:bg-primary"
+            "flex flex-col items-center gap-0.5 rounded-md p-px hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring",
+            // An outline, not a fill, so the selected pair keeps its colours.
+            pair.index === selected && "bg-muted ring-1 ring-foreground"
           )}
         >
           {[pair.base, pair.partner].map((base, strand) => (
@@ -358,12 +395,13 @@ function Strands({
             // so voice control matches them against the accessible name.
             <React.Fragment key={strand}>
               {strand > 0 && " "}
-              <span className="flex items-center gap-0.5">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full"
-                  style={{ backgroundColor: nucleobaseColors[base] }}
-                />
+              {/* The base's colour behind its letter, as one tile. */}
+              <span
+                className="flex size-4.5 items-center justify-center rounded-sm"
+                style={{
+                  backgroundColor: `color-mix(in oklch, ${nucleobaseColors[base]} 30%, transparent)`,
+                }}
+              >
                 {base}
               </span>
             </React.Fragment>
@@ -391,8 +429,10 @@ export function DnaHelix({
   label = "Interactive DNA double helix",
   className,
   ref,
+  ...props
 }: DnaHelixProps) {
   const host = React.useRef<HTMLDivElement>(null)
+  const tone = useStageTone(host)
   const parsed = React.useMemo(() => {
     try {
       const pairs = dnaBasePairs(sequence)
@@ -629,7 +669,7 @@ export function DnaHelix({
 
   React.useEffect(() => {
     engine?.paint(selected)
-  }, [engine, selected])
+  }, [engine, selected, tone])
 
   React.useEffect(() => {
     engine?.spin(spinning)
@@ -663,8 +703,10 @@ export function DnaHelix({
 
   return (
     <div
+      data-slot="dna-helix"
+      {...props}
       className={cn(
-        "flex h-96 w-full flex-col overflow-hidden rounded-xl border bg-muted/30 text-sm text-foreground",
+        "flex h-[28rem] w-full flex-col overflow-hidden rounded-xl border bg-muted/30 text-sm text-foreground",
         className
       )}
     >
@@ -799,10 +841,9 @@ export function DnaHelix({
             Drag to rotate · Scroll or pinch to zoom
           </p>
         )}
-        <p
-          aria-live="polite"
-          className="pointer-events-none absolute right-2 bottom-1.5 left-2 truncate text-[11px] text-muted-foreground"
-        >
+        {/* Announced as it changes. Apps that show the pair get it from
+            onSelectionChange. */}
+        <p aria-live="polite" className="sr-only">
           {status}
         </p>
       </div>

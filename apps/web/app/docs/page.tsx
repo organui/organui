@@ -3,11 +3,10 @@ import { DocsHeader } from "@/components/docs-header"
 import { DocsHeading } from "@/components/docs-heading"
 import { DocsPager } from "@/components/docs-pager"
 import {
-  componentGroups,
+  shownGroups,
   docsMetadata,
   guides,
   organs,
-  registryBlocks,
   registryItems,
 } from "@/lib/registry"
 
@@ -23,7 +22,7 @@ export default function Page() {
       <DocsHeader href="/docs" title="Introduction">
         <p className="text-[1.05rem] text-balance text-muted-foreground sm:text-base md:max-w-[80%]">
           OrganUI is a set of interface components for healthcare and life
-          sciences: 3D anatomy, clinical charts, molecules and medical images.
+          sciences: 3D anatomy, clinical charts and medical images.
         </p>
       </DocsHeader>
       <section className="flex flex-col gap-4">
@@ -35,15 +34,14 @@ export default function Page() {
           on, and from then on it is your code to read and change.
         </p>
         <p>
-          The registry has {registryItems.length} components and{" "}
-          {registryBlocks.length} blocks.{" "}
-          {componentGroups
+          The site documents {registryItems.length} components.{" "}
+          {shownGroups
             .map(
               ({ id, title }) =>
                 `${title}: ${registryItems.filter((item) => item.group === id).length}`
             )
             .join(", ")}
-          , of which {organs.length} are organs built on one shared 3D viewer.
+          . The {organs.length} organs are built on one shared 3D viewer.
         </p>
       </section>
       <section className="flex flex-col gap-4">
@@ -67,15 +65,6 @@ export default function Page() {
             <span className="text-muted-foreground">
               {" "}
               — every component with a preview and its install command.
-            </span>
-          </li>
-          <li>
-            <Link href="/blocks" className="font-medium underline">
-              Blocks
-            </Link>
-            <span className="text-muted-foreground">
-              {" "}
-              — whole layouts, such as a viewer with its anatomy panel.
             </span>
           </li>
         </ul>

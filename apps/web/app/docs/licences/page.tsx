@@ -58,10 +58,10 @@ export default async function Page() {
       <section className="flex flex-col gap-4">
         <DocsHeading id="models">3D models</DocsHeading>
         <p>
-          Organs and the cell load a GLB model at runtime; the component file
-          holds only its structures, views and credit. The models are under CC
-          BY, CC BY-SA or CC0, per model. The BY licences require credit, and
-          ShareAlike ones also cover adapted versions of the model.
+          Organs, conditions and the cell load a GLB model at runtime; the
+          component file holds only its structures, views and credit. The models
+          are under CC BY, CC BY-SA or CC0, per model. The BY licences require
+          credit, and ShareAlike ones also cover adapted versions of the model.
         </p>
         <p>
           The viewer shows each model&apos;s credit, linked to its licence and
@@ -123,10 +123,7 @@ export default async function Page() {
         <DocsHeading id="data">Sample data</DocsHeading>
         <ul className="flex list-disc flex-col gap-3 pl-5">
           <li>
-            <Link href="/docs/components/molecule-viewer" className="underline">
-              Molecule viewer
-            </Link>{" "}
-            ships no structures. The demo&apos;s crambin (PDB{" "}
+            Molecule viewer ships no structures. The demo&apos;s crambin (PDB{" "}
             <a className="underline" href="https://www.rcsb.org/structure/1CRN">
               1CRN
             </a>
@@ -142,29 +139,7 @@ export default async function Page() {
             <code>attribution=&#123;false&#125;</code>.
           </li>
           <li>
-            <Link href="/docs/components/growth-chart" className="underline">
-              Growth chart
-            </Link>{" "}
-            ships no growth data and no code that downloads it: you pass the
-            reference tables. Only this site&apos;s demo fetches the WHO Child
-            Growth Standards, © World Health Organization, under{" "}
-            <a
-              className="underline"
-              href="https://www.gnu.org/licenses/gpl-3.0.html"
-            >
-              GPL-3
-            </a>
-            ; WHO requires{" "}
-            <a
-              className="underline"
-              href="https://www.who.int/about/policies/publishing/copyright"
-            >
-              permission for commercial use
-            </a>
-            .
-          </li>
-          <li>
-            The image viewer&apos;s head phantom, the synthetic ECG, and the
+            The scan viewer&apos;s head phantom, the synthetic ECG, and the
             vital signs, lab results and medication examples are generated or
             written for OrganUI, and MIT like the code.
           </li>

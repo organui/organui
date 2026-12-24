@@ -28,6 +28,11 @@ export const larynxModel: OrganModel = {
       name: "Superior",
       direction: [0, 1, 0.35],
     },
+    {
+      name: "Vocal cords",
+      direction: [0, 1, 0],
+      structureIds: ["vocal-ligaments", "arytenoid-cartilages", "vocalis"],
+    },
   ],
   structures: [
     {
@@ -188,7 +193,7 @@ export const larynxModel: OrganModel = {
       group: "Neighbouring organs",
       color: "#a5675f",
       description:
-        "A hormone gland wrapped around the front of the upper trachea. Its isthmus crosses the trachea just below the cricoid cartilage.",
+        "A hormone gland wrapped around the front of the upper trachea. Its isthmus crosses the trachea over its second to fourth rings, below the cricoid cartilage.",
     },
   ],
   attribution: {

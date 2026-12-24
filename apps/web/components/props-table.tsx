@@ -14,7 +14,7 @@ import { DocsHeading } from "@/components/docs-heading"
 // every prop, read from the component's own types, doc comments and
 // defaults (packages/registry/component-api.json).
 export function PropsTable({ item }: { item: keyof typeof api }) {
-  const { component, props } = api[item]
+  const { component, props, element } = api[item]
   return (
     <section className="flex min-w-0 flex-col gap-4">
       <DocsHeading id="api-reference">API Reference</DocsHeading>
@@ -42,7 +42,14 @@ export function PropsTable({ item }: { item: keyof typeof api }) {
               </TableCell>
               <TableCell className="whitespace-normal">
                 <code className="break-words">{prop.type}</code>
-                <p className="mt-1 text-muted-foreground">{prop.description}</p>
+                <p className="mt-1 text-muted-foreground">
+                  {/* `code` in a JSDoc comment shows as code. */}
+                  {prop.description
+                    .split(/`([^`]+)`/)
+                    .map((part, index) =>
+                      index % 2 ? <code key={index}>{part}</code> : part
+                    )}
+                </p>
               </TableCell>
               <TableCell className="align-top">
                 {prop.required ? (
@@ -57,6 +64,13 @@ export function PropsTable({ item }: { item: keyof typeof api }) {
           ))}
         </TableBody>
       </Table>
+      {element && (
+        <p className="text-muted-foreground">
+          Any other prop, such as <code>className</code>, <code>id</code> or{" "}
+          <code>aria-*</code>, is passed to the root{" "}
+          <code>{`<${element}>`}</code>.
+        </p>
+      )}
     </section>
   )
 }

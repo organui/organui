@@ -1,12 +1,13 @@
 import { cache } from "react"
 import { examples } from "./_examples"
+import { ExamplePreview } from "./_preview"
 
 export const organExampleVariants = [
   {
-    suffix: "without-controls",
-    title: "Without Controls",
+    suffix: "controls",
+    title: "Controls",
     description:
-      "Hide the built-in view, zoom, and reset controls while keeping camera interaction and attribution.",
+      "By default the stage has a view menu, zoom and reset. The demo at the top hides them with controls={false}, keeping camera interaction and attribution.",
   },
   {
     suffix: "controlled",
@@ -29,8 +30,8 @@ export const getRegistryExample = cache(async (name: string) => {
     return {
       name,
       title: definition.title,
-      file: definition.file,
-      component: await definition.render(),
+      file: `${name}.tsx`,
+      component: <ExamplePreview name={name} />,
       lazy: definition.lazy ?? false,
     }
 
