@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const prostateModel: OrganModel = {
   name: "Prostate",
-  src: "https://cdn.jsdelivr.net/gh/organui/prostate-3d@204c67a54226a19868abd0a5e8449a7f82827bf9/public/models/prostate.glb",
-  bytes: 1250112,
+  src: "https://cdn.jsdelivr.net/gh/organui/prostate-3d@82e0bd76962451b63b303681f8d1558ceb0c3653/public/models/prostate.glb",
+  bytes: 248812,
   defaultView: "Anterior",
   views: [
     {

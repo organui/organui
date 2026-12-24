@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const thymusModel: OrganModel = {
   name: "Thymus",
-  src: "https://cdn.jsdelivr.net/gh/organui/thymus-3d@4ec5c8f1dd75c7df93c94fbc1eb610dafec9d06c/public/models/thymus.glb",
-  bytes: 4228216,
+  src: "https://cdn.jsdelivr.net/gh/organui/thymus-3d@9f92fc991fe76262d23654e93bf96eb02312f9de/public/models/thymus.glb",
+  bytes: 774340,
   defaultView: "Anterior",
   views: [
     {

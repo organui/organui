@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const spinalCordModel: OrganModel = {
   name: "Spinal cord",
-  src: "https://cdn.jsdelivr.net/gh/organui/spinal-cord-3d@3e26f98b847fcdf5c920e62eb622174e9de7b297/public/models/spinal-cord.glb",
-  bytes: 5104752,
+  src: "https://cdn.jsdelivr.net/gh/organui/spinal-cord-3d@7c03f09a4d43f886934d59e669e2eebf7ab779e1/public/models/spinal-cord.glb",
+  bytes: 1124556,
   defaultView: "Left lateral",
   views: [
     {

@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const tongueModel: OrganModel = {
   name: "Tongue",
-  src: "https://cdn.jsdelivr.net/gh/organui/tongue-3d@38841f8ebc82849f56e891b79b2daca9591e0806/public/models/tongue.glb",
-  bytes: 1295752,
+  src: "https://cdn.jsdelivr.net/gh/organui/tongue-3d@c1ffe403e31e6df8050773efcc572d482bc69adf/public/models/tongue.glb",
+  bytes: 275664,
   defaultView: "Left lateral",
   views: [
     {

@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const heartModel: OrganModel = {
   name: "Heart",
-  src: "https://cdn.jsdelivr.net/gh/organui/heart-3d@c72ce6654ff8e282942f97750d3104f55ef4fc3d/public/models/heart.glb",
-  bytes: 2524400,
+  src: "https://cdn.jsdelivr.net/gh/organui/heart-3d@7ee11784b54b4db02332fc9fc8f9b8c6b49862d8/public/models/heart.glb",
+  bytes: 491584,
   defaultView: "Anterior",
   views: [
     {

@@ -8,8 +8,8 @@ import {
 // repository under its own licence; see attribution.source.
 export const lymphModel: OrganModel = {
   name: "Lymph node",
-  src: "https://cdn.jsdelivr.net/gh/organui/lymph-3d@ce6d0cf9c1b632d0e109fc84139e14d0b5cbd651/public/models/lymph-node.glb",
-  bytes: 6116076,
+  src: "https://cdn.jsdelivr.net/gh/organui/lymph-3d@087c1b9ccc64a323332cf80f02233f6960e2764c/public/models/lymph-node.glb",
+  bytes: 1140104,
   defaultView: "Front",
   hiddenIds: ["capsule"],
   views: [
