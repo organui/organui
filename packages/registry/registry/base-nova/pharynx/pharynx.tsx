@@ -8,7 +8,7 @@ import {
 // repository under its own licence; see attribution.source.
 export const pharynxModel: OrganModel = {
   name: "Pharynx",
-  src: "https://cdn.jsdelivr.net/gh/organui/pharynx-3d@14d14ef2929c0651a76dbd3722595ceec3228d65/public/models/pharynx.glb",
+  src: "https://cdn.jsdelivr.net/gh/organui/pharynx-3d@d693a89a6579d0a4e7b3b8720da6d260fea09dd5/public/models/pharynx.glb",
   bytes: 1339048,
   defaultView: "Posterior",
   views: [
