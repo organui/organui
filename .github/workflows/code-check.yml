@@ -20,9 +20,15 @@ concurrency:
 jobs:
   # A pull request that changes what the registry installs carries a
   # changeset, which becomes its line in the release notes.
+  # Skipped for Dependabot, whose lockfile bumps install nothing new (a
+  # range that must move fails the tests instead), and for the release pull
+  # request, which consumes the changesets this would ask for.
   changeset:
     name: bunx changeset status
-    if: github.event_name == 'pull_request'
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      github.head_ref != 'changeset-release/master'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -66,3 +72,7 @@ jobs:
         with:
           turbo-cache: ${{ matrix.task }}
       - run: bunx turbo run ${{ matrix.task }} ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+        # Checkout leaves no local base branch, only origin's. Without this,
+        # --affected can't find the base and runs every package.
+        env:
+          TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
