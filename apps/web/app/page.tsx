@@ -7,7 +7,6 @@ import { cn } from "@workspace/ui/lib/utils"
 
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import liver from "@/public/home/liver.webp"
 
 export const metadata: Metadata = {
   title: { absolute: site.title },
@@ -55,7 +54,7 @@ export default function Page() {
             free for the text on wide screens. */}
         <div className="relative min-h-60 w-full flex-1 lg:absolute lg:inset-y-0 lg:left-[4vw] lg:w-[72vw]">
           <Image
-            src={liver}
+            src="/home/liver.webp"
             alt="A human liver seen from the front, with the gallbladder below its lower edge"
             preload
             fill
