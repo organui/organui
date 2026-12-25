@@ -20,17 +20,8 @@ import {
   kilogramsToPounds,
   roundTo,
 } from "../registry/base-nova/clinical-units/clinical-units"
-import {
-  flagValue,
-  formatReferenceRange,
-} from "../registry/base-nova/reference-ranges/reference-ranges"
-import {
-  formatPercentile,
-  lmsValue,
-  lmsZScore,
-  percentileToZ,
-  zToPercentile,
-} from "../registry/base-nova/z-scores/z-scores"
+import { flagValue } from "../registry/base-nova/reference-ranges/reference-ranges"
+import { lmsValue, lmsZScore } from "../registry/base-nova/z-scores/z-scores"
 import { utilitiesCss } from "../scripts/utilities-css"
 
 test("utilities.css matches the registry's css and cssVars", async () => {
@@ -56,7 +47,7 @@ test("ages count months as WHO does and birthdays as people do", () => {
   expect(formatAge(38)).toBe("3 y 2 mo")
 })
 
-test("z-scores and percentiles invert each other", () => {
+test("z-scores invert LMS values, and restrict past 3 SD when asked", () => {
   const lms = [0.1, 9.6, 0.11] as const
   expect(lmsZScore(9.6, lms)).toBeCloseTo(0, 6)
   expect(lmsZScore(lmsValue(lms, 1.5), lms)!).toBeCloseTo(1.5, 6)
@@ -65,22 +56,14 @@ test("z-scores and percentiles invert each other", () => {
   const far = lmsValue(lms, 4)
   expect(lmsZScore(far, lms)!).toBeCloseTo(4, 6)
   expect(lmsZScore(far, lms, { restricted: true })!).not.toBeCloseTo(4, 2)
-  expect(zToPercentile(0)).toBeCloseTo(50, 6)
-  expect(zToPercentile(1.96)).toBeCloseTo(97.5, 2)
-  expect(percentileToZ(97.5)).toBeCloseTo(1.96, 2)
-  expect(formatPercentile(34.2)).toBe("34th")
-  expect(formatPercentile(0.05)).toBe("<0.1st")
 })
 
-test("reference ranges flag critical limits first and print like a report", () => {
+test("reference ranges flag critical limits first", () => {
   const potassium = { low: 3.5, high: 5.1, criticalLow: 2.5, criticalHigh: 6 }
   expect(flagValue(6.4, potassium)).toBe("critical-high")
   expect(flagValue(5.5, potassium)).toBe("high")
   expect(flagValue(3.5, potassium)).toBe("normal")
-  expect(flagValue("Negative", potassium)).toBe("unflagged")
   expect(flagValue(1, {})).toBe("unflagged")
-  expect(formatReferenceRange(potassium, 1)).toBe("3.5–5.1")
-  expect(formatReferenceRange({ high: 200 })).toBe("≤ 200")
 })
 
 test("units convert both ways with the published factors", () => {

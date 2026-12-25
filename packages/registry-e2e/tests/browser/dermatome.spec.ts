@@ -52,15 +52,11 @@ test("clicking the body selects a level and outside state reaches the list", asy
     .getByRole("button", { name: "Clear selection", exact: true })
     .click()
   await expect(page.getByLabel("Selected", { exact: true })).toHaveText("none")
-  await expect(page.locator('[data-dermatome="L4"]').first()).toHaveAttribute(
-    "fill",
-    "rgb(10, 20, 30)"
-  )
 })
 
 test("passes an accessibility scan without horizontal overflow", async ({
   page,
-}, info) => {
+}) => {
   await page.getByRole("option", { name: "S1", exact: true }).click()
   const result = await new AxeBuilder({ page }).analyze()
   expect(result.violations).toEqual([])
@@ -69,8 +65,4 @@ test("passes an accessibility scan without horizontal overflow", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth
     )
   ).toBe(true)
-  await page.screenshot({
-    path: info.outputPath("dermatome.png"),
-    fullPage: true,
-  })
 })

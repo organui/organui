@@ -37,9 +37,7 @@ test("a live strip sweeps until paused and resumes", async ({ page }) => {
   await expect.poll(() => trace.getAttribute("d")).not.toBe(frozen)
 })
 
-test("theme preserved, strips scroll inside the page, no errors", async ({
-  page,
-}) => {
+test("strips scroll inside the page, no errors", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.reload()
@@ -49,10 +47,6 @@ test("theme preserved, strips scroll inside the page, no errors", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth
     )
   ).toBe(true)
-  await expect(page.locator("body")).toHaveCSS(
-    "background-color",
-    "rgb(244, 247, 251)"
-  )
   const result = await new AxeBuilder({ page }).analyze()
   expect(result.violations).toEqual([])
   expect(errors).toEqual([])

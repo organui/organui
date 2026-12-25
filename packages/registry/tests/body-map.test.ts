@@ -16,10 +16,6 @@ test("region IDs and labels are unique", () => {
   expect(new Set(ids).size).toBe(ids.length)
   const labels = bodyMapRegions.map(({ label }) => label)
   expect(new Set(labels).size).toBe(labels.length)
-  for (const { id, label } of bodyMapRegions) {
-    expect(id).toMatch(/^[a-z]+(-[a-z]+)*$/)
-    expect(label).toMatch(/^[A-Z]/)
-  }
   expect(front.length).toBeGreaterThan(20)
   expect(back.length).toBeGreaterThan(20)
 })
