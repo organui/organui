@@ -1,0 +1,59 @@
+{
+  "structures": {
+    "left-testis": {
+      "sources": ["VisceralSystem100.fbx#Testisl"],
+      "subdivide": 1
+    },
+    "right-testis": {
+      "sources": ["VisceralSystem100.fbx#Testisr"],
+      "subdivide": 1
+    },
+    "left-epididymis": {
+      "sources": ["VisceralSystem100.fbx#Epididymisl"],
+      "subdivide": 1
+    },
+    "right-epididymis": {
+      "sources": ["VisceralSystem100.fbx#Epididymisr"],
+      "subdivide": 1
+    },
+    "left-deferent-duct": {
+      "sources": ["VisceralSystem100.fbx#Ductus_deferensl"]
+    },
+    "right-deferent-duct": {
+      "sources": ["VisceralSystem100.fbx#Ductus_deferensr"]
+    },
+    "left-ejaculatory-duct": {
+      "sources": ["VisceralSystem100.fbx#Ejaculatory_ductl"]
+    },
+    "right-ejaculatory-duct": {
+      "sources": ["VisceralSystem100.fbx#Ejaculatory_ductr"]
+    },
+    "left-testicular-artery": {
+      "sources": ["CardioVascular41.fbx#Left_testicular_artery"]
+    },
+    "right-testicular-artery": {
+      "sources": ["CardioVascular41.fbx#Right_testicular_arteryr"]
+    },
+    "left-testicular-vein": {
+      "sources": ["CardioVascular41.fbx#Left_testicular_vein"]
+    },
+    "right-testicular-vein": {
+      "sources": ["CardioVascular41.fbx#Right_testicular_vein"]
+    },
+    "left-seminal-vesicle": {
+      "sources": ["VisceralSystem100.fbx#Seminal_glandl"],
+      "subdivide": 1
+    },
+    "right-seminal-vesicle": {
+      "sources": ["VisceralSystem100.fbx#Seminal_glandr"],
+      "subdivide": 1
+    },
+    "prostate": {
+      "sources": ["VisceralSystem100.fbx#Prostate"],
+      "subdivide": 1
+    },
+    "bladder": {
+      "sources": ["VisceralSystem100.fbx#Urinary_bladder"]
+    }
+  }
+}
