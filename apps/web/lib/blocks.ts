@@ -7,8 +7,8 @@ import Explorer01 from "@workspace/registry/blocks/explorer-01/page"
 import Explorer02 from "@workspace/registry/blocks/explorer-02/page"
 import Explorer03 from "@workspace/registry/blocks/explorer-03/page"
 
-// The page each block installs, rendered alone at /view/<name> for the
-// previews on /blocks. A block missing here has no preview, which the browser
+// The page each block or template installs, rendered alone at /view/<name> for
+// the previews on /blocks and /templates. A block missing here has no preview, which the browser
 // suite catches.
 export const blockPages: Record<string, ComponentType> = {
   "explorer-01": Explorer01,

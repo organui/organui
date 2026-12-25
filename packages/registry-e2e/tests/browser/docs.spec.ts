@@ -509,6 +509,7 @@ test("the header links each section and searches the whole site", async ({
     "Docs",
     "Components",
     "Organs",
+    "Templates",
   ])
   await main.getByRole("link", { name: "Organs", exact: true }).click()
   await expect(page).toHaveURL(/\/docs\/components\/organs$/)
@@ -965,10 +966,12 @@ test("blocks gallery previews and installs every block", async ({
   )
   const blocks = registrySchema
     .parse(await (await request.get("/r/registry.json")).json())
-    // Charts are blocks too, shown on /charts.
+    // Charts and templates are blocks too, on /charts and /templates.
     .items.filter(
       ({ type, categories }) =>
-        type === "registry:block" && !categories?.includes("charts")
+        type === "registry:block" &&
+        !categories?.includes("charts") &&
+        !categories?.includes("template")
     )
   expect(blocks.length).toBeGreaterThan(0)
   // Blocks are off the header until they get more work, so open the page directly.
@@ -1032,6 +1035,38 @@ test("blocks gallery previews and installs every block", async ({
   expect(axe.violations).toEqual([])
   await page.screenshot({ path: info.outputPath("blocks.png"), fullPage: true })
   expect(errors).toEqual([])
+})
+
+test("the templates page lists every template", async ({ page, request }) => {
+  const templates = registrySchema
+    .parse(await (await request.get("/r/registry.json")).json())
+    .items.filter(({ categories }) => categories?.includes("template"))
+  await page.goto("/templates")
+  await expect(
+    page.getByRole("heading", { name: "Templates", level: 1 })
+  ).toBeVisible()
+  const main = page.getByRole("main")
+  // Until the first template lands, the page points to the organs.
+  await expect(
+    main.getByRole("link", { name: "Browse Organs", exact: true })
+  ).toHaveCount(templates.length ? 0 : 1)
+  await expect(main.getByRole("heading", { level: 2 })).toHaveCount(
+    templates.length
+  )
+  for (const { name } of templates) {
+    await expect(main.locator(`#${name}`).getByRole("link")).toHaveAttribute(
+      "href",
+      `/view/${name}`
+    )
+    expect((await request.get(`/view/${name}`)).ok()).toBe(true)
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth
+    )
+  ).toBe(true)
+  const axe = await new AxeBuilder({ page }).analyze()
+  expect(axe.violations).toEqual([])
 })
 
 test("a public organ component loads its attributed hosted model", async ({
