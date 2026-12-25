@@ -74,9 +74,8 @@ export default async function Page() {
           <Link href="/docs/components/organs" className="underline">
             organs gallery
           </Link>{" "}
-          and the liver on the homepage are renderings of these models, so each
-          is shared under its model&apos;s licence and credited in the table
-          below.
+          and on the homepage are renderings of these models, so each is shared
+          under its model&apos;s licence and credited in the table below.
         </p>
         <Table
           tabIndex={0}

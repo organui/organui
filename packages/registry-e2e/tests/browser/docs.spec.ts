@@ -183,27 +183,29 @@ test(
   }
 )
 
-test("homepage shows the liver and its links without overflow", async ({
+test("homepage opens each organ behind the names without overflow", async ({
   page,
-}) => {
+}, info) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/")
-  const liver = page.getByRole("img", { name: /human liver/ })
-  await expect(liver).toBeVisible()
+  const names = page.getByRole("navigation", { name: "Organs", exact: true })
+  const heart = names.getByRole("link", { name: "Heart", exact: true })
+  await expect(heart).toHaveAttribute("href", "/docs/components/heart")
+  const shown = page.locator("main [data-active] img")
+  // A touch opens the organ here; only a second one follows the link.
+  if (info.project.use.hasTouch) await heart.tap()
+  else await heart.hover()
+  await expect(shown).toHaveAttribute("src", /heart\.webp/)
   await expect
     .poll(() =>
-      liver.evaluate((element) => (element as HTMLImageElement).naturalWidth)
+      shown.evaluate((element) => (element as HTMLImageElement).naturalWidth)
     )
     .toBeGreaterThan(0)
-  const main = page.getByRole("main")
-  const start = main.getByRole("link", { name: "Get Started" })
-  const explore = main.getByRole("link", { name: "Explore in 3D" })
-  await expect(start).toHaveAttribute("href", "/docs")
-  await expect(explore).toHaveAttribute("href", "/docs/components/liver")
-  await start.focus()
+  await expect(page).toHaveURL("/")
+  await names.getByRole("link", { name: "Intestines" }).focus()
   await page.keyboard.press("Tab")
-  await expect(explore).toBeFocused()
+  await expect(shown).toHaveAttribute("src", /kidneys\.webp/)
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth

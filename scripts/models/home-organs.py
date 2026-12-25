@@ -1,42 +1,36 @@
-"""Renders the homepage liver, apps/web/public/home/liver.webp, with Cycles.
+"""Renders the homepage's organs, apps/web/public/home/<organ>.webp, with Cycles.
 
-The shape is the liver-3d model (BodyParts3D, CC BY 4.0) with the gaps between
-its segments closed; the tissue colour, texture and light are made here. The
-vessels and ducts are left out because the model cuts them off square.
+The shapes, views and base colours are the organ components' own; the wet
+tissue texture and the light are made here.
 
-Needs Python 3.13. From scripts/models, after `bun install`:
+Needs Python 3.13. From scripts/models, after `bun install` here and at the root:
 
-  bun unpack.mjs <liver-3d>/public/models/liver.glb /tmp/liver.glb
+  bun home-organs.ts /tmp/organs [organ ...]
   python3.13 -m pip install bpy==5.3.1 pillow
-  python3.13 home-liver.py model=/tmp/liver.glb out=../../apps/web/public/home/liver.webp
+  python3.13 home-organs.py in=/tmp/organs org=<organ> out=../../apps/web/public/home
 
-A full render takes about ten minutes on four cores. Pass w=900 s=24 for a
-quick look.
+A render takes up to two minutes on four cores. Pass w=400 for a quick look.
+
+The brain, heart, kidneys, liver and lungs on the site were rendered separately,
+with the coloured segments of their models joined into one surface.
 """
 
-import bpy, sys, math, os
+import bpy, sys, math, json, os
 from mathutils import Vector
 from PIL import Image
 
 A = dict(a.split("=") for a in sys.argv[1:])
-W = int(A.get("w", 2200))
-S = int(A.get("s", 56))
-OUT = A["out"]
-AZ = float(A.get("az", -12))
-EL = float(A.get("el", -14))
+W = int(A.get("w", 1200))
+S = int(A.get("s", 16))
+ORG = A["org"]
+M = json.load(open(A["in"] + "/organs.json"))[ORG]
+if ORG == "tonsils":
+    # The see-through muscles around them reach far outside the picture.
+    M["hidden"] = M["translucent"]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=A["model"])
+bpy.ops.import_scene.gltf(filepath=A["in"] + "/" + ORG + ".glb")
 s = bpy.context.scene
 O = bpy.data.objects
-for o in list(O):
-    if o.type != "MESH" or o.name in (
-        "hepatic-veins",
-        "portal",
-        "artery",
-        "biliary",
-        "cystic",
-    ):
-        bpy.data.objects.remove(o)
 
 
 def act(o):
@@ -57,23 +51,6 @@ for o in list(O):
     act(o)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     o.data.materials.clear()
-L = O["liver"]
-v = 0.016
-d = 0.05
-# close the gaps between the Couinaud segments: a dilate, then an erode
-mod(L, "WELD", merge_threshold=0.0005)
-mod(L, "DISPLACE", strength=d, mid_level=0)
-mod(L, "REMESH", mode="VOXEL", voxel_size=v)
-mod(L, "SMOOTH", iterations=12, factor=0.5)
-mod(L, "DISPLACE", strength=-d * 0.95, mid_level=0)
-mod(L, "REMESH", mode="VOXEL", voxel_size=v)
-mod(L, "SMOOTH", iterations=30, factor=0.5)
-mod(L, "SUBSURF", levels=1)
-for n in ("gallbladder",):
-    mod(O[n], "SUBSURF", levels=2)
-for o in O:
-    act(o)
-    bpy.ops.object.shade_smooth()
 
 
 def mat(name, cols, rough, sss, rad, scale, bump, cell=0):
@@ -165,29 +142,65 @@ def mat(name, cols, rough, sss, rad, scale, bump, cell=0):
     return m
 
 
-L.data.materials.append(
-    mat(
-        "liver",
-        [(0.085, 0.011, 0.012), (0.165, 0.021, 0.018), (0.27, 0.045, 0.032)],
-        0.42,
-        0.35,
-        (1, 0.22, 0.12),
-        1.5,
+def lin(h):
+    r = [int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    return [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in r]
+
+
+C = {}
+
+
+def tissue(h, tr):
+    if (h, tr) in C:
+        return C[h, tr]
+    c = lin(h)
+    g = sum(c) / 3
+    c = [min(1, max(0, g + (v - g) * 1.18)) for v in c]
+    m = mat(
+        h,
+        [tuple(v * k for v in c) for k in (0.4, 0.68, 1.05)],
+        0.4,
+        0.4,
+        (1, 0.35, 0.24),
+        1.8,
         0.13,
-        52,
     )
-)
-O["gallbladder"].data.materials.append(
-    mat(
-        "gb",
-        [(0.075, 0.11, 0.03), (0.16, 0.18, 0.05), (0.32, 0.27, 0.1)],
-        0.35,
-        0.5,
-        (1, 0.7, 0.3),
-        3,
-        0.2,
+    if tr:
+        m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.22
+    C[h, tr] = m
+    return m
+
+
+for o in list(O):
+    if o.type != "MESH":
+        continue
+    if o.name.split(".")[0] in M["hidden"]:
+        bpy.data.objects.remove(o)
+        continue
+    act(o)
+    mod(o, "WELD", merge_threshold=0.0004)
+    act(o)
+    bpy.ops.object.shade_smooth()
+    n = o.name.split(".")[0]
+    o.data.materials.append(
+        tissue(M["colors"].get(n, "#c98d7a"), n in M["translucent"])
     )
-)
+x, y, z = M["direction"]
+AZ = math.degrees(math.atan2(x, z)) + float(A.get("daz", -10))
+EL = math.degrees(math.atan2(y, math.hypot(x, z))) + float(A.get("del", 3))
+P = [
+    o.matrix_world @ Vector(c)
+    for o in O
+    if o.type == "MESH" and (not M["frame"] or o.name.split(".")[0] in M["frame"])
+    for c in o.bound_box
+]
+LO = Vector([min(p[i] for p in P) for i in range(3)])
+HI = Vector([max(p[i] for p in P) for i in range(3)])
+k = float(A.get("fit", 3.7)) / (max(HI - LO))
+for o in list(O):
+    if o.type == "MESH":
+        o.location = -(LO + HI) / 2 * k
+        o.scale = (k, k, k)
 w = bpy.data.worlds.new("w")
 s.world = w
 w.use_nodes = True
@@ -219,7 +232,7 @@ s.collection.objects.link(cam)
 s.camera = cam
 cam.data.lens = 85
 a, e = math.radians(AZ), math.radians(EL)
-D = 11.6
+D = 11
 t = Vector((0, 0, -0.02))
 cam.location = (
     t + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * D
@@ -229,22 +242,20 @@ s.render.engine = "CYCLES"
 c = s.cycles
 c.samples = S
 c.use_denoising = True
-c.max_bounces = 6
+c.max_bounces = 5
+c.transparent_max_bounces = 16
 c.use_adaptive_sampling = True
 s.render.resolution_x = W
-s.render.resolution_y = round(W * 0.8)
+s.render.resolution_y = W
 s.render.film_transparent = True
 s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
-s.view_settings.exposure = 0
+s.view_settings.exposure = float(A.get("ex", 0))
 s.render.image_settings.file_format = "PNG"
 s.render.image_settings.color_mode = "RGBA"
-PNG = os.path.splitext(OUT)[0] + ".render.png"
-s.render.filepath = os.path.abspath(PNG)
+PNG = f'{A["in"]}/{ORG}.png'
+s.render.filepath = PNG
 bpy.ops.render.render(write_still=True)
-im = Image.open(PNG)
-im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
-if im.width > 2000:
-    im = im.resize((2000, round(im.height * 2000 / im.width)), Image.LANCZOS)
-im.save(OUT, quality=90, alpha_quality=95, method=6)
-os.remove(PNG)
+image = Image.open(PNG)
+image = image.crop(image.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox())
+image.save(os.path.join(A["out"], ORG + ".webp"), quality=82, method=6)
