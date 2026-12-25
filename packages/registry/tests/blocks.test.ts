@@ -139,7 +139,7 @@ test("every item links its documentation after install", () => {
     const page = kind
       ? `${item.title}: https://organui.com/charts/${kind}#${item.name}`
       : item.type === "registry:block"
-        ? `${item.title}: https://organui.com/blocks#${item.name}`
+        ? `${item.title}: https://organui.com/${item.categories?.includes("template") ? "templates" : "blocks"}#${item.name}`
         : item.categories?.includes("utility")
           ? `${item.title} docs: https://organui.com/docs/utilities`
           : item.categories?.includes("helper")

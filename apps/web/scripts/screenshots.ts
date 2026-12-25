@@ -1,6 +1,6 @@
-// Captures, in light and dark, the pictures that phones show in place of
-// live previews: each block's page, to public/blocks/<name>-<theme>.webp,
-// for /blocks.
+// Captures, in light and dark, each block's and template's page, to
+// public/blocks/<name>-<theme>.webp: the pictures phones show on /blocks in
+// place of live previews, and the ones /templates shows at every width.
 //
 //   bun run screenshots                    every block
 //   bun run screenshots --only explorer-01
