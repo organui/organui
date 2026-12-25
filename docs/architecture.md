@@ -43,6 +43,8 @@ Each script below downloads inputs pinned by commit and SHA-256 and writes a GLB
 | appendix                                         | `apps/web/scripts/models/appendix.ts`                        | `bun scripts/models/appendix.ts` in `apps/web`                                               |
 | cell, hair, nails, salivary glands, liver lobule | `packages/registry/scripts/models/*.ts`                      | `bun scripts/models/<name>.ts` in `packages/registry`                                        |
 
+The homepage liver, `apps/web/public/home/liver.webp`, is a Blender render of the liver-3d model made by `scripts/models/home-liver.py`; its header has the commands.
+
 The dermatome map's SVG paths come from `packages/registry/scripts/dermatome-map.py`, which needs Python 3 and the shapely version in `packages/registry/scripts/requirements.txt`; its header has the commands.
 
 ## Base UI and Radix

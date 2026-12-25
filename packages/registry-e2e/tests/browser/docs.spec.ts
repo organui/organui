@@ -172,64 +172,27 @@ test("docs are served as Markdown and listed in llms.txt and RSS", async ({
   expect(await feed.text()).toContain("<title>OrganUI changelog</title>")
 })
 
-test("homepage explorer links support keyboard navigation without overflow", async ({
+test("homepage shows the liver and its links without overflow", async ({
   page,
 }, info) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/")
-  const navigation = page.getByRole("navigation", {
-    name: "3D anatomy explorers",
-  })
-  const names = [
-    "Adrenals",
-    "Bladder",
-    "Brain",
-    "Ear",
-    "Esophagus",
-    "Eye",
-    "Gallbladder",
-    "Heart",
-    "Intestines",
-    "Kidneys",
-    "Larynx",
-    "Liver",
-    "Lungs",
-    "Lymph",
-    "Muscles",
-    "Nose",
-    "Pancreas",
-    "Pharynx",
-    "Prostate",
-    "Skeleton",
-    "Skin",
-    "Spinal cord",
-    "Spleen",
-    "Stomach",
-    "Teeth",
-    "Thymus",
-    "Thyroid",
-    "Tongue",
-    "Uterus",
-    "Vessels",
-  ]
-  await expect(navigation.getByRole("link")).toHaveCount(names.length)
-  for (const [index, name] of names.entries()) {
-    const link = navigation.getByRole("link", { name, exact: true })
-    await expect(link).toBeVisible()
-    await expect(link).toHaveAttribute(
-      "href",
-      `https://github.com/organui/${name.toLowerCase().replaceAll(" ", "-")}-3d`
+  const liver = page.getByRole("img", { name: /human liver/ })
+  await expect(liver).toBeVisible()
+  await expect
+    .poll(() =>
+      liver.evaluate((element) => (element as HTMLImageElement).naturalWidth)
     )
-    if (index === 0) await link.focus()
-    else await page.keyboard.press("Tab")
-    await expect(link).toBeFocused()
-    expect(
-      await link.evaluate((element) =>
-        parseFloat(getComputedStyle(element).outlineWidth)
-      )
-    ).toBeGreaterThan(0)
-  }
+    .toBeGreaterThan(0)
+  const main = page.getByRole("main")
+  const start = main.getByRole("link", { name: "Get Started" })
+  const explore = main.getByRole("link", { name: "Explore in 3D" })
+  await expect(start).toHaveAttribute("href", "/docs")
+  await expect(explore).toHaveAttribute("href", "/docs/components/liver")
+  await start.focus()
+  await page.keyboard.press("Tab")
+  await expect(explore).toBeFocused()
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth
