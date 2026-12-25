@@ -14,7 +14,6 @@ import {
 // Whether a whole category is off the site, such as the conditions.
 const categoryOffSite = (category: string) =>
   isOffSite({ name: "", categories: [category] })
-import { explorers } from "../../../../apps/web/lib/site.js"
 import { fixtureGlb } from "../../scripts/fixture-glb.js"
 import { dicomFile } from "../../../registry/tests/fixture-dicom.js"
 
@@ -184,33 +183,29 @@ test(
   }
 )
 
-test("homepage explorer links support keyboard navigation without overflow", async ({
+test("homepage opens each organ behind the names without overflow", async ({
   page,
-}) => {
+}, info) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/")
-  const navigation = page.getByRole("navigation", {
-    name: "3D anatomy explorers",
-  })
-  const names = explorers.map(({ name }) => name)
-  await expect(navigation.getByRole("link")).toHaveCount(names.length)
-  for (const [index, name] of names.entries()) {
-    const link = navigation.getByRole("link", { name, exact: true })
-    await expect(link).toBeVisible()
-    await expect(link).toHaveAttribute(
-      "href",
-      `https://github.com/organui/${name.toLowerCase().replaceAll(" ", "-")}-3d`
+  const names = page.getByRole("navigation", { name: "Organs", exact: true })
+  const heart = names.getByRole("link", { name: "Heart", exact: true })
+  await expect(heart).toHaveAttribute("href", "/docs/components/heart")
+  const shown = page.locator("main [data-active] img")
+  // A touch opens the organ here; only a second one follows the link.
+  if (info.project.use.hasTouch) await heart.tap()
+  else await heart.hover()
+  await expect(shown).toHaveAttribute("src", /heart\.webp/)
+  await expect
+    .poll(() =>
+      shown.evaluate((element) => (element as HTMLImageElement).naturalWidth)
     )
-    if (index === 0) await link.focus()
-    else await page.keyboard.press("Tab")
-    await expect(link).toBeFocused()
-    expect(
-      await link.evaluate((element) =>
-        parseFloat(getComputedStyle(element).outlineWidth)
-      )
-    ).toBeGreaterThan(0)
-  }
+    .toBeGreaterThan(0)
+  await expect(page).toHaveURL("/")
+  await names.getByRole("link", { name: "Intestines" }).focus()
+  await page.keyboard.press("Tab")
+  await expect(shown).toHaveAttribute("src", /kidneys\.webp/)
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth
