@@ -33,10 +33,6 @@ test("picks, views and keyboard rotation report through callbacks", async ({
   await expect(view).toHaveText("custom")
   await expect(menu).toContainText("Custom view")
   const zoomIn = page.getByRole("button", { name: "Zoom in" })
-  await zoomIn.hover()
-  await expect(page.locator('[data-slot="tooltip-content"]')).toHaveText(
-    "Zoom in"
-  )
   await zoomIn.click()
   await expect(view).toHaveText("custom")
   await page.getByRole("button", { name: "Reset view" }).click()

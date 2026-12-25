@@ -45,7 +45,7 @@ jobs:
         with:
           turbo-cache: verify
       - run: bun scripts/vercel-build.ts
-      - if: matrix.shard == 1
+      - if: matrix.shard == 3
         run: bun run test:cache
       - uses: ./.github/actions/playwright
       # Turbo reuses the cached website build.
