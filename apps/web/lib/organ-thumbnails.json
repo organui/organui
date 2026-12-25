@@ -38,7 +38,6 @@
   "lumbar-disc-herniation": "https://cdn.jsdelivr.net/gh/organui/spinal-cord-3d@7c03f09a4d43f886934d59e669e2eebf7ab779e1/public/models/spinal-cord.glb",
   "lungs": "https://cdn.jsdelivr.net/gh/organui/lungs-3d@5134cfa56670410af6b93cb475d5baad0a056c33/public/models/lungs.glb",
   "lymph": "https://cdn.jsdelivr.net/gh/organui/lymph-3d@087c1b9ccc64a323332cf80f02233f6960e2764c/public/models/lymph-node.glb",
-  "lymphatic-system": "https://organui.com/models/lymphatic-system.glb",
   "melanoma": "https://cdn.jsdelivr.net/gh/organui/skin-3d@61e070650d717907f9a14ecf3d30c21784e16c08/public/models/skin.glb",
   "muscles": "https://cdn.jsdelivr.net/gh/organui/muscles-3d@cedb2fa6c2d6fb5fad7de5a364e1189177c1a9e7/public/models/muscles.glb",
   "myasthenia-gravis": "https://cdn.jsdelivr.net/gh/organui/eye-3d@812191cf01f605952cc0e7be4962421493b980f6/public/models/eye.glb",

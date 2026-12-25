@@ -194,9 +194,6 @@
       "@/components/bone-marrow": [
         "../../packages/registry/registry/base-nova/bone-marrow/bone-marrow.tsx"
       ],
-      "@/components/lymphatic-system": [
-        "../../packages/registry/registry/base-nova/lymphatic-system/lymphatic-system.tsx"
-      ],
       "@/components/tonsils": [
         "../../packages/registry/registry/base-nova/tonsils/tonsils.tsx"
       ],

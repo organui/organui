@@ -104,16 +104,6 @@
     "path": "FJ3657_BP20920_FMA15393_Superior rectal vein.obj",
     "sha256": "f4d346d61f2169ffa3cd97c69a6f420005708b6d8b5f7cf187f337cbde401be3"
   },
-  "LymphoidOrgans100.fbx": {
-    "atlas": "z-anatomy",
-    "path": "LymphoidOrgans100.fbx",
-    "sha256": "310ff82f502f4f3a79e85f99ddc2009bba9514338119af9edff87b20cf1b3609"
-  },
-  "Regions.fbx": {
-    "atlas": "z-anatomy",
-    "path": "Regions of human body100.fbx",
-    "sha256": "9d8da01d4719f9a61ee6ccfcaef85f788c4c67e9bcd74f5725c6946ab8b44199"
-  },
   "VH_F_Fallopian_Tube_L.glb": {
     "atlas": "hra",
     "path": "VH_Female/v1.2/VH_F_Fallopian_Tube_L.glb",

@@ -32,8 +32,6 @@ type Structure = {
   subdivide?: number
   /** Drops triangles below this height, in display units, to crop a surface. */
   above?: number
-  /** Scales each separate piece about its own centre, so tiny ones show. */
-  enlarge?: number
 }
 type Spec = { notes?: string[]; structures: Record<string, Structure> }
 type Shape = { positions: Float32Array; indices: Uint32Array }
@@ -296,35 +294,6 @@ function crop({ positions, indices }: Shape, above: number): Shape {
   return { positions, indices: new Uint32Array(kept) }
 }
 
-/** Scales every connected piece about the mean of its vertices. */
-function enlarge({ positions, indices }: Shape, factor: number): Shape {
-  const parent = Array.from({ length: positions.length / 3 }, (_, i) => i)
-  const find = (vertex: number): number => {
-    while (parent[vertex] !== vertex)
-      vertex = parent[vertex] = parent[parent[vertex]!]!
-    return vertex
-  }
-  for (let i = 0; i < indices.length; i += 3) {
-    parent[find(indices[i + 1]!)] = find(indices[i]!)
-    parent[find(indices[i + 2]!)] = find(indices[i]!)
-  }
-  const sums = new Map<number, [number, number, number, number]>()
-  parent.forEach((_, vertex) => {
-    const sum = sums.get(find(vertex)) ?? [0, 0, 0, 0]
-    for (let k = 0; k < 3; k++) sum[k]! += positions[vertex * 3 + k]!
-    sum[3]++
-    sums.set(find(vertex), sum)
-  })
-  return {
-    positions: positions.map((value, i) => {
-      const sum = sums.get(find(Math.floor(i / 3)))!
-      const middle = sum[i % 3]! / sum[3]
-      return middle + (value - middle) * factor
-    }),
-    indices,
-  }
-}
-
 for (const organ of process.argv.slice(2)) {
   const spec: Spec = await Bun.file(
     new URL(`atlas/${organ}.json`, import.meta.url)
@@ -368,7 +337,6 @@ for (const organ of process.argv.slice(2)) {
     }
     const before = shape.indices.length / 3
     if (structure.above !== undefined) shape = crop(shape, structure.above)
-    if (structure.enlarge) shape = enlarge(shape, structure.enlarge)
     for (let step = 0; step < steps; step++) shape = subdivide(shape)
     // Simplifying also drops vertices that no triangle uses after a crop.
     if (triangles) shape = simplify(shape, triangles)

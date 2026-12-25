@@ -80,7 +80,6 @@
     "./rectum": "./registry/base-nova/rectum/rectum.tsx",
     "./placenta": "./registry/base-nova/placenta/placenta.tsx",
     "./bone-marrow": "./registry/base-nova/bone-marrow/bone-marrow.tsx",
-    "./lymphatic-system": "./registry/base-nova/lymphatic-system/lymphatic-system.tsx",
     "./tonsils": "./registry/base-nova/tonsils/tonsils.tsx",
     "./prostate": "./registry/base-nova/prostate/prostate.tsx",
     "./salivary-glands": "./registry/base-nova/salivary-glands/salivary-glands.tsx",

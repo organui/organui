@@ -134,9 +134,6 @@
       "@/components/bone-marrow": [
         "./registry/base-nova/bone-marrow/bone-marrow.tsx"
       ],
-      "@/components/lymphatic-system": [
-        "./registry/base-nova/lymphatic-system/lymphatic-system.tsx"
-      ],
       "@/components/tonsils": ["./registry/base-nova/tonsils/tonsils.tsx"],
       "@/components/prostate": ["./registry/base-nova/prostate/prostate.tsx"],
       "@/components/salivary-glands": [

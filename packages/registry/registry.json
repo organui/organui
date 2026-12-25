@@ -672,21 +672,6 @@
       "docs": "Lymph node docs: https://organui.com/docs/components/lymph. The model is licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); keep the viewer's credit visible."
     },
     {
-      "name": "lymphatic-system",
-      "type": "registry:component",
-      "title": "Lymphatic system",
-      "description": "The lymph nodes of the whole body with the spleen and thymus, from Z-Anatomy; the source has no lymph vessels: 16 selectable structures and 7 named views. Model licensed CC BY-SA 4.0.",
-      "registryDependencies": ["@organui/organ-viewer"],
-      "categories": ["organ", "lymphatic"],
-      "files": [
-        {
-          "path": "registry/base-nova/lymphatic-system/lymphatic-system.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "docs": "Lymphatic system docs: https://organui.com/docs/components/lymphatic-system. The model is licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); keep the viewer's credit visible."
-    },
-    {
       "name": "muscles",
       "type": "registry:component",
       "title": "Muscles",

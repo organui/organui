@@ -684,18 +684,6 @@ const examples: Record<string, ComponentType> = {
   "bone-marrow-with-anatomy": dynamic(() =>
     import("./bone-marrow-with-anatomy").then(ready)
   ),
-  "lymphatic-system-demo": dynamic(() =>
-    import("./lymphatic-system-demo").then(ready)
-  ),
-  "lymphatic-system-controls": dynamic(() =>
-    import("./lymphatic-system-controls").then(ready)
-  ),
-  "lymphatic-system-controlled": dynamic(() =>
-    import("./lymphatic-system-controlled").then(ready)
-  ),
-  "lymphatic-system-with-anatomy": dynamic(() =>
-    import("./lymphatic-system-with-anatomy").then(ready)
-  ),
   "tonsils-demo": dynamic(() => import("./tonsils-demo").then(ready)),
   "tonsils-controls": dynamic(() => import("./tonsils-controls").then(ready)),
   "tonsils-controlled": dynamic(() =>

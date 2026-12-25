@@ -155,10 +155,6 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
     import("@workspace/registry/lungs").then((module) => module.lungsModel),
   lymph: () =>
     import("@workspace/registry/lymph").then((module) => module.lymphModel),
-  "lymphatic-system": () =>
-    import("@workspace/registry/lymphatic-system").then((module) =>
-      local(module.lymphaticSystemModel)
-    ),
   melanoma: () =>
     import("@workspace/registry/melanoma").then((module) =>
       local(module.melanomaModel)

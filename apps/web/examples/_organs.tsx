@@ -153,14 +153,6 @@ export const organExamples = {
   "bone-marrow-controls": { title: "Bone marrow Controls" },
   "bone-marrow-controlled": { title: "Bone marrow Controlled Selection" },
   "bone-marrow-with-anatomy": { title: "Bone marrow With Anatomy Panel" },
-  "lymphatic-system-demo": { title: "Lymphatic system" },
-  "lymphatic-system-controls": { title: "Lymphatic system Controls" },
-  "lymphatic-system-controlled": {
-    title: "Lymphatic system Controlled Selection",
-  },
-  "lymphatic-system-with-anatomy": {
-    title: "Lymphatic system With Anatomy Panel",
-  },
   "tonsils-demo": { title: "Tonsils" },
   "tonsils-controls": { title: "Tonsils Controls" },
   "tonsils-controlled": { title: "Tonsils Controlled Selection" },
