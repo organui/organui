@@ -23,7 +23,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.run_id }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   consumer:
@@ -43,11 +43,16 @@ jobs:
         with:
           turbo-cache: verify
       - uses: ./.github/actions/playwright
-      # Turbo generates the consumer, then tests it.
-      - run: bun run test:browser --log-order=stream
+      # Not the root test:browser, which would build the website first; no
+      # consumer test opens it.
+      - run: bun run test:consumers --log-order=stream
         env:
           BROWSER_SUITE: ${{ matrix.suite }}
           REGISTRY_GITHUB_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: bun run test:browser
+        working-directory: packages/registry-e2e
+        env:
+          BROWSER_SUITE: ${{ matrix.suite }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

@@ -15,7 +15,6 @@ export default defineConfig({
   testDir: "./tests/browser",
   fullyParallel: true,
   retries: 0,
-  reporter: "list",
   shard: current && total ? { current, total } : null,
   // Each worker renders WebGL in software. CI runs the suite in parallel;
   // locally one worker keeps a laptop usable (see AGENTS.md).
