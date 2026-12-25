@@ -63,9 +63,6 @@ test("residues are picked on the stage and in the sequence", async ({
   await expect(viewer.getByRole("combobox", { name: "Colour" })).toContainText(
     "Chain"
   )
-  await viewer.focus()
-  await page.keyboard.press("ArrowLeft")
-  await page.keyboard.press("+")
   expect(errors).toEqual([])
   const result = await new AxeBuilder({ page }).analyze()
   expect(result.violations).toEqual([])

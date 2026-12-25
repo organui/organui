@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 
 test("pointer, keyboard and form submission share one value", async ({
   page,
-}, info) => {
+}) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   const value = page.getByLabel("Value", { exact: true })
@@ -71,7 +71,6 @@ test("pointer, keyboard and form submission share one value", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth
     )
   ).toBe(true)
-  await page.screenshot({ path: info.outputPath("body-map.png") })
   expect(errors).toEqual([])
 })
 

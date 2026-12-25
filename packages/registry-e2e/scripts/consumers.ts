@@ -470,31 +470,24 @@ try {
       )
     }
     await run(["bun", "install"], dir)
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        // Vite exercises the documented namespace; Next installs by URL.
-        byName
-          ? "@organui/anatomy-tree"
-          : `http://127.0.0.1:${server.port}/anatomy-tree.json`,
-        "--yes",
-      ],
-      dir
-    )
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        byName
-          ? "@organui/heart"
-          : `http://127.0.0.1:${server.port}/heart.json`,
-        "--yes",
-      ],
-      dir
-    )
+    // Vite and Radix exercise the documented namespace; Next installs by URL.
+    const add = (names: string[]) =>
+      run(
+        [
+          "node",
+          shadcn,
+          "add",
+          ...names.map((name) =>
+            byName
+              ? `@organui/${name}`
+              : `http://127.0.0.1:${server.port}/${name}.json`
+          ),
+          ...(framework === "vite" ? ["--overwrite"] : []),
+          "--yes",
+        ],
+        dir
+      )
+    await add(["anatomy-tree", "heart"])
     // Only the sandboxed generated consumer is edited. A second organ must
     // not replace a consumer customization in the shared renderer.
     const sharedViewer = resolve(dir, `${componentDir}/organ-viewer.tsx`)
@@ -537,21 +530,7 @@ try {
     )
     // Install all organs together through the real CLI and compile their public
     // APIs. Next uses URLs; Vite also exercises a namespace and custom aliases.
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        ...organs.map(({ name }) =>
-          byName
-            ? `@organui/${name}`
-            : `http://127.0.0.1:${server.port}/${name}.json`
-        ),
-        ...(framework === "vite" ? ["--overwrite"] : []),
-        "--yes",
-      ],
-      dir
-    )
+    await add(organs.map(({ name }) => name))
     await put(
       dir,
       "src/all-organs.tsx",
@@ -568,33 +547,14 @@ try {
             .join("\n")
       )
     )
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        byName
-          ? "@organui/lab-results"
-          : `http://127.0.0.1:${server.port}/lab-results.json`,
-        "--yes",
-      ],
-      dir
-    )
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        byName
-          ? "@organui/medication-schedule"
-          : `http://127.0.0.1:${server.port}/medication-schedule.json`,
-        "--yes",
-      ],
-      dir
-    )
-    // These share shadcn components installed above; see the note on blocks
-    // below for why Vite overwrites.
-    for (const item of [
+    // The rest of the components and the blocks, in one CLI run: starting the
+    // CLI costs a second, and it resolves what they share once. They reuse
+    // files installed above. Without RSC, shadcn (4.21–4.22) strips
+    // "use client" from every other file it writes (a global regex keeps its
+    // lastIndex), so a reinstall differs and prompts; Vite overwrites instead.
+    await add([
+      "lab-results",
+      "medication-schedule",
       "molecule-viewer",
       "dna-helix",
       "vital-signs",
@@ -607,35 +567,8 @@ try {
       "allergy-list",
       "problem-list",
       "news2-chart",
+      ...blocks,
     ])
-      await run(
-        [
-          "node",
-          shadcn,
-          "add",
-          ...(byName
-            ? [`@organui/${item}`, ...(radix ? [] : ["--overwrite"])]
-            : [`http://127.0.0.1:${server.port}/${item}.json`]),
-          "--yes",
-        ],
-        dir
-      )
-    // Blocks reuse the files installed above. Without RSC, shadcn (4.21–4.22) strips
-    // "use client" from every other file it writes (a global regex keeps its
-    // lastIndex), so a reinstall differs and prompts; overwrite instead.
-    for (const block of blocks)
-      await run(
-        [
-          "node",
-          shadcn,
-          "add",
-          ...(byName
-            ? [`@organui/${block}`, ...(radix ? [] : ["--overwrite"])]
-            : [`http://127.0.0.1:${server.port}/${block}.json`]),
-          "--yes",
-        ],
-        dir
-      )
     // Pages install only where the framework has file routing.
     for (const page of pages) {
       const installed = await Bun.file(
@@ -699,22 +632,14 @@ try {
     if ((await readFile(resolve(dir, "src/globals.css"), "utf8")) !== css)
       throw new Error("Consumer theme modified")
     // Utilities: helpers install in lib; CSS utilities add to the CSS file
-    // and keep the consumer's theme. The growth chart and lab results
-    // installed the helpers they use above.
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        ...utilities.map((name) =>
-          byName
-            ? `@organui/${name}`
-            : `http://127.0.0.1:${server.port}/${name}.json`
-        ),
-        "--yes",
-      ],
-      dir
-    )
+    // and keep the consumer's theme. Charts install as blocks, with shadcn's
+    // chart and card.
+    const charts = catalog.items
+      .filter(
+        (item) => "categories" in item && item.categories?.includes("charts")
+      )
+      .map(({ name }) => name)
+    await add([...utilities, ...aiElements, ...charts])
     const libDir = customAliases ? "src/support" : "src/lib"
     for (const name of helpers)
       if (!(await Bun.file(resolve(dir, libDir, `${name}.ts`)).exists()))
@@ -737,42 +662,6 @@ try {
       if (!styles.includes(rule)) throw new Error(`Missing ${rule} in CSS`)
     if (!styles.includes("--background:#f4f7fb"))
       throw new Error("Consumer theme modified by a utility")
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        ...aiElements.map((name) =>
-          byName
-            ? `@organui/${name}`
-            : `http://127.0.0.1:${server.port}/${name}.json`
-        ),
-        ...(framework === "vite" ? ["--overwrite"] : []),
-        "--yes",
-      ],
-      dir
-    )
-    // Charts install as blocks, with shadcn's chart and card.
-    const charts = catalog.items
-      .filter(
-        (item) => "categories" in item && item.categories?.includes("charts")
-      )
-      .map(({ name }) => name)
-    await run(
-      [
-        "node",
-        shadcn,
-        "add",
-        ...charts.map((name) =>
-          byName
-            ? `@organui/${name}`
-            : `http://127.0.0.1:${server.port}/${name}.json`
-        ),
-        ...(framework === "vite" ? ["--overwrite"] : []),
-        "--yes",
-      ],
-      dir
-    )
     for (const name of charts)
       if (
         !(await Bun.file(resolve(dir, `${componentDir}/${name}.tsx`)).exists())

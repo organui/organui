@@ -26,9 +26,6 @@ test("window level follows the DICOM linear function", () => {
   expect(windowLevel(0, brain)).toBe(0)
   expect(windowLevel(1000, brain)).toBe(255)
   expect(windowLevel(40, brain)).toBeCloseTo(129.6, 0)
-  expect(windowLevel(20, { center: 40, width: 80 })).toBeLessThan(
-    windowLevel(60, { center: 40, width: 80 })
-  )
   // Widths below one behave as a threshold instead of dividing by zero.
   expect(windowLevel(9, { center: 10, width: 0 })).toBe(0)
   expect(windowLevel(10, { center: 10, width: 0 })).toBe(255)

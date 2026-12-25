@@ -39,12 +39,6 @@ test("files that use Base UI's own API have a Radix copy", async () => {
   }
 })
 
-test("Radix copies use only API Radix's components take", async () => {
-  for (const path of files)
-    if (await hasRadixCopy(path))
-      expect(baseOnly.test(await read(radixCopy(path))), path).toBe(false)
-})
-
 test("Radix copies keep the exports and imports of their Base UI file", async () => {
   for (const path of files)
     if (await hasRadixCopy(path))

@@ -1,6 +1,5 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
 import { resolve } from "node:path"
-import catalog from "@workspace/registry/registry.json"
 
 // Install through the GitHub source-registry path, independently of HTTP JSON.
 // CI pins the PR commit; local runs without a ref smoke-test the default branch.
@@ -79,30 +78,6 @@ export async function githubConsumer(directory: string, cli: string) {
   const ref = process.env.REGISTRY_GITHUB_REF
   if (ref && !/^[0-9a-f]{40}$/.test(ref))
     throw new Error("REGISTRY_GITHUB_REF must be a full commit SHA")
-  // Conditions are left out: shadcn resolves their base item, such as
-  // @organui/liver-lobule, from organui.com rather than this ref, so a condition
-  // on a new base can't install until that base is published. The HTTP and
-  // namespace consumers install them from the working tree.
-  const organs = catalog.items.filter(
-    (item) =>
-      "categories" in item &&
-      (item.categories?.includes("organ") ||
-        item.categories?.includes("tissue") ||
-        item.categories?.includes("cell"))
-  )
-  if (ref)
-    await put(
-      "src/all-organs.tsx",
-      organs
-        .map(({ name }) => {
-          const component = name
-            .split("-")
-            .map((word) => word[0]!.toUpperCase() + word.slice(1))
-            .join("")
-          return `import { ${component}, type ${component}Props } from "@/components/${name}"\nexport function ${component}Demo(props: ${component}Props) { return <${component} {...props} /> }`
-        })
-        .join("\n")
-    )
   await put(
     "src/smoke.tsx",
     `import { AnatomyTree } from "@/components/ui/anatomy-tree"
@@ -116,10 +91,13 @@ export function Smoke() {
     "node",
     cli,
     "add",
-    ...[
-      "anatomy-tree",
-      ...(ref ? organs.map(({ name }) => name) : ["heart"]),
-    ].map((name) => `organui/organui/${name}${ref ? `#${ref}` : ""}`),
+    // One component and one organ prove this path. Every organ takes it the
+    // same way, and the other consumers install them all from the working tree;
+    // fetching all of them from GitHub here took 50 seconds and failed the job
+    // whenever one download did.
+    ...["anatomy-tree", "heart"].map(
+      (name) => `organui/organui/${name}${ref ? `#${ref}` : ""}`
+    ),
     "--yes",
   ]
   // shadcn fetches every source file from GitHub and gives up on the first
