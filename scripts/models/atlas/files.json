@@ -1,0 +1,197 @@
+{
+  "3d-vh-f-larynx.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.4/3d-vh-f-larynx.glb",
+    "sha256": "785c761e7df96d5d69bb10517d2454058f7207de30aafd292411e919ed3ef3bf"
+  },
+  "3d-vh-f-main-bronchus.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.4/3d-vh-f-main-bronchus.glb",
+    "sha256": "c58e5b8fb61d982eb72f7385b6ce858e07e05766b0101ff0e15c7bc469cf60ff"
+  },
+  "3d-vh-f-palatine-tonsil-l.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.4/3d-vh-f-palatine-tonsil-l.glb",
+    "sha256": "3c1fcecff3f0cf13af95de5da148b59d67a8a969a34f71ef206db18c5a383261"
+  },
+  "3d-vh-f-palatine-tonsil-r.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.4/3d-vh-f-palatine-tonsil-r.glb",
+    "sha256": "a32ede5f92b23d81b7c54318819166958b52fbad3e4ef50b52be43237d3b30dc"
+  },
+  "3d-vh-f-trachea.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.4/3d-vh-f-trachea.glb",
+    "sha256": "25a730678855f26c6b5be87bf59520fbfe96ae2ebf2da626a556e09f60a4d572"
+  },
+  "CardioVascular41.fbx": {
+    "atlas": "z-anatomy",
+    "path": "CardioVascular41.fbx",
+    "sha256": "ed7d049117cc944a8c47a416b16ade642cbd1392bbcce3c677450d3234dbf680"
+  },
+  "FJ2542.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2542_BP23597_FMA46444_Left coccygeus.obj",
+    "sha256": "4f4d86d0282fcb50740cc163d31efe9e1e22f7f1523b3da9614a0484723f4e3e"
+  },
+  "FJ2543.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2543_BP23384_FMA21930_External anal sphincter.obj",
+    "sha256": "090fbd2ed9a1565f8f0906fe66699d360c3080147c89e190950362031cf88e7d"
+  },
+  "FJ2544.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2544_BP23080_FMA45859_Left iliococcygeus.obj",
+    "sha256": "b37482128d51808b9ea97dd64ae34dec938e3539a7bdfbcdded4aec225dc337a"
+  },
+  "FJ2545.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2545_BP23259_FMA45855_Left pubococcygeus.obj",
+    "sha256": "7be65f77a9d0bafe5a8d1fc0d43cc88ab98ef6229155ba077d471cb768bec3c2"
+  },
+  "FJ2546.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2546_BP23215_FMA45857_Left puborectalis.obj",
+    "sha256": "5bc6b165ee6d55a259828126b1556b8209157ee463cbd0e7cdf1c09e1dc8ee28"
+  },
+  "FJ2547.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2547_BP23587_FMA46443_Right coccygeus.obj",
+    "sha256": "1033b072dfdd3a4d8cf2a4649435912611387cd28773fdb39a4788dfdfb47c12"
+  },
+  "FJ2548.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2548_BP23384_FMA21930_External anal sphincter.obj",
+    "sha256": "c6ef3c3a0d9749d684b03b1b584cfbfba159e09283a4906c17b97fa35c90147c"
+  },
+  "FJ2549.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2549_BP23163_FMA45858_Right iliococcygeus.obj",
+    "sha256": "d44aa6f9b7c7b72ca59b69cb4a84ca3bb9e5d5d7c3b94e6d6b3be415a96f77ab"
+  },
+  "FJ2550.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2550_BP23334_FMA45854_Right pubococcygeus.obj",
+    "sha256": "ef08eb337fa83dd9e492c4d75078d33aff3002dec03ea640b81edf5364d86adb"
+  },
+  "FJ2551.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2551_BP23238_FMA45856_Right puborectalis.obj",
+    "sha256": "d34e8012ba36eaf468d22b0153463030dc23bfd0c3ea0d0ff47cf5a2f2cccaf0"
+  },
+  "FJ2571.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ2571_BP21902_FMA14544_Rectum.obj",
+    "sha256": "a2b702d4603176010fc1a6201b9f1910ca7d68ec8db76e33bcbc9c55edb5782b"
+  },
+  "FJ3393.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ3393_BP22840_FMA16202_Sacrum.obj",
+    "sha256": "075790fa7c698f2128c83c9321167a19f67d09830cbc93b465619b4ac86bd7e6"
+  },
+  "FJ3588.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ3588_BP24025_FMA14832_Superior rectal artery.obj",
+    "sha256": "61121a09a57157ad396d428f96e23c3643cac7f4f7bce71e72b21b831c716dc6"
+  },
+  "FJ3656.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ3656_BP22670_FMA66504_Trunk of superior rectal artery.obj",
+    "sha256": "eae9f0c66455cea9d34340e769991a89c55d4e9c432c303d61130264fb4c6904"
+  },
+  "FJ3657.obj": {
+    "atlas": "bodyparts3d",
+    "path": "FJ3657_BP20920_FMA15393_Superior rectal vein.obj",
+    "sha256": "f4d346d61f2169ffa3cd97c69a6f420005708b6d8b5f7cf187f337cbde401be3"
+  },
+  "LymphoidOrgans100.fbx": {
+    "atlas": "z-anatomy",
+    "path": "LymphoidOrgans100.fbx",
+    "sha256": "310ff82f502f4f3a79e85f99ddc2009bba9514338119af9edff87b20cf1b3609"
+  },
+  "Regions.fbx": {
+    "atlas": "z-anatomy",
+    "path": "Regions of human body100.fbx",
+    "sha256": "9d8da01d4719f9a61ee6ccfcaef85f788c4c67e9bcd74f5725c6946ab8b44199"
+  },
+  "VH_F_Fallopian_Tube_L.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Fallopian_Tube_L.glb",
+    "sha256": "5025453048a83c26393b866bc69859a255b4c38816f34ed3a196bfe7d4f33dd1"
+  },
+  "VH_F_Fallopian_Tube_R.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Fallopian_Tube_R.glb",
+    "sha256": "17aef41a430e068705dc21ac8ccf746a74f14f47ffc1a31908198b0b026849df"
+  },
+  "VH_F_Kidney_L.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Kidney_L.glb",
+    "sha256": "8ac1228e4db8c07cbf9f6c6dc7ca522c5b8d61f641927233a29ae6609b577403"
+  },
+  "VH_F_Kidney_R.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Kidney_R.glb",
+    "sha256": "a67508e6948723d34a29fea2bc8c96931a8fe2f8a08293fd1c3161cfcf13968e"
+  },
+  "VH_F_Ligaments_Uterus_Ovaries.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Ligaments_Uterus_Ovaries.glb",
+    "sha256": "ba7bd64c8c40cca6c12d944be4aa7cecd6ecc1fa577be3000337ce114f44f846"
+  },
+  "VH_F_Ovary_L.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Ovary_L.glb",
+    "sha256": "ed91414a667dec5e4e14aeaa2f8641731f06725dbc914bc0da3dd8b5d77f5062"
+  },
+  "VH_F_Ovary_R.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Ovary_R.glb",
+    "sha256": "99cc2b91602feacaee08ec1771b993fc0f8b0e32a08bdd7fd6b990a6736aa53b"
+  },
+  "VH_F_Pelvis.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Pelvis.glb",
+    "sha256": "155603d0c44a8ed1e0ca307f1ec3037941304f29f4187631135a9a150fab048d"
+  },
+  "VH_F_Placenta.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Placenta.glb",
+    "sha256": "6cc1142de48906e4e42bb1cddce901588b256a41b9b3ac300c0a739cb478cbc6"
+  },
+  "VH_F_Ureter_L.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Ureter_L.glb",
+    "sha256": "90bdf4d8076691290dc89c3f212419bfdfc15018f210d54f359b162156206f46"
+  },
+  "VH_F_Ureter_R.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Ureter_R.glb",
+    "sha256": "35259f8afd8850ed90cb3051d1d4d94575634bd28f6fa1513c906bdd4710bbb1"
+  },
+  "VH_F_Urinary_Bladder.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Urinary_Bladder.glb",
+    "sha256": "9c5732fc9628cd192bb8c8f2b4bbf22b9822a0dff5378a0d366d2f3cb2205b6a"
+  },
+  "VH_F_Uterus.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Uterus.glb",
+    "sha256": "a484956788ecc2ab05ca7720d9b33d265677e238f144cc28481aad2f7a0c9a95"
+  },
+  "VH_F_Vertebrae.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.2/VH_F_Vertebrae.glb",
+    "sha256": "bdbea49a40e9e64cac1c8f0d67b6483686a3cc9617f7cae645e58159e4b02984"
+  },
+  "VH_F_skin.glb": {
+    "atlas": "hra",
+    "path": "VH_Female/v1.3/VH_F_skin.glb",
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78"
+  },
+  "VisceralSystem100.fbx": {
+    "atlas": "z-anatomy",
+    "path": "VisceralSystem100.fbx",
+    "sha256": "22b301c93327929c9a14ee582d1848b550a950376e221a6d1078c7256bb83d0e"
+  }
+}

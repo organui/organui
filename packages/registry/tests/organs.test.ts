@@ -34,7 +34,7 @@ test("every organ file has exactly one registry item that depends on the viewer"
   const folders = await readdir(directory)
   expect(
     organItems.filter(({ categories }) => categories?.includes("organ"))
-  ).toHaveLength(42)
+  ).toHaveLength(53)
   expect(
     organItems.filter(({ categories }) => categories?.includes("cell"))
   ).toHaveLength(1)

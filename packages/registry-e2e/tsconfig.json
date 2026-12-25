@@ -149,6 +149,37 @@
       "@/components/pituitary": [
         "../registry/registry/base-nova/pituitary/pituitary.tsx"
       ],
+      "@/components/ovaries": [
+        "../registry/registry/base-nova/ovaries/ovaries.tsx"
+      ],
+      "@/components/testes": [
+        "../registry/registry/base-nova/testes/testes.tsx"
+      ],
+      "@/components/trachea": [
+        "../registry/registry/base-nova/trachea/trachea.tsx"
+      ],
+      "@/components/penis": ["../registry/registry/base-nova/penis/penis.tsx"],
+      "@/components/ureters": [
+        "../registry/registry/base-nova/ureters/ureters.tsx"
+      ],
+      "@/components/urethra": [
+        "../registry/registry/base-nova/urethra/urethra.tsx"
+      ],
+      "@/components/rectum": [
+        "../registry/registry/base-nova/rectum/rectum.tsx"
+      ],
+      "@/components/placenta": [
+        "../registry/registry/base-nova/placenta/placenta.tsx"
+      ],
+      "@/components/bone-marrow": [
+        "../registry/registry/base-nova/bone-marrow/bone-marrow.tsx"
+      ],
+      "@/components/lymphatic-system": [
+        "../registry/registry/base-nova/lymphatic-system/lymphatic-system.tsx"
+      ],
+      "@/components/tonsils": [
+        "../registry/registry/base-nova/tonsils/tonsils.tsx"
+      ],
       "@/components/prostate": [
         "../registry/registry/base-nova/prostate/prostate.tsx"
       ],

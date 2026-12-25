@@ -616,6 +616,94 @@ const examples: Record<string, ComponentType> = {
   "problem-list-text-dates": dynamic(() =>
     import("./problem-list-text-dates").then(ready)
   ),
+  "ovaries-demo": dynamic(() => import("./ovaries-demo").then(ready)),
+  "ovaries-controls": dynamic(() => import("./ovaries-controls").then(ready)),
+  "ovaries-controlled": dynamic(() =>
+    import("./ovaries-controlled").then(ready)
+  ),
+  "ovaries-with-anatomy": dynamic(() =>
+    import("./ovaries-with-anatomy").then(ready)
+  ),
+  "testes-demo": dynamic(() => import("./testes-demo").then(ready)),
+  "testes-controls": dynamic(() => import("./testes-controls").then(ready)),
+  "testes-controlled": dynamic(() => import("./testes-controlled").then(ready)),
+  "testes-with-anatomy": dynamic(() =>
+    import("./testes-with-anatomy").then(ready)
+  ),
+  "trachea-demo": dynamic(() => import("./trachea-demo").then(ready)),
+  "trachea-controls": dynamic(() => import("./trachea-controls").then(ready)),
+  "trachea-controlled": dynamic(() =>
+    import("./trachea-controlled").then(ready)
+  ),
+  "trachea-with-anatomy": dynamic(() =>
+    import("./trachea-with-anatomy").then(ready)
+  ),
+  "penis-demo": dynamic(() => import("./penis-demo").then(ready)),
+  "penis-controls": dynamic(() => import("./penis-controls").then(ready)),
+  "penis-controlled": dynamic(() => import("./penis-controlled").then(ready)),
+  "penis-with-anatomy": dynamic(() =>
+    import("./penis-with-anatomy").then(ready)
+  ),
+  "ureters-demo": dynamic(() => import("./ureters-demo").then(ready)),
+  "ureters-controls": dynamic(() => import("./ureters-controls").then(ready)),
+  "ureters-controlled": dynamic(() =>
+    import("./ureters-controlled").then(ready)
+  ),
+  "ureters-with-anatomy": dynamic(() =>
+    import("./ureters-with-anatomy").then(ready)
+  ),
+  "urethra-demo": dynamic(() => import("./urethra-demo").then(ready)),
+  "urethra-controls": dynamic(() => import("./urethra-controls").then(ready)),
+  "urethra-controlled": dynamic(() =>
+    import("./urethra-controlled").then(ready)
+  ),
+  "urethra-with-anatomy": dynamic(() =>
+    import("./urethra-with-anatomy").then(ready)
+  ),
+  "rectum-demo": dynamic(() => import("./rectum-demo").then(ready)),
+  "rectum-controls": dynamic(() => import("./rectum-controls").then(ready)),
+  "rectum-controlled": dynamic(() => import("./rectum-controlled").then(ready)),
+  "rectum-with-anatomy": dynamic(() =>
+    import("./rectum-with-anatomy").then(ready)
+  ),
+  "placenta-demo": dynamic(() => import("./placenta-demo").then(ready)),
+  "placenta-controls": dynamic(() => import("./placenta-controls").then(ready)),
+  "placenta-controlled": dynamic(() =>
+    import("./placenta-controlled").then(ready)
+  ),
+  "placenta-with-anatomy": dynamic(() =>
+    import("./placenta-with-anatomy").then(ready)
+  ),
+  "bone-marrow-demo": dynamic(() => import("./bone-marrow-demo").then(ready)),
+  "bone-marrow-controls": dynamic(() =>
+    import("./bone-marrow-controls").then(ready)
+  ),
+  "bone-marrow-controlled": dynamic(() =>
+    import("./bone-marrow-controlled").then(ready)
+  ),
+  "bone-marrow-with-anatomy": dynamic(() =>
+    import("./bone-marrow-with-anatomy").then(ready)
+  ),
+  "lymphatic-system-demo": dynamic(() =>
+    import("./lymphatic-system-demo").then(ready)
+  ),
+  "lymphatic-system-controls": dynamic(() =>
+    import("./lymphatic-system-controls").then(ready)
+  ),
+  "lymphatic-system-controlled": dynamic(() =>
+    import("./lymphatic-system-controlled").then(ready)
+  ),
+  "lymphatic-system-with-anatomy": dynamic(() =>
+    import("./lymphatic-system-with-anatomy").then(ready)
+  ),
+  "tonsils-demo": dynamic(() => import("./tonsils-demo").then(ready)),
+  "tonsils-controls": dynamic(() => import("./tonsils-controls").then(ready)),
+  "tonsils-controlled": dynamic(() =>
+    import("./tonsils-controlled").then(ready)
+  ),
+  "tonsils-with-anatomy": dynamic(() =>
+    import("./tonsils-with-anatomy").then(ready)
+  ),
   "prostate-controlled": dynamic(() =>
     import("./prostate-controlled").then(ready)
   ),

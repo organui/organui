@@ -53,6 +53,10 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
     ),
   bladder: () =>
     import("@workspace/registry/bladder").then((module) => module.bladderModel),
+  "bone-marrow": () =>
+    import("@workspace/registry/bone-marrow").then((module) =>
+      local(module.boneMarrowModel)
+    ),
   brain: () =>
     import("@workspace/registry/brain").then((module) => module.brainModel),
   breast: () =>
@@ -151,6 +155,10 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
     import("@workspace/registry/lungs").then((module) => module.lungsModel),
   lymph: () =>
     import("@workspace/registry/lymph").then((module) => module.lymphModel),
+  "lymphatic-system": () =>
+    import("@workspace/registry/lymphatic-system").then((module) =>
+      local(module.lymphaticSystemModel)
+    ),
   melanoma: () =>
     import("@workspace/registry/melanoma").then((module) =>
       local(module.melanomaModel)
@@ -179,6 +187,10 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
     import("@workspace/registry/oesophageal-cancer").then((module) =>
       local(module.oesophagealCancerModel)
     ),
+  ovaries: () =>
+    import("@workspace/registry/ovaries").then((module) =>
+      local(module.ovariesModel)
+    ),
   pancreas: () =>
     import("@workspace/registry/pancreas").then(
       (module) => module.pancreasModel
@@ -190,6 +202,10 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
   parathyroid: () =>
     import("@workspace/registry/parathyroid").then((module) =>
       local(module.parathyroidModel)
+    ),
+  penis: () =>
+    import("@workspace/registry/penis").then((module) =>
+      local(module.penisModel)
     ),
   "peptic-ulcer-disease": () =>
     import("@workspace/registry/peptic-ulcer-disease").then((module) =>
@@ -209,6 +225,10 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
     import("@workspace/registry/pituitary-adenoma").then((module) =>
       local(module.pituitaryAdenomaModel)
     ),
+  placenta: () =>
+    import("@workspace/registry/placenta").then((module) =>
+      local(module.placentaModel)
+    ),
   "primary-hyperparathyroidism": () =>
     import("@workspace/registry/primary-hyperparathyroidism").then((module) =>
       local(module.primaryHyperparathyroidismModel)
@@ -216,6 +236,10 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
   prostate: () =>
     import("@workspace/registry/prostate").then(
       (module) => module.prostateModel
+    ),
+  rectum: () =>
+    import("@workspace/registry/rectum").then((module) =>
+      local(module.rectumModel)
     ),
   "rheumatoid-arthritis": () =>
     import("@workspace/registry/rheumatoid-arthritis").then((module) =>
@@ -241,12 +265,32 @@ export const organModels: Record<string, () => Promise<OrganModel>> = {
     import("@workspace/registry/stomach").then((module) => module.stomachModel),
   teeth: () =>
     import("@workspace/registry/teeth").then((module) => module.teethModel),
+  testes: () =>
+    import("@workspace/registry/testes").then((module) =>
+      local(module.testesModel)
+    ),
   thymus: () =>
     import("@workspace/registry/thymus").then((module) => module.thymusModel),
   thyroid: () =>
     import("@workspace/registry/thyroid").then((module) => module.thyroidModel),
   tongue: () =>
     import("@workspace/registry/tongue").then((module) => module.tongueModel),
+  tonsils: () =>
+    import("@workspace/registry/tonsils").then((module) =>
+      local(module.tonsilsModel)
+    ),
+  trachea: () =>
+    import("@workspace/registry/trachea").then((module) =>
+      local(module.tracheaModel)
+    ),
+  ureters: () =>
+    import("@workspace/registry/ureters").then((module) =>
+      local(module.uretersModel)
+    ),
+  urethra: () =>
+    import("@workspace/registry/urethra").then((module) =>
+      local(module.urethraModel)
+    ),
   uterus: () =>
     import("@workspace/registry/uterus").then((module) => module.uterusModel),
   vessels: () =>
