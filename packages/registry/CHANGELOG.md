@@ -1,5 +1,12 @@
 # @workspace/registry
 
+## 0.8.0
+
+### Minor Changes
+
+- 8c225a3: 10 new organs: `ovaries` (with the fallopian tubes), `testes`, `trachea` (with the main bronchi), `penis`, `ureters`, `urethra`, `rectum`, `tonsils`, `placenta` and `bone-marrow`. They are built from HuBMAP, Z-Anatomy and BodyParts3D models, and each keeps its source's licence.
+- 29db530: `organ-tour`, a guided walk through organ models. Each chapter shows a model with its size in life and captions that highlight one structure at a time, and moves at the reader's pace. A question closes the chapter, and the summary names the chapters to go over again. It takes any organ model.
+
 ## 0.7.0
 
 ### Minor Changes
