@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 
 test("installed vital signs flag readings in text, not colour alone", async ({
   page,
-}, info) => {
+}) => {
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto("/vitals")
@@ -37,6 +37,5 @@ test("installed vital signs flag readings in text, not colour alone", async ({
   ).toBe(true)
   const axe = await new AxeBuilder({ page }).analyze()
   expect(axe.violations).toEqual([])
-  await page.screenshot({ path: info.outputPath("vitals.png"), fullPage: true })
   expect(errors).toEqual([])
 })

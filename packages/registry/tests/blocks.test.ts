@@ -220,6 +220,8 @@ test("items that use Base UI's render prop name the requirement", async () => {
   }
 })
 
+// Good test: caught four three.js bumps that would have shipped a stale range
+// (#177, #178, #180, #183).
 // Consumers install the ranges items declare, so each range has to accept the
 // version these tests run against. A bump here without the items fails.
 test("item dependency ranges accept the versions the registry is tested with", () => {

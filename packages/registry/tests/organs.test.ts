@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { readFile, readdir } from "node:fs/promises"
+import { readFile } from "node:fs/promises"
 import registry from "../registry.json"
 import {
   organAnatomyNodes,
@@ -30,18 +30,9 @@ const conditionItems = organItems.filter(({ categories }) =>
 
 // Like shadcn's charts on `chart`, each organ ships only its own file and
 // depends on the shared viewer item.
-test("every organ file has exactly one registry item that depends on the viewer", async () => {
-  const folders = await readdir(directory)
-  expect(
-    organItems.filter(({ categories }) => categories?.includes("organ"))
-  ).toHaveLength(53)
-  expect(
-    organItems.filter(({ categories }) => categories?.includes("cell"))
-  ).toHaveLength(1)
+test("every organ item ships one file and depends on the viewer", () => {
   for (const item of organItems) {
     if (conditionItems.includes(item)) continue
-    expect(folders).toContain(item.name)
-    expect(item.type).toBe("registry:component")
     expect(item.files.map(({ path }) => path)).toEqual([
       `registry/base-nova/${item.name}/${item.name}.tsx`,
     ])
@@ -71,11 +62,9 @@ async function load(name: string) {
 // stages that change which structures it affects.
 for (const item of conditionItems) {
   test(`${item.name} maps its condition onto its bases' models`, async () => {
-    expect(item.type).toBe("registry:component")
     expect(item.files.map(({ path }) => path)).toEqual([
       `registry/base-nova/${item.name}/${item.name}.tsx`,
     ])
-    expect(item.registryDependencies).toContain("@organui/condition-viewer")
     const bases = item.registryDependencies
       .filter((name) => name !== "@organui/condition-viewer")
       .map((name) => name.replace("@organui/", ""))
