@@ -16,8 +16,9 @@ runs:
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.bun/install/cache
-        key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-        restore-keys: ${{ runner.os }}-bun-
+        # No restore-keys: starting from an older lockfile's cache keeps every
+        # version it ever held, and restoring it became slower than installing.
+        key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}-v2
     # Turbo's local cache, kept between runs so unchanged packages replay.
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:

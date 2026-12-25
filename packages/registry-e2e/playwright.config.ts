@@ -21,7 +21,9 @@ export default defineConfig({
   workers: process.env.CI ? undefined : 1,
   use: {
     browserName: "chromium",
-    trace: "retain-on-failure",
+    // Screencast frames cost CPU the software WebGL needs; a failed test's
+    // trace still has its DOM snapshots.
+    trace: { mode: "retain-on-failure", screenshots: false },
     // Headless Chromium only offers WebGL through SwiftShader when asked.
     launchOptions: { args: ["--enable-unsafe-swiftshader"] },
   },
@@ -37,6 +39,7 @@ export default defineConfig({
     {
       name: "docs-mobile",
       testMatch: "**/docs.spec.ts",
+      grepInvert: /@desktop-only/,
       use: {
         baseURL: "http://127.0.0.1:4321",
         viewport: { width: 390, height: 844 },
@@ -53,6 +56,9 @@ export default defineConfig({
     {
       name: "vite-mobile",
       testMatch: items,
+      // Next.js runs these on the same Base UI files. Here the blocks drive
+      // both items, and docs-mobile checks the tree at phone width.
+      testIgnore: "**/{anatomy,organ}.spec.ts",
       use: {
         baseURL: "http://127.0.0.1:4319",
         viewport: { width: 390, height: 844 },
