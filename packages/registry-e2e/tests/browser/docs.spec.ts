@@ -1046,10 +1046,9 @@ test("the templates page lists every template", async ({ page, request }) => {
     page.getByRole("heading", { name: "Templates", level: 1 })
   ).toBeVisible()
   const main = page.getByRole("main")
-  // Until the first template lands, the page points to the organs.
-  await expect(
-    main.getByRole("link", { name: "Browse Organs", exact: true })
-  ).toHaveCount(templates.length ? 0 : 1)
+  await expect(main.getByText("Coming soon.")).toHaveCount(
+    templates.length ? 0 : 1
+  )
   await expect(main.getByRole("heading", { level: 2 })).toHaveCount(
     templates.length
   )

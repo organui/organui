@@ -1,23 +1,10 @@
 import Image from "next/image"
 import Link from "next/link"
 import { InstallButton } from "@/components/install-button"
-import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import {
-  docsMetadata,
-  organsPage,
-  registryTemplates,
-  templatesPage,
-} from "@/lib/registry"
-import { buttonVariants } from "@workspace/ui/components/button"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@workspace/ui/components/empty"
+import { docsMetadata, registryTemplates, templatesPage } from "@/lib/registry"
+import { cn } from "@workspace/ui/lib/utils"
 
 export const metadata = docsMetadata(
   templatesPage.title,
@@ -26,55 +13,49 @@ export const metadata = docsMetadata(
 )
 
 export default function Page() {
+  const empty = registryTemplates.length === 0
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <main id="main" className="flex flex-1 flex-col">
-        <PageHeader title="Templates" description={templatesPage.description} />
-        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pb-16 lg:px-8">
-          {registryTemplates.length ? (
-            <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
-              {registryTemplates.map((template) => (
-                <Template key={template.name} template={template} />
-              ))}
-            </ul>
-          ) : (
-            <Empty className="flex-none">
-              <EmptyHeader>
-                <EmptyTitle>The first templates are on the way</EmptyTitle>
-                <EmptyDescription>
-                  Until then, start from the components they are built with.
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Link
-                  href={organsPage.href}
-                  className={buttonVariants({ size: "sm" })}
-                >
-                  Browse Organs
-                </Link>
-              </EmptyContent>
-            </Empty>
-          )}
-        </div>
+      <main
+        id="main"
+        className={cn(
+          "mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 px-6 py-16 md:py-24",
+          empty && "justify-center text-center"
+        )}
+      >
+        <header className="flex flex-col gap-2">
+          <h1 className="text-2xl font-semibold tracking-tight">Templates</h1>
+          <p className="text-balance text-muted-foreground">
+            Complete pages built with OrganUI.{empty && " Coming soon."}
+          </p>
+        </header>
+        {!empty && (
+          <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {registryTemplates.map((template) => (
+              <Template key={template.name} template={template} />
+            ))}
+          </ul>
+        )}
       </main>
       <SiteFooter />
     </div>
   )
 }
 
-// A picture of the whole page, which opens it live, and its install command.
+// A picture of the whole page and its title, which open it live, and a button
+// that copies its install command.
 function Template({
-  template: { name, title, description, view, install },
+  template: { name, title, view, install },
 }: {
   template: (typeof registryTemplates)[number]
 }) {
   return (
-    <li id={name} className="flex min-w-0 scroll-mt-24 flex-col gap-4">
+    <li id={name} className="relative flex min-w-0 scroll-mt-24 flex-col">
       <Link
         href={view}
         target="_blank"
-        className="group flex flex-col gap-4 rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
+        className="group flex flex-col gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
       >
         <span className="overflow-hidden rounded-xl border">
           {(["light", "dark"] as const).map((theme) => (
@@ -84,24 +65,24 @@ function Template({
               alt=""
               width={1440}
               height={900}
-              sizes="(min-width: 1400px) 42rem, (min-width: 768px) 50vw, 100vw"
-              className={
-                theme === "light"
-                  ? "w-full dark:hidden"
-                  : "hidden w-full dark:block"
-              }
+              sizes="(min-width: 1152px) 34rem, (min-width: 768px) 50vw, 100vw"
+              className={cn(
+                "aspect-[16/10] w-full object-cover object-top",
+                theme === "light" ? "dark:hidden" : "hidden dark:block"
+              )}
             />
           ))}
         </span>
-        <h2 className="font-medium underline-offset-4 group-hover:underline">
+        <h2 className="pe-10 text-sm leading-7 font-medium underline-offset-4 group-hover:underline">
           {title}
           <span className="sr-only"> (opens in a new tab)</span>
         </h2>
       </Link>
-      <p className="text-sm text-muted-foreground">{description}</p>
-      <div className="flex">
-        <InstallButton command={install} />
-      </div>
+      <InstallButton
+        command={install}
+        iconOnly
+        className="absolute end-0 bottom-0"
+      />
     </li>
   )
 }
