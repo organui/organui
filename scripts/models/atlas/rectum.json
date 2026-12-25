@@ -1,0 +1,44 @@
+{
+  "structures": {
+    "rectum": {
+      "sources": ["FJ2571.obj"]
+    },
+    "external-anal-sphincter": {
+      "sources": ["FJ2543.obj", "FJ2548.obj"],
+      "subdivide": 1
+    },
+    "left-puborectalis": {
+      "sources": ["FJ2546.obj"]
+    },
+    "right-puborectalis": {
+      "sources": ["FJ2551.obj"]
+    },
+    "left-pubococcygeus": {
+      "sources": ["FJ2545.obj"]
+    },
+    "right-pubococcygeus": {
+      "sources": ["FJ2550.obj"]
+    },
+    "left-iliococcygeus": {
+      "sources": ["FJ2544.obj"]
+    },
+    "right-iliococcygeus": {
+      "sources": ["FJ2549.obj"]
+    },
+    "left-coccygeus": {
+      "sources": ["FJ2542.obj"]
+    },
+    "right-coccygeus": {
+      "sources": ["FJ2547.obj"]
+    },
+    "superior-rectal-artery": {
+      "sources": ["FJ3588.obj", "FJ3656.obj"]
+    },
+    "superior-rectal-vein": {
+      "sources": ["FJ3657.obj"]
+    },
+    "sacrum": {
+      "sources": ["FJ3393.obj"]
+    }
+  }
+}

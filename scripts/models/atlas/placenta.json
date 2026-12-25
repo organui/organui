@@ -1,0 +1,30 @@
+{
+  "structures": {
+    "chorionic-plate": {
+      "sources": ["VH_F_Placenta.glb#VH_F_chorionic_plate"]
+    },
+    "basal-plate": {
+      "sources": ["VH_F_Placenta.glb#VH_F_basal_plate"]
+    },
+    "amnion": {
+      "sources": ["VH_F_Placenta.glb#VH_F_amnion"]
+    },
+    "placental-vessels": {
+      "sources": ["VH_F_Placenta.glb#VH_F_placenta_vessels"],
+      "triangles": 50000
+    },
+    "umbilical-cord": {
+      "sources": ["VH_F_Placenta.glb#VH_F_umbilical_cord"],
+      "triangles": 16000
+    },
+    "umbilical-vein": {
+      "sources": ["VH_F_Placenta.glb#VH_F_umbilical_vein"]
+    },
+    "umbilical-arteries": {
+      "sources": [
+        "VH_F_Placenta.glb#VH_F_umbilical_artery_1",
+        "VH_F_Placenta.glb#VH_F_umbilical_artery_2"
+      ]
+    }
+  }
+}
