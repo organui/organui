@@ -6,6 +6,10 @@ import Dashboard02 from "@workspace/registry/blocks/dashboard-02/page"
 import Explorer01 from "@workspace/registry/blocks/explorer-01/page"
 import Explorer02 from "@workspace/registry/blocks/explorer-02/page"
 import Explorer03 from "@workspace/registry/blocks/explorer-03/page"
+import HeartClinic from "@workspace/registry/blocks/heart-clinic/page"
+import WardBoard from "@workspace/registry/blocks/ward-board/page"
+import AnatomyLesson from "@workspace/registry/blocks/anatomy-lesson/page"
+import SymptomCheckIn from "@workspace/registry/blocks/symptom-check-in/page"
 
 // The page each block or template installs, rendered alone at /view/<name> for
 // the previews on /blocks and /templates. A block missing here has no preview, which the browser
@@ -16,6 +20,10 @@ export const blockPages: Record<string, ComponentType> = {
   "explorer-03": Explorer03,
   "dashboard-01": Dashboard01,
   "dashboard-02": Dashboard02,
+  "heart-clinic": HeartClinic,
+  "ward-board": WardBoard,
+  "anatomy-lesson": AnatomyLesson,
+  "symptom-check-in": SymptomCheckIn,
 }
 
 // Source as shipped: the staged registry JSON the site serves under /r.

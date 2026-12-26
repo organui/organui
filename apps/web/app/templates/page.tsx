@@ -46,7 +46,7 @@ export default function Page() {
 // A picture of the whole page and its title, which open it live, and a button
 // that copies its install command.
 function Template({
-  template: { name, title, view, install },
+  template: { name, title, kind, view, install },
 }: {
   template: (typeof registryTemplates)[number]
 }) {
@@ -73,10 +73,13 @@ function Template({
             />
           ))}
         </span>
-        <h2 className="pe-10 text-sm leading-7 font-medium underline-offset-4 group-hover:underline">
-          {title}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </h2>
+        <div className="flex gap-2 pe-10 text-sm leading-7">
+          <h2 className="font-medium underline-offset-4 group-hover:underline">
+            {title}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </h2>
+          <p className="text-muted-foreground">{kind}</p>
+        </div>
       </Link>
       <InstallButton
         command={install}

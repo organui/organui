@@ -215,6 +215,14 @@ export function installedPath(file: {
     : `components/${name}`
 }
 
+// Every template carries one of these categories.
+const templateKinds = [
+  { id: "landing", title: "Landing page" },
+  { id: "dashboard", title: "Dashboard" },
+  { id: "education", title: "Education" },
+  { id: "patient", title: "Patient app" },
+]
+
 // Blocks and templates both install a page, previewed at /view/<name>.
 const catalogPages = catalog.items
   .filter(
@@ -226,6 +234,8 @@ const catalogPages = catalog.items
     title: item.title ?? item.name,
     description: item.description,
     template: Boolean(item.categories?.includes("template")),
+    // What a template is for, shown beside its title on /templates.
+    kind: templateKinds.find(({ id }) => item.categories?.includes(id))?.title,
     view: `/view/${item.name}`,
     // The height /blocks frames the block's page at on wide screens.
     frameHeight:

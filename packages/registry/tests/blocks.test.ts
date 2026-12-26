@@ -259,6 +259,14 @@ for (const block of blocks) {
   })
 }
 
+// apps/web/lib/registry.ts names these on /templates.
+test("each template has one kind", () => {
+  const kinds = ["landing", "dashboard", "education", "patient"]
+  for (const { categories } of blocks)
+    if (categories?.includes("template"))
+      expect(categories.filter((name) => kinds.includes(name))).toHaveLength(1)
+})
+
 test("each chart has one chart type and installs one file", async () => {
   expect(charts.length).toBeGreaterThan(0)
   for (const chart of charts) {
