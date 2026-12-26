@@ -1,0 +1,49 @@
+{
+  "notes": [
+    "The atlas models spongy bone as a solid region, not its lattice. The marrow fills that region in life; it is not a separate mesh in the source."
+  ],
+  "structures": {
+    "left-ilium-marrow": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ilium_spongy_bone_L"]
+    },
+    "right-ilium-marrow": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ilium_spongy_bone_R"]
+    },
+    "left-ischium-marrow": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ischium_spongy_bone_L"]
+    },
+    "right-ischium-marrow": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ischium_spongy_bone_R"]
+    },
+    "left-pubis-marrow": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_pubis_spongy_bone_L"]
+    },
+    "right-pubis-marrow": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_pubis_spongy_bone_R"]
+    },
+    "left-ilium-cortex": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ilium_compact_bone_L"]
+    },
+    "right-ilium-cortex": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ilium_compact_bone_R"]
+    },
+    "left-ischium-cortex": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ischium_compact_bone_L"]
+    },
+    "right-ischium-cortex": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_ischium_compact_bone_R"]
+    },
+    "left-pubis-cortex": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_pubis_compact_bone_L"]
+    },
+    "right-pubis-cortex": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_pubis_compact_bone_R"]
+    },
+    "sacrum": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_sacrum"]
+    },
+    "coccyx": {
+      "sources": ["VH_F_Pelvis.glb#VH_F_coccyx"]
+    }
+  }
+}

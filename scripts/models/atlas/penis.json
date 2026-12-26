@@ -1,0 +1,50 @@
+{
+  "structures": {
+    "corpora-cavernosa": {
+      "sources": ["VisceralSystem100.fbx#Corpus_cavernosum_of_penis"],
+      "subdivide": 1
+    },
+    "corpus-spongiosum": {
+      "sources": ["VisceralSystem100.fbx#Corpus_spongiosum_of_penis"],
+      "subdivide": 1
+    },
+    "glans-penis": {
+      "sources": ["VisceralSystem100.fbx#Glans_penis"],
+      "subdivide": 1
+    },
+    "urethra": {
+      "sources": ["VisceralSystem100.fbx#Urethra"]
+    },
+    "dorsal-arteries": {
+      "sources": [
+        "CardioVascular41.fbx#Dorsal_artery_of_penisl",
+        "CardioVascular41.fbx#Dorsal_artery_of_penisr"
+      ]
+    },
+    "deep-arteries": {
+      "sources": [
+        "CardioVascular41.fbx#Deep_artery_of_penisl",
+        "CardioVascular41.fbx#Deep_artery_of_penisr"
+      ]
+    },
+    "internal-pudendal-arteries": {
+      "sources": [
+        "CardioVascular41.fbx#Internal_pudendal_arteryl",
+        "CardioVascular41.fbx#Internal_pudendal_arteryr"
+      ]
+    },
+    "deep-dorsal-vein": {
+      "sources": ["CardioVascular41.fbx#Deep_dorsal_vein_of_penis"]
+    },
+    "superficial-dorsal-vein": {
+      "sources": ["CardioVascular41.fbx#Superficial_dorsal_veins_of_penis"]
+    },
+    "prostate": {
+      "sources": ["VisceralSystem100.fbx#Prostate"],
+      "subdivide": 1
+    },
+    "bladder": {
+      "sources": ["VisceralSystem100.fbx#Urinary_bladder"]
+    }
+  }
+}

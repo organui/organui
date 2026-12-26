@@ -1,0 +1,45 @@
+{
+  "notes": [
+    "The source has the palatine tonsils only, not the pharyngeal tonsil (adenoids) or the lingual tonsil, and no tongue or palate. The head surface is cropped below the neck."
+  ],
+  "structures": {
+    "left-palatine-tonsil": {
+      "sources": ["3d-vh-f-palatine-tonsil-l.glb#VH_F_palatine_tonsil_L"]
+    },
+    "right-palatine-tonsil": {
+      "sources": ["3d-vh-f-palatine-tonsil-r.glb#VH_F_palatine_tonsil_R"]
+    },
+    "epiglottis": {
+      "sources": ["3d-vh-f-larynx.glb#VH_F_epiglotic_cartilage"]
+    },
+    "thyroid-cartilage": {
+      "sources": ["3d-vh-f-larynx.glb#VH_F_thyroid_cartilage"]
+    },
+    "cricoid-cartilage": {
+      "sources": [
+        "3d-vh-f-larynx.glb#VH_F_cricoid_cartilage",
+        "3d-vh-f-larynx.glb#VH_F_arytenoid_cartilage_L",
+        "3d-vh-f-larynx.glb#VH_F_arytenoid_cartilage_R",
+        "3d-vh-f-larynx.glb#VH_F_corniculate_cartilage_L",
+        "3d-vh-f-larynx.glb#VH_F_corniculate_cartilage_R"
+      ]
+    },
+    "cervical-spine": {
+      "sources": [
+        "VH_F_Vertebrae.glb#VH_F_cervical_vertebra_1",
+        "VH_F_Vertebrae.glb#VH_F_cervical_vertebra_2",
+        "VH_F_Vertebrae.glb#VH_F_cervical_vertebra_3",
+        "VH_F_Vertebrae.glb#VH_F_cervical_vertebra_4",
+        "VH_F_Vertebrae.glb#VH_F_cervical_vertebra_5",
+        "VH_F_Vertebrae.glb#VH_F_cervical_vertebra_6",
+        "VH_F_Vertebrae.glb#VH_F_cervical_vertebra_7"
+      ],
+      "triangles": 40000
+    },
+    "head-surface": {
+      "sources": ["VH_F_skin.glb#VH_F_skin"],
+      "above": 14.2,
+      "triangles": 40000
+    }
+  }
+}

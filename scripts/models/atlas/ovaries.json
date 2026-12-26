@@ -1,0 +1,78 @@
+{
+  "notes": [
+    "The source ovaries are coarse (about 420 triangles each), so two steps of Loop subdivision round their facets. Their size and position are unchanged."
+  ],
+  "structures": {
+    "left-ovary": {
+      "sources": ["VH_F_Ovary_L.glb#VH_F_left_ovary"],
+      "subdivide": 2
+    },
+    "right-ovary": {
+      "sources": ["VH_F_Ovary_R.glb#VH_F_right_ovary"],
+      "subdivide": 2
+    },
+    "left-fimbriae": {
+      "sources": ["VH_F_Fallopian_Tube_L.glb#VH_F_fibria_of_uterine_tube_L"]
+    },
+    "right-fimbriae": {
+      "sources": ["VH_F_Fallopian_Tube_R.glb#VH_F_fibria_of_uterine_tube_R"]
+    },
+    "left-infundibulum": {
+      "sources": ["VH_F_Fallopian_Tube_L.glb#VH_F_uterine_tube_infundibulum_L"]
+    },
+    "right-infundibulum": {
+      "sources": ["VH_F_Fallopian_Tube_R.glb#VH_F_uterine_tube_infundibulum_R"]
+    },
+    "left-ampulla": {
+      "sources": ["VH_F_Fallopian_Tube_L.glb#VH_F_ampulla_of_uterine_tube_L"]
+    },
+    "right-ampulla": {
+      "sources": ["VH_F_Fallopian_Tube_R.glb#VH_F_ampulla_of_uterine_tube_R"]
+    },
+    "left-isthmus": {
+      "sources": ["VH_F_Fallopian_Tube_L.glb#VH_F_isthmus_of_fallopian_tube_L"]
+    },
+    "right-isthmus": {
+      "sources": ["VH_F_Fallopian_Tube_R.glb#VH_F_isthmus_of_fallopian_tube_R"]
+    },
+    "left-ovarian-ligament": {
+      "sources": ["VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_ovarian_ligament_L"]
+    },
+    "right-ovarian-ligament": {
+      "sources": ["VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_ovarian_ligament_R"]
+    },
+    "left-suspensory-ligament": {
+      "sources": [
+        "VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_suspensory_ligament_of_ovary_L"
+      ]
+    },
+    "right-suspensory-ligament": {
+      "sources": [
+        "VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_suspensory_ligament_of_ovary_R"
+      ]
+    },
+    "left-mesovarium": {
+      "sources": ["VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_mesovarium_L"]
+    },
+    "right-mesovarium": {
+      "sources": ["VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_mesovarium_R"]
+    },
+    "left-mesosalpinx": {
+      "sources": ["VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_mesosalpinx_L"]
+    },
+    "right-mesosalpinx": {
+      "sources": ["VH_F_Ligaments_Uterus_Ovaries.glb#VH_F_mesosalpinx_R"]
+    },
+    "uterus": {
+      "sources": [
+        "VH_F_Uterus.glb#VH_F_body_of_uterus",
+        "VH_F_Uterus.glb#VH_F_fundus_of_uterus",
+        "VH_F_Uterus.glb#VH_F_cornua",
+        "VH_F_Uterus.glb#VH_F_lower_uterine_segment"
+      ]
+    },
+    "cervix": {
+      "sources": ["VH_F_Uterus.glb#VH_F_cervix"]
+    }
+  }
+}

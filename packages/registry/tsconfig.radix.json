@@ -119,6 +119,18 @@
       "@/components/pituitary": [
         "./registry/base-nova/pituitary/pituitary.tsx"
       ],
+      "@/components/ovaries": ["./registry/base-nova/ovaries/ovaries.tsx"],
+      "@/components/testes": ["./registry/base-nova/testes/testes.tsx"],
+      "@/components/trachea": ["./registry/base-nova/trachea/trachea.tsx"],
+      "@/components/penis": ["./registry/base-nova/penis/penis.tsx"],
+      "@/components/ureters": ["./registry/base-nova/ureters/ureters.tsx"],
+      "@/components/urethra": ["./registry/base-nova/urethra/urethra.tsx"],
+      "@/components/rectum": ["./registry/base-nova/rectum/rectum.tsx"],
+      "@/components/placenta": ["./registry/base-nova/placenta/placenta.tsx"],
+      "@/components/bone-marrow": [
+        "./registry/base-nova/bone-marrow/bone-marrow.tsx"
+      ],
+      "@/components/tonsils": ["./registry/base-nova/tonsils/tonsils.tsx"],
       "@/components/prostate": ["./registry/base-nova/prostate/prostate.tsx"],
       "@/components/salivary-glands": [
         "./registry/base-nova/salivary-glands/salivary-glands.tsx"

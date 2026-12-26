@@ -1,0 +1,38 @@
+{
+  "structures": {
+    "urethra": {
+      "sources": ["VisceralSystem100.fbx#Urethra"]
+    },
+    "bladder": {
+      "sources": ["VisceralSystem100.fbx#Urinary_bladder"]
+    },
+    "left-ureter": {
+      "sources": ["VisceralSystem100.fbx#Ureterl"]
+    },
+    "right-ureter": {
+      "sources": ["VisceralSystem100.fbx#Ureterr"]
+    },
+    "prostate": {
+      "sources": ["VisceralSystem100.fbx#Prostate"],
+      "subdivide": 1
+    },
+    "ejaculatory-ducts": {
+      "sources": [
+        "VisceralSystem100.fbx#Ejaculatory_ductl",
+        "VisceralSystem100.fbx#Ejaculatory_ductr"
+      ]
+    },
+    "corpus-spongiosum": {
+      "sources": ["VisceralSystem100.fbx#Corpus_spongiosum_of_penis"],
+      "subdivide": 1
+    },
+    "glans-penis": {
+      "sources": ["VisceralSystem100.fbx#Glans_penis"],
+      "subdivide": 1
+    },
+    "corpora-cavernosa": {
+      "sources": ["VisceralSystem100.fbx#Corpus_cavernosum_of_penis"],
+      "subdivide": 1
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "structures": {
+    "tracheal-cartilages": {
+      "sources": ["3d-vh-f-trachea.glb#VH_F_tracheal_cartilage"]
+    },
+    "tracheal-wall": {
+      "sources": ["3d-vh-f-trachea.glb#VH_F_trachea"],
+      "subdivide": 1
+    },
+    "carina": {
+      "sources": ["3d-vh-f-trachea.glb#VH_F_carina"]
+    },
+    "right-main-bronchus": {
+      "sources": ["3d-vh-f-main-bronchus.glb#VH_F_right_main_bronchus"],
+      "subdivide": 1
+    },
+    "right-bronchial-cartilages": {
+      "sources": ["3d-vh-f-main-bronchus.glb#VH_F_cartilage_of_main_bronchus_R"]
+    },
+    "left-main-bronchus": {
+      "sources": ["3d-vh-f-main-bronchus.glb#VH_F_left_main_bronchus"],
+      "subdivide": 1
+    },
+    "left-bronchial-cartilages": {
+      "sources": ["3d-vh-f-main-bronchus.glb#VH_F_cartilage_of_main_bronchus_L"]
+    },
+    "cricoid-cartilage": {
+      "sources": ["3d-vh-f-larynx.glb#VH_F_cricoid_cartilage"]
+    },
+    "thyroid-cartilage": {
+      "sources": ["3d-vh-f-larynx.glb#VH_F_thyroid_cartilage"]
+    },
+    "arytenoid-cartilages": {
+      "sources": [
+        "3d-vh-f-larynx.glb#VH_F_arytenoid_cartilage_L",
+        "3d-vh-f-larynx.glb#VH_F_arytenoid_cartilage_R",
+        "3d-vh-f-larynx.glb#VH_F_corniculate_cartilage_L",
+        "3d-vh-f-larynx.glb#VH_F_corniculate_cartilage_R"
+      ]
+    },
+    "epiglottis": {
+      "sources": ["3d-vh-f-larynx.glb#VH_F_epiglotic_cartilage"]
+    }
+  }
+}
