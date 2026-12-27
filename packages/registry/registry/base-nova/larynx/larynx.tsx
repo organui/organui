@@ -10,8 +10,21 @@ export const larynxModel: OrganModel = {
   name: "Larynx",
   src: "https://cdn.jsdelivr.net/gh/organui/larynx-3d@c69968a30aec530e9212725557a382f18ad7434a/public/models/larynx.glb",
   bytes: 1100124,
-  defaultView: "Anterior",
+  defaultView: "Hyoid and cartilages",
   views: [
+    {
+      name: "Hyoid and cartilages",
+      direction: [0.4, 0.15, 1],
+      structureIds: [
+        "hyoid-bone",
+        "thyroid-cartilage",
+        "cricoid-cartilage",
+        "epiglottis",
+        "arytenoid-cartilages",
+        "corniculate-cuneiform-cartilages",
+      ],
+      focus: true,
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],

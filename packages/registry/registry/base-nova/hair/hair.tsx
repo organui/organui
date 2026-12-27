@@ -21,6 +21,7 @@ export const hairModel: OrganModel = {
       name: "Hair bulb",
       direction: [1, 0.2, 1],
       structureIds: ["hair-matrix", "dermal-papilla", "papilla-vessels"],
+      focus: true,
     },
     {
       name: "Surface",

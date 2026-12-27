@@ -25,6 +25,34 @@ export const uterusModel: OrganModel = {
       name: "Left lateral",
       direction: [1, 0, 0],
     },
+    {
+      name: "Tubes and ovaries",
+      direction: [0, 0.48, 1],
+      structureIds: [
+        "isthmus",
+        "ampulla",
+        "infundibulum",
+        "fimbriae",
+        "left-ovary",
+        "right-ovary",
+      ],
+      focus: true,
+    },
+    {
+      name: "Uterus and cervix",
+      direction: [0.34, 0.15, 1],
+      structureIds: [
+        "fundus",
+        "body",
+        "cornua",
+        "tubal-ostia",
+        "lower-segment",
+        "cervix",
+        "internal-os",
+        "external-os",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {

@@ -22,6 +22,7 @@ export const testesModel: OrganModel = {
         "left-epididymis",
         "right-epididymis",
       ],
+      focus: true,
     },
     {
       name: "Whole tract, anterior",
@@ -38,6 +39,7 @@ export const testesModel: OrganModel = {
         "left-seminal-vesicle",
         "right-seminal-vesicle",
       ],
+      focus: true,
     },
     {
       name: "Whole tract, posterior",
@@ -54,6 +56,7 @@ export const testesModel: OrganModel = {
         "left-seminal-vesicle",
         "right-seminal-vesicle",
       ],
+      focus: true,
     },
     {
       name: "Left testis",

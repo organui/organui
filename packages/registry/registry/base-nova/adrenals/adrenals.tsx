@@ -10,8 +10,21 @@ export const adrenalsModel: OrganModel = {
   name: "Adrenals",
   src: "https://cdn.jsdelivr.net/gh/organui/adrenals-3d@cda921b552edce3d29b2a9d01e9c93be3c0744d8/public/models/adrenals.glb",
   bytes: 124636,
-  defaultView: "Anterior",
+  defaultView: "Glands and vessels",
   views: [
+    {
+      name: "Glands and vessels",
+      direction: [0, 0.48, 1],
+      structureIds: [
+        "right-adrenal-gland",
+        "left-adrenal-gland",
+        "middle-suprarenal-arteries",
+        "inferior-suprarenal-arteries",
+        "right-suprarenal-vein",
+        "left-suprarenal-vein",
+      ],
+      focus: true,
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],

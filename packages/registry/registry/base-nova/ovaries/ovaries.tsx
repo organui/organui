@@ -20,7 +20,7 @@ export const ovariesModel: OrganModel = {
     "cervix",
   ],
   views: [
-    { name: "Posterior", direction: [0, 0.15, -1] },
+    { name: "Posterior", direction: [0, 0.52, -1] },
     { name: "Anterior", direction: [0, 0.15, 1] },
     { name: "Superior", direction: [0, 1, -0.3] },
     {

@@ -19,17 +19,25 @@ export const vestibularModel: OrganModel = {
   name: "Vestibular system",
   src: "https://organui.com/models/vestibular.glb",
   bytes: 503164,
-  defaultView: "Lateral",
+  defaultView: "Oblique",
   views: [
+    {
+      name: "Oblique",
+      direction: [-1, 0.38, 0.46],
+      structureIds: labyrinth,
+      focus: true,
+    },
     {
       name: "Lateral",
       direction: [-1, 0.15, 0.2],
       structureIds: labyrinth,
+      focus: true,
     },
     {
       name: "Superior",
       direction: [0, 1, 0.2],
       structureIds: labyrinth,
+      focus: true,
     },
     {
       name: "Anterior",
@@ -38,6 +46,17 @@ export const vestibularModel: OrganModel = {
     {
       name: "Medial",
       direction: [1, 0.1, 0],
+    },
+    {
+      name: "Semicircular canals",
+      direction: [-1, 0.3, 0.85],
+      structureIds: [
+        "anterior-canal",
+        "posterior-canal",
+        "lateral-canal",
+        "vestibule",
+      ],
+      focus: true,
     },
   ],
   structures: [

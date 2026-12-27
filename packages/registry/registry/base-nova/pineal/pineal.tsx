@@ -20,13 +20,27 @@ export const pinealModel: OrganModel = {
   name: "Pineal gland",
   src: "https://organui.com/models/pineal.glb",
   bytes: 1107736,
-  defaultView: "Posterior",
+  defaultView: "Pineal region",
   translucentIds: [
     "right-internal-cerebral-vein",
     "great-cerebral-vein",
     "straight-sinus",
+    "left-thalamus",
+    "right-thalamus",
   ],
   views: [
+    {
+      name: "Pineal region",
+      direction: [0.55, 0.22, -1],
+      structureIds: [
+        "pineal-gland",
+        "habenula",
+        "posterior-commissure",
+        "superior-colliculi",
+        "inferior-colliculi",
+      ],
+      focus: true,
+    },
     {
       name: "Posterior",
       direction: [0, 0.4, -1],

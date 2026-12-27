@@ -11,6 +11,7 @@ export const bladderModel: OrganModel = {
   src: "https://cdn.jsdelivr.net/gh/organui/bladder-3d@8578b8a78d8ff04d1fec3862a54e370ed2335190/public/models/bladder.glb",
   bytes: 456148,
   defaultView: "Anterior",
+  translucentIds: ["rectum"],
   views: [
     {
       name: "Anterior",
@@ -23,6 +24,10 @@ export const bladderModel: OrganModel = {
     {
       name: "Left lateral",
       direction: [1, 0, 0],
+    },
+    {
+      name: "Oblique",
+      direction: [0.55, 0.25, 1],
     },
   ],
   structures: [

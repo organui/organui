@@ -10,9 +10,22 @@ export const gallbladderModel: OrganModel = {
   name: "Gallbladder",
   src: "https://cdn.jsdelivr.net/gh/organui/gallbladder-3d@4569b38940cc7147601a06f7849b0547d0bd2ecf/public/models/gallbladder.glb",
   bytes: 704884,
-  defaultView: "Anterior",
+  defaultView: "Biliary tree",
   translucentIds: ["liver", "pancreas"],
   views: [
+    {
+      name: "Biliary tree",
+      direction: [0, 0.25, 1],
+      structureIds: [
+        "gallbladder",
+        "cystic-duct",
+        "common-hepatic-duct",
+        "right-hepatic-duct",
+        "left-hepatic-duct",
+        "intrahepatic-ducts",
+      ],
+      focus: true,
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],

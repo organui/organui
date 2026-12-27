@@ -37,6 +37,12 @@ export const esophagusModel: OrganModel = {
       direction: [0, 0, 1],
       structureIds: ["stomach", "left-gastric-artery", "left-gastric-vein"],
     },
+    {
+      name: "Esophagus and stomach",
+      direction: [-0.35, 0.05, 1],
+      structureIds: ["esophagus", "stomach"],
+      focus: true,
+    },
   ],
   // The heart and the great vessels lie in front of the esophagus, so they
   // are see-through: the esophagus stays visible all the way down.

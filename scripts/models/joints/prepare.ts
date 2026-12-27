@@ -352,6 +352,7 @@ const model = {
       name,
       direction,
       structureIds: ids(groups),
+      focus: true,
     })),
   ],
   structures: catalog.map(structure),

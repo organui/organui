@@ -40,6 +40,20 @@ export const pituitaryModel: OrganModel = {
       direction: [0, -1, 0],
       structureIds: framed,
     },
+    {
+      name: "Gland and hypothalamus",
+      direction: [0.75, -0.15, 1],
+      structureIds: [
+        "pituitary-gland",
+        "hypothalamus",
+        "tuber-cinereum",
+        "mammillary-bodies",
+        "supraoptic-nuclei",
+        "paraventricular-nuclei",
+        "optic-chiasm",
+      ],
+      focus: true,
+    },
   ],
   hiddenIds: ["sphenoid-bone"],
   structures: [

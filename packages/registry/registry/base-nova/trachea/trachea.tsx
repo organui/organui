@@ -27,6 +27,12 @@ export const tracheaModel: OrganModel = {
       ],
       focus: true,
     },
+    {
+      name: "Tracheal rings",
+      direction: [0.45, 0.12, 1],
+      structureIds: ["tracheal-cartilages", "tracheal-wall", "carina"],
+      focus: true,
+    },
   ],
   structures: [
     {

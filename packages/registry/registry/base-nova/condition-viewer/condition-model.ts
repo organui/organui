@@ -20,7 +20,7 @@ export type ConditionScale = {
   model: OrganModel
   /** The named view the model opens on, where the condition shows best. Defaults to the model's own. */
   defaultView?: string
-  /** Structures drawn see-through so the condition inside them shows, such as the fat over a breast's lobes. Defaults to the model's own. */
+  /** Structures drawn see-through. Defaults to the model's list except for parts affected at this stage. */
   translucentIds?: readonly string[]
   /** Findings by structure ID. Structures without one are spared and keep their anatomical description. */
   findings: Readonly<Record<string, ConditionFinding>>
@@ -112,7 +112,9 @@ export function conditionModel(
     ...scale.model,
     name: condition.name,
     defaultView: scale.defaultView ?? scale.model.defaultView,
-    translucentIds: scale.translucentIds ?? scale.model.translucentIds,
+    translucentIds:
+      scale.translucentIds ??
+      scale.model.translucentIds?.filter((id) => !findings[id]?.affected),
     structures: scale.model.structures
       .map((structure) => {
         const finding = findings[structure.id]

@@ -24,6 +24,12 @@ export const stomachModel: OrganModel = {
       name: "Left lateral",
       direction: [1, 0, 0],
     },
+    {
+      name: "Stomach and duodenum",
+      direction: [0.3, 0.23, 1],
+      structureIds: ["stomach", "esophagus", "duodenum"],
+      focus: true,
+    },
   ],
   structures: [
     {

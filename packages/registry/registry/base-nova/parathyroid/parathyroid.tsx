@@ -12,6 +12,7 @@ export const parathyroidModel: OrganModel = {
   src: "https://organui.com/models/parathyroid.glb",
   bytes: 1099860,
   defaultView: "Posterior",
+  translucentIds: ["left-lobe", "right-lobe", "isthmus"],
   views: [
     {
       name: "Posterior",
@@ -25,6 +26,7 @@ export const parathyroidModel: OrganModel = {
         "right-inferior-parathyroid",
         "right-lobe",
       ],
+      focus: true,
     },
     {
       name: "Left glands",
@@ -34,6 +36,7 @@ export const parathyroidModel: OrganModel = {
         "left-inferior-parathyroid",
         "left-lobe",
       ],
+      focus: true,
     },
     {
       name: "Anterior",

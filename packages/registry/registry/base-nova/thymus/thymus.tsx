@@ -10,8 +10,15 @@ export const thymusModel: OrganModel = {
   name: "Thymus",
   src: "https://cdn.jsdelivr.net/gh/organui/thymus-3d@9f92fc991fe76262d23654e93bf96eb02312f9de/public/models/thymus.glb",
   bytes: 774340,
-  defaultView: "Anterior",
+  defaultView: "Thymic lobes",
+  translucentIds: ["heart"],
   views: [
+    {
+      name: "Thymic lobes",
+      direction: [0.32, 0.15, 1],
+      structureIds: ["right-lobe", "left-lobe"],
+      focus: true,
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],

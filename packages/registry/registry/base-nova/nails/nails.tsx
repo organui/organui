@@ -19,7 +19,7 @@ export const nailsModel: OrganModel = {
     },
     {
       name: "Oblique",
-      direction: [-0.6, 0.8, 0.9],
+      direction: [-0.33, 0.45, 1],
     },
     {
       name: "Nail matrix",
@@ -30,6 +30,7 @@ export const nailsModel: OrganModel = {
         "proximal-nail-fold",
         "eponychium",
       ],
+      focus: true,
     },
   ],
   structures: [

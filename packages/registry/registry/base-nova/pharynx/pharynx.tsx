@@ -24,6 +24,17 @@ export const pharynxModel: OrganModel = {
       name: "Anterior",
       direction: [0, 0, 1],
     },
+    {
+      name: "Constrictors",
+      direction: [0.38, 0.05, -1],
+      structureIds: [
+        "superior-constrictor",
+        "middle-constrictor",
+        "inferior-constrictor",
+        "pharyngeal-raphe",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {

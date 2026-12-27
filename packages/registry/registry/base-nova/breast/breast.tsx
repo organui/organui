@@ -46,6 +46,19 @@ export const breastModel: OrganModel = {
         "left-nipple",
       ],
     },
+    {
+      name: "Ducts and lobes",
+      direction: [0.16, 0.05, 1],
+      structureIds: [
+        "right-mammary-lobes",
+        "right-main-lactiferous-ducts",
+        "right-main-lactiferous-sinuses",
+        "left-mammary-lobes",
+        "left-main-lactiferous-ducts",
+        "left-main-lactiferous-sinuses",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {
