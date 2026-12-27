@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { organModels } from "@/lib/organ-models"
-import { conditions, organs } from "@/lib/registry"
 import { OrganViewer } from "@workspace/registry/organ-viewer"
+import catalog from "@workspace/registry/registry.json"
 
 type Props = { params: Promise<{ name: string }> }
 
@@ -20,7 +20,15 @@ export const dynamicParams = false
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 export function generateStaticParams() {
-  return enabled ? [...organs, ...conditions].map(({ name }) => ({ name })) : []
+  if (!enabled) return []
+  // The capture script also renders installable items left off the docs site.
+  return catalog.items
+    .filter((item) =>
+      item.categories?.some(
+        (category) => category === "organ" || category === "condition"
+      )
+    )
+    .map(({ name }) => ({ name }))
 }
 
 export default async function Page({ params }: Props) {
