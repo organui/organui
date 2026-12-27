@@ -187,12 +187,25 @@ for (const item of organItems) {
       expect(color).toMatch(/^#[0-9a-f]{6}$/i)
       expect(label.length && group.length).toBeGreaterThan(0)
     }
-    expect(model.views.map(({ name }) => name)).toContain(model.defaultView)
+    const views = model.views.map(({ name }) => name)
+    expect(new Set(views).size).toBe(views.length)
+    expect(views).toContain(model.defaultView)
+    if (item.categories?.includes("organ"))
+      expect(item.description).toContain(
+        `${ids.length} selectable structures and ${views.length} named views`
+      )
     for (const view of model.views) {
       expect(Math.hypot(...view.direction)).toBeGreaterThan(0)
+      // A focused view fades everything outside its frame. It must leave
+      // at least one visible structure for the reader to explore.
+      if (view.focus)
+        expect(
+          view.structureIds?.some((id) => !model.hiddenIds?.includes(id))
+        ).toBe(true)
       for (const id of view.structureIds ?? []) expect(ids).toContain(id)
     }
     for (const id of model.hiddenIds ?? []) expect(ids).toContain(id)
+    for (const id of model.translucentIds ?? []) expect(ids).toContain(id)
     // Models stay in their explorer repositories, pinned to a full commit,
     // or are built here and served by the website (see models/).
     const local = model.src.match(

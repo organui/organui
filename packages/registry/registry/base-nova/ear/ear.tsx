@@ -10,8 +10,12 @@ export const earModel: OrganModel = {
   name: "Ear",
   src: "https://cdn.jsdelivr.net/gh/organui/ear-3d@40ace7ed45cdbf604adda889e5db720ee6b1ce98/public/models/ear.glb",
   bytes: 1010340,
-  defaultView: "Anterior",
+  defaultView: "Oblique",
   views: [
+    {
+      name: "Oblique",
+      direction: [-0.5, 0.45, 1],
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],
@@ -23,6 +27,20 @@ export const earModel: OrganModel = {
     {
       name: "Superior",
       direction: [0, 1, 0.3],
+    },
+    {
+      name: "Middle and inner ear",
+      direction: [-0.4, 0.25, 1],
+      structureIds: [
+        "tympanic-membrane",
+        "malleus",
+        "incus",
+        "stapes",
+        "cochlea",
+        "vestibule",
+        "vestibulocochlear-nerve",
+      ],
+      focus: true,
     },
   ],
   structures: [

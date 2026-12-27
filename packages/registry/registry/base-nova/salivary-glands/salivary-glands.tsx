@@ -11,7 +11,8 @@ export const salivaryGlandsModel: OrganModel = {
   name: "Salivary glands",
   src: "https://organui.com/models/salivary-glands.glb",
   bytes: 754496,
-  defaultView: "Inferior",
+  defaultView: "Right lateral",
+  translucentIds: ["mandible", "tongue", "hyoid-bone"],
   views: [
     {
       name: "Right lateral",

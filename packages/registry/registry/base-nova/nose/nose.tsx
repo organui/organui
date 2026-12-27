@@ -25,6 +25,19 @@ export const noseModel: OrganModel = {
       name: "Left lateral",
       direction: [1, 0, 0],
     },
+    {
+      name: "Paranasal sinuses",
+      direction: [0.58, 0.25, 1],
+      structureIds: [
+        "frontal-sinuses",
+        "anterior-ethmoid-cells",
+        "middle-ethmoid-cells",
+        "posterior-ethmoid-cells",
+        "maxillary-sinuses",
+        "sphenoid-sinus",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {

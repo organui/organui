@@ -22,6 +22,18 @@ export const penisModel: OrganModel = {
       structureIds: ["urethra"],
       focus: true,
     },
+    {
+      name: "Blood supply",
+      direction: [1, 0.35, 0.4],
+      structureIds: [
+        "dorsal-arteries",
+        "deep-arteries",
+        "internal-pudendal-arteries",
+        "deep-dorsal-vein",
+        "superficial-dorsal-vein",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {

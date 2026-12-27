@@ -65,3 +65,24 @@ test("hidden structures cannot be picked and the credit links its licence", asyn
   const result = await new AxeBuilder({ page }).analyze()
   expect(result.violations).toEqual([])
 })
+
+test("hover labels and the toolbar fit in a narrow viewer with a long view name", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 292, height: 760 })
+  const viewer = page.getByRole("region", { name: "Interactive heart model" })
+  await viewer.locator("canvas").hover()
+  const label = viewer.locator('[data-slot="organ-viewer-hover-label"]')
+  await expect(label).toHaveText("Right atrium")
+  await expect(label).toBeInViewport({ ratio: 1 })
+
+  const menu = viewer.getByRole("combobox", { name: "View" })
+  await menu.click()
+  await page.getByRole("option", { name: "Coronary arteries" }).click()
+  await expect(menu).toContainText("Coronary arteries")
+  await expect(menu).toBeInViewport({ ratio: 1 })
+  await expect(viewer.getByRole("toolbar")).toBeInViewport({ ratio: 1 })
+  await expect(
+    viewer.getByRole("button", { name: "Reset view" })
+  ).toBeInViewport({ ratio: 1 })
+})

@@ -14,7 +14,7 @@ export const liverModel: OrganModel = {
   views: [
     {
       name: "Overview",
-      direction: [-0.25, 0.28, 1],
+      direction: [-0.3, -0.4, 1],
     },
     {
       name: "Anterior",
@@ -31,6 +31,19 @@ export const liverModel: OrganModel = {
     {
       name: "Superior",
       direction: [0, 1, 0.01],
+    },
+    {
+      name: "Vessels and ducts",
+      direction: [-0.2, 0.2, 1],
+      structureIds: [
+        "gallbladder",
+        "portal",
+        "hepatic-veins",
+        "artery",
+        "biliary",
+        "cystic",
+      ],
+      focus: true,
     },
   ],
   structures: [

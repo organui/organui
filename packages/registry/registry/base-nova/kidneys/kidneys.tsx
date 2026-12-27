@@ -10,8 +10,19 @@ export const kidneysModel: OrganModel = {
   name: "Kidneys",
   src: "https://cdn.jsdelivr.net/gh/organui/kidneys-3d@16a7f84071adcab71fe2aad38cfc47b4c3cb7ff1/public/models/kidneys.glb",
   bytes: 82692,
-  defaultView: "Anterior",
+  defaultView: "Kidneys and arteries",
   views: [
+    {
+      name: "Kidneys and arteries",
+      direction: [0, 0.25, 1],
+      structureIds: [
+        "right-kidney",
+        "left-kidney",
+        "right-renal-artery",
+        "left-renal-artery",
+      ],
+      focus: true,
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],

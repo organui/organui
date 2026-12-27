@@ -10,9 +10,13 @@ export const lymphModel: OrganModel = {
   name: "Lymph node",
   src: "https://cdn.jsdelivr.net/gh/organui/lymph-3d@087c1b9ccc64a323332cf80f02233f6960e2764c/public/models/lymph-node.glb",
   bytes: 1140104,
-  defaultView: "Front",
+  defaultView: "Oblique",
   hiddenIds: ["capsule"],
   views: [
+    {
+      name: "Oblique",
+      direction: [-0.4, -0.3, 1],
+    },
     {
       name: "Front",
       direction: [0, 0, 1],

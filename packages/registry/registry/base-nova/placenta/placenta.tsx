@@ -20,6 +20,18 @@ export const placentaModel: OrganModel = {
       name: "Umbilical cord",
       direction: [1, 0.4, 0.6],
       structureIds: ["umbilical-cord", "umbilical-vein", "umbilical-arteries"],
+      focus: true,
+    },
+    {
+      name: "Placental vessels",
+      direction: [0.4, 0.9, 1],
+      structureIds: [
+        "placental-vessels",
+        "umbilical-cord",
+        "umbilical-vein",
+        "umbilical-arteries",
+      ],
+      focus: true,
     },
   ],
   structures: [

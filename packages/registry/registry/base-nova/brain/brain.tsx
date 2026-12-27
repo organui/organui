@@ -10,8 +10,12 @@ export const brainModel: OrganModel = {
   name: "Brain",
   src: "https://cdn.jsdelivr.net/gh/organui/brain-3d@ffe8e3dbf15c2f8eb9353842ff4504e75077db84/public/models/brain.glb",
   bytes: 1131376,
-  defaultView: "Anterior",
+  defaultView: "Oblique",
   views: [
+    {
+      name: "Oblique",
+      direction: [1, 0.4, 0.55],
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],
@@ -35,6 +39,18 @@ export const brainModel: OrganModel = {
     {
       name: "Inferior",
       direction: [0, -1, 0],
+    },
+    {
+      name: "Ventricular system",
+      direction: [1, 0.3, 0.5],
+      structureIds: [
+        "left-lateral-ventricle",
+        "right-lateral-ventricle",
+        "third-ventricle",
+        "cerebral-aqueduct",
+        "fourth-ventricle",
+      ],
+      focus: true,
     },
   ],
   structures: [

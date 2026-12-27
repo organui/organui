@@ -24,6 +24,18 @@ export const skinModel: OrganModel = {
       name: "Surface",
       direction: [0, 1, 0.7],
     },
+    {
+      name: "Hair and glands",
+      direction: [0.15, 0.16, 1],
+      structureIds: [
+        "hair-shaft",
+        "hair-follicle",
+        "sebaceous-gland",
+        "arrector-pili",
+        "sweat-gland",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {

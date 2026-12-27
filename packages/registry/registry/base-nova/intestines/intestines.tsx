@@ -24,6 +24,27 @@ export const intestinesModel: OrganModel = {
       name: "Left lateral",
       direction: [1, 0, 0],
     },
+    {
+      name: "Small intestine",
+      direction: [0.32, 0.12, 1],
+      structureIds: ["duodenum", "jejunum", "ileum"],
+      focus: true,
+    },
+    {
+      name: "Large intestine",
+      direction: [-0.3, 0.15, 1],
+      structureIds: [
+        "appendix",
+        "ascending-colon",
+        "transverse-colon",
+        "descending-colon",
+        "rectum",
+        "mesocolic-taenia",
+        "omental-taenia",
+        "free-taenia",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {

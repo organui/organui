@@ -24,22 +24,31 @@ export const tongueModel: OrganModel = {
   name: "Tongue",
   src: "https://cdn.jsdelivr.net/gh/organui/tongue-3d@c1ffe403e31e6df8050773efcc572d482bc69adf/public/models/tongue.glb",
   bytes: 275664,
-  defaultView: "Left lateral",
+  defaultView: "Oblique",
   views: [
+    {
+      name: "Oblique",
+      direction: [1, 0.5, 0.5],
+      structureIds: TONGUE_AND_FLOOR,
+      focus: true,
+    },
     {
       name: "Left lateral",
       direction: [1, 0, 0],
       structureIds: TONGUE_AND_FLOOR,
+      focus: true,
     },
     {
       name: "Anterior",
       direction: [0, 0, 1],
       structureIds: TONGUE_AND_FLOOR,
+      focus: true,
     },
     {
       name: "Superior",
       direction: [0, 1, 0.35],
       structureIds: TONGUE_AND_FLOOR,
+      focus: true,
     },
     {
       name: "Nerves and vessels",

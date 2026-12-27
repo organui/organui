@@ -75,7 +75,7 @@ export const musclesModel: OrganModel = {
     },
     {
       name: "Chest and abdomen",
-      direction: [0, 0, 1],
+      direction: [0.26, 0.1, 1],
       structureIds: [
         "pectoralis-major",
         "pectoralis-minor",
@@ -98,7 +98,7 @@ export const musclesModel: OrganModel = {
     },
     {
       name: "Back",
-      direction: [0, 0, -1],
+      direction: [0.22, 0.14, -1],
       structureIds: [
         "trapezius",
         "latissimus-dorsi",
