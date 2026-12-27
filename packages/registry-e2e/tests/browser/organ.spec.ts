@@ -66,10 +66,29 @@ test("hidden structures cannot be picked and the credit links its licence", asyn
   expect(result.violations).toEqual([])
 })
 
+test("camera motion clears the label under a stationary mouse", async ({
+  page,
+}) => {
+  const viewer = page.getByRole("region", { name: "Interactive heart model" })
+  const canvas = viewer.locator("canvas")
+  const label = viewer.locator('[data-slot="organ-viewer-hover-label"]')
+  await viewer.focus()
+  await canvas.hover()
+  await expect(label).toHaveText("Right atrium")
+  await page.mouse.wheel(0, -100)
+  await expect(label).toHaveCount(0)
+
+  await page.mouse.move(0, 0)
+  await canvas.hover()
+  await expect(label).toHaveText("Right atrium")
+  await page.keyboard.press("ArrowRight")
+  await expect(label).toHaveCount(0)
+})
+
 test("hover labels and the toolbar fit in a narrow viewer with a long view name", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 292, height: 760 })
+  await page.setViewportSize({ width: 252, height: 760 })
   const viewer = page.getByRole("region", { name: "Interactive heart model" })
   await viewer.locator("canvas").hover()
   const label = viewer.locator('[data-slot="organ-viewer-hover-label"]')
@@ -77,6 +96,10 @@ test("hover labels and the toolbar fit in a narrow viewer with a long view name"
   await expect(label).toBeInViewport({ ratio: 1 })
 
   const menu = viewer.getByRole("combobox", { name: "View" })
+  const value = menu.locator('[data-slot="select-value"]')
+  await expect(value).toHaveText("Anterior")
+  const fits = await value.evaluate((el) => el.scrollWidth <= el.clientWidth)
+  expect(fits).toBe(true)
   await menu.click()
   await page.getByRole("option", { name: "Coronary arteries" }).click()
   await expect(menu).toContainText("Coronary arteries")

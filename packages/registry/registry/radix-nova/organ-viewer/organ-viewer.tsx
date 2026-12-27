@@ -412,6 +412,7 @@ function ToolbarButton({
         <Button
           variant="ghost"
           size="icon"
+          className="@max-3xs:w-7"
           aria-label={label}
           onClick={onClick}
         >
@@ -832,9 +833,12 @@ export function OrganViewer({
       render()
     }
 
+    let pointer: PointerEvent | null = null
     const resize = () => {
       const width = container.clientWidth
       const height = container.clientHeight
+      if (width !== camera.view?.width || height !== camera.view?.height)
+        clearHover()
       if (!width || !height) return
       // Leave room for the toolbar and the hint. Shift the optical centre
       // too, so rotation and picking stay centred on the model.
@@ -865,6 +869,7 @@ export function OrganViewer({
     }
     const onEnd = () => (interacting = false)
     const onChange = () => {
+      clearHover()
       if (interacting) {
         setInteracted(true)
         if (1 - Math.abs(lastRotation.dot(camera.quaternion)) > 1e-10) {
@@ -894,7 +899,7 @@ export function OrganViewer({
     }
     // The structure under a mouse pointer lights up and is named beside it,
     // so readers can tell what a click will select. Touch has no hover.
-    const hover = (id: string | null, event?: PointerEvent) => {
+    function hover(id: string | null, event?: PointerEvent) {
       if (id !== hovered) {
         hovered = id
         canvas.style.cursor = id ? "pointer" : ""
@@ -916,11 +921,10 @@ export function OrganViewer({
         },
       })
     }
-    let pointer: PointerEvent | null = null
     let pending = 0
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return
-      if (event.buttons) return onPointerLeave()
+      if (event.buttons) return clearHover()
       pointer = event
       // One pick per frame however fast the pointer moves.
       pending ||= requestAnimationFrame(() => {
@@ -928,14 +932,17 @@ export function OrganViewer({
         if (pointer) hover(pick(pointer), pointer)
       })
     }
-    const onPointerLeave = () => {
+    // Camera motion and resizing can move a different structure under a
+    // stationary mouse. Discard the queued pick as well as the old label.
+    function clearHover() {
+      if (!pointer) return
       pointer = null
       hover(null)
     }
     const down = new Vector2()
     const onPointerDown = (event: PointerEvent) => {
       down.set(event.clientX, event.clientY)
-      onPointerLeave()
+      clearHover()
     }
     const onPointerUp = (event: PointerEvent) => {
       if (down.distanceTo(new Vector2(event.clientX, event.clientY)) > 4) return
@@ -943,7 +950,7 @@ export function OrganViewer({
       if (id) latest.current.onSelectionChange?.(id)
     }
     canvas.addEventListener("pointermove", onPointerMove)
-    canvas.addEventListener("pointerleave", onPointerLeave)
+    canvas.addEventListener("pointerleave", clearHover)
     canvas.addEventListener("pointerdown", onPointerDown)
     canvas.addEventListener("pointerup", onPointerUp)
     const onContextLost = (event: Event) => {
@@ -1000,7 +1007,7 @@ export function OrganViewer({
       observer.disconnect()
       motion.removeEventListener("change", applyMotion)
       canvas.removeEventListener("pointermove", onPointerMove)
-      canvas.removeEventListener("pointerleave", onPointerLeave)
+      canvas.removeEventListener("pointerleave", clearHover)
       canvas.removeEventListener("pointerdown", onPointerDown)
       canvas.removeEventListener("pointerup", onPointerUp)
       canvas.removeEventListener("webglcontextlost", onContextLost)
@@ -1137,7 +1144,7 @@ export function OrganViewer({
           <div
             role="toolbar"
             aria-label="View controls"
-            className="absolute top-2 right-2 flex max-w-[calc(100%-1rem)] items-center gap-0.5 rounded-xl border bg-background/95 p-1 shadow-xs backdrop-blur-sm"
+            className="absolute top-2 right-2 flex max-w-[calc(100%-1rem)] items-center gap-0.5 rounded-xl border bg-background/95 p-1 shadow-xs backdrop-blur-sm @max-3xs:gap-0"
           >
             {/* An empty value shows the placeholder: a view set by dragging. */}
             <Select
@@ -1149,7 +1156,7 @@ export function OrganViewer({
               <SelectTrigger
                 aria-label="View"
                 title={view ?? "Custom view"}
-                className="min-w-0 border-transparent font-medium hover:bg-muted *:data-[slot=select-value]:block *:data-[slot=select-value]:truncate dark:bg-transparent"
+                className="min-w-0 border-transparent font-medium hover:bg-muted *:data-[slot=select-value]:block *:data-[slot=select-value]:truncate @max-3xs:gap-1 @max-3xs:px-1 dark:bg-transparent"
               >
                 <SelectValue placeholder="Custom view" />
               </SelectTrigger>
