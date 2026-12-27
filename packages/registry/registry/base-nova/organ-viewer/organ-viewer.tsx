@@ -330,18 +330,23 @@ const DEPTH_ONLY = new MeshBasicMaterial({
   side: DoubleSide,
   transparent: true,
 })
-function depthPrepass(mesh: Mesh, enabled: boolean) {
+function depthPrepass(mesh: Mesh, enabled: boolean, outer: boolean) {
   let prepass = mesh.userData.depthPrepass as Mesh | undefined
   if (enabled && !prepass) {
     prepass = new Mesh(mesh.geometry, DEPTH_ONLY)
     prepass.raycast = () => {}
     prepass.userData.prepass = true
-    prepass.renderOrder = 1
     mesh.userData.depthPrepass = prepass
     mesh.add(prepass)
   }
-  if (prepass) prepass.visible = enabled
-  mesh.renderOrder = enabled ? 2 : 0
+  // Finish the depth and colour of the contents before writing the depth
+  // of a covering layer, so faded ducts still show through a faded liver.
+  const order = outer ? 3 : 1
+  if (prepass) {
+    prepass.visible = enabled
+    prepass.renderOrder = order
+  }
+  mesh.renderOrder = enabled ? order + 1 : 0
 }
 
 async function loadModel(
@@ -730,13 +735,16 @@ export function OrganViewer({
         const target = new Color(color)
         if (state === "ghosted") target.lerp(tone, 0.36)
         const hover = id === hovered && state !== "selected"
+        const seeThrough = translucent.has(id)
+        // A bladder in focus is part of the subject, even when translucent.
+        const outer = seeThrough && !focus?.has(id)
         // A translucent structure stays see-through until it is selected.
         const opacity =
           state === "ghosted"
             ? hover
               ? GHOST_OPACITY * 2
               : GHOST_OPACITY
-            : state === "normal" && translucent.has(id)
+            : state === "normal" && seeThrough
               ? TRANSLUCENT_OPACITY
               : 1
         for (const mesh of list) {
@@ -774,7 +782,7 @@ export function OrganViewer({
           material.roughness = 0.52
           // glTF defaults to fully metallic when a file omits the factor.
           material.metalness = 0
-          depthPrepass(mesh, transparent)
+          depthPrepass(mesh, transparent, outer)
         }
       }
       render()
@@ -789,6 +797,13 @@ export function OrganViewer({
       // selection, fit the whole model from the reader's current angle.
       const view = name === null ? null : (framing.get(name) ?? firstView)
       if (view === undefined) return
+      // In a hidden tab, remember the last request. resize() fits the
+      // camera once the container has a size.
+      if (!verticalFill) {
+        current = view?.entry.name ?? null
+        changeView(current)
+        return
+      }
       const direction = view
         ? new Vector3(...view.entry.direction).normalize()
         : camera.position.clone().sub(orbit.target).normalize()

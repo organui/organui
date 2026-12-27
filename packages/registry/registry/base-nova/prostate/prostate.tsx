@@ -15,7 +15,7 @@ export const prostateModel: OrganModel = {
   views: [
     {
       name: "Prostate and bladder",
-      direction: [0.25, -0.08, -1],
+      direction: [0, 0.17, 1],
       structureIds: ["prostate", "urinary-bladder", "seminal-vesicles"],
       focus: true,
     },

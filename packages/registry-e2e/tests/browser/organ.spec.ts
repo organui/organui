@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 // Installed heart component, loading the stand-in GLB written by the consumer
-// script: the right atrium is the box in the middle of every fitted view.
+// script: the right atrium is the box in the middle of the anterior view.
 test.beforeEach(async ({ page }) => {
   await page.goto("/organ")
   await expect(
@@ -44,6 +44,40 @@ test("picks, views and keyboard rotation report through callbacks", async ({
   await expect(view).toHaveText("Left lateral")
   await expect(menu).toBeFocused()
   expect(errors).toEqual([])
+})
+
+test("a view requested before first layout is pickable when shown", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const viewer = page.locator('[data-slot="organ-viewer"]')
+  // Simulate a closed tab before the model loads and the camera is created.
+  await page.route("**/heart.glb", async (route) => {
+    await viewer.evaluate((el) => {
+      el.style.display = "none"
+    })
+    await route.continue()
+  })
+  await page.reload()
+  await expect(
+    viewer.getByRole("toolbar", { includeHidden: true })
+  ).toBeAttached()
+  await expect(viewer).toBeHidden()
+  await page.getByRole("button", { name: "Left lateral" }).click()
+  await expect(page.getByLabel("View", { exact: true }).last()).toHaveText(
+    "Left lateral"
+  )
+  await viewer.evaluate((el) => {
+    el.style.display = ""
+  })
+  // In the lateral view the fixture's right coronary artery is in front of
+  // the right atrium. Picking checks the camera as well as the view label.
+  await viewer.click()
+  const selected = page.getByLabel("Selected", { exact: true })
+  await expect(selected).toHaveText("right-coronary")
+  await viewer.getByRole("button", { name: "Reset view" }).click()
+  await viewer.click()
+  await expect(selected).toHaveText("right-atrium")
 })
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
