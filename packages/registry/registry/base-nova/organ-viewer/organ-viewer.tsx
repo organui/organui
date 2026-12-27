@@ -7,6 +7,7 @@ import {
   Color,
   DirectionalLight,
   DoubleSide,
+  Frustum,
   Group,
   HemisphereLight,
   Mesh,
@@ -650,11 +651,18 @@ export function OrganViewer({
     >()
     let dirty = true
     const render = () => (dirty = true)
+    const cameraFrustum = () => {
+      camera.updateMatrixWorld()
+      return new Frustum().setFromProjectionMatrix(
+        camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse)
+      )
+    }
     // The camera's path to a named view: the target moves straight, and the
     // camera swings around it so it never cuts through the model.
     let flight: {
       from: { target: Vector3; offset: Spherical }
       to: { target: Vector3; offset: Spherical }
+      frustum: Frustum
       start: number
     } | null = null
     const fly = (now: number) => {
@@ -814,6 +822,7 @@ export function OrganViewer({
       if (animate && !motion.matches && start.offset.radius > 0)
         flight = {
           from: start,
+          frustum: cameraFrustum(),
           to: {
             target: orbit.target.clone(),
             offset: new Spherical().setFromVector3(
@@ -833,6 +842,23 @@ export function OrganViewer({
       }
       changeView(current)
       render()
+    }
+
+    // A panel can select a structure far outside a close-up. Keep the
+    // reader's camera if any part is in frame, including at the end of a
+    // transition. Otherwise prefer a named view of the selected region.
+    const revealSelection = (id: string) => {
+      const list = meshes.get(id)
+      if (!list || !verticalFill) return
+      const frustum = flight?.frustum ?? cameraFrustum()
+      const box = new Box3()
+      if (list.some((mesh) => frustum.intersectsBox(box.setFromObject(mesh))))
+        return
+      const views = latest.current.model.views
+      const view =
+        views.find((item) => item.structureIds?.includes(id)) ??
+        views.find((item) => !item.structureIds?.length)
+      if (view) preset(view.name, true)
     }
 
     let pointer: PointerEvent | null = null
@@ -964,7 +990,10 @@ export function OrganViewer({
     setEngine({
       resize,
       paint(selected, shown, tone) {
+        const changed = painted && selected !== painted[0]
         painted = [selected, shown, tone]
+        if (changed && selected && shown[selected] !== false)
+          revealSelection(selected)
         paint()
       },
       setView: (name) => preset(name, true),
