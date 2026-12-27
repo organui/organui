@@ -46,29 +46,32 @@ test("picks, views and keyboard rotation report through callbacks", async ({
   expect(errors).toEqual([])
 })
 
-test("an offscreen panel selection opens a view of that region", async ({
-  page,
-}) => {
-  const viewer = page.getByRole("region", { name: "Interactive heart model" })
-  const menu = viewer.getByRole("combobox", { name: "View" })
-  const select = page.getByRole("button", { name: "Select left atrium" })
-  const selected = page.getByLabel("Selected", { exact: true })
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`an offscreen panel selection opens a regional view (${reducedMotion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion })
+    const viewer = page.getByRole("region", { name: "Interactive heart model" })
+    const menu = viewer.getByRole("combobox", { name: "View" })
+    const select = page.getByRole("button", { name: "Select left atrium" })
+    const selected = page.getByLabel("Selected", { exact: true })
 
-  // The left atrium is already on screen in the opening view.
-  await select.click()
-  await expect(selected).toHaveText("left-atrium")
-  await expect(menu).toContainText("Anterior")
-  await viewer.click()
-  await expect(selected).toHaveText("right-atrium")
+    // The left atrium is already on screen in the opening view.
+    await select.click()
+    await expect(selected).toHaveText("left-atrium")
+    await expect(menu).toContainText("Anterior")
+    await viewer.click()
+    await expect(selected).toHaveText("right-atrium")
 
-  // The coronary close-up puts the fixture's left atrium above the frame.
-  await menu.click()
-  await page.getByRole("option", { name: "Coronary arteries" }).click()
-  await expect(menu).toContainText("Coronary arteries")
-  await select.click()
-  await expect(selected).toHaveText("left-atrium")
-  await expect(menu).toContainText("Chambers")
-})
+    // The coronary close-up puts the fixture's left atrium above the frame.
+    await menu.click()
+    await page.getByRole("option", { name: "Coronary arteries" }).click()
+    await expect(menu).toContainText("Coronary arteries")
+    await select.click()
+    await expect(selected).toHaveText("left-atrium")
+    await expect(menu).toContainText("Chambers")
+  })
+}
 
 test("hidden structures cannot be picked and the credit links its licence", async ({
   page,

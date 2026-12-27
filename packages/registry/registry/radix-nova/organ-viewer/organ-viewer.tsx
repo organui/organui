@@ -781,9 +781,15 @@ export function OrganViewer({
     // The focused view whose surroundings are faded, kept while the reader
     // rotates away from it.
     let focus: Set<string> | null = null
-    const preset = (name: string, animate = false) => {
-      const view = framing.get(name) ?? framing.values().next().value
-      if (!view) return
+    const firstView = framing.values().next().value
+    const preset = (name: string | null, animate = false) => {
+      // Some models have only close-ups. When no preset covers the
+      // selection, fit the whole model from the reader's current angle.
+      const view = name === null ? null : (framing.get(name) ?? firstView)
+      if (view === undefined) return
+      const direction = view
+        ? new Vector3(...view.entry.direction).normalize()
+        : camera.position.clone().sub(orbit.target).normalize()
       const start = {
         target: orbit.target.clone(),
         offset: new Spherical().setFromVector3(
@@ -793,10 +799,9 @@ export function OrganViewer({
       flight = null
       // reset() clears any damping left over from a drag.
       orbit.reset()
-      const direction = new Vector3(...view.entry.direction).normalize()
       const fit = fitView(
-        view.framed,
-        view.center,
+        view?.framed ?? points,
+        view?.center ?? bounds.getCenter(new Vector3()),
         direction,
         camera,
         verticalFill
@@ -830,8 +835,8 @@ export function OrganViewer({
           start: performance.now(),
         }
       if (flight) fly(flight.start)
-      current = view.entry.name
-      const nextFocus = view.entry.focus
+      current = view?.entry.name ?? null
+      const nextFocus = view?.entry.focus
         ? new Set(view.entry.structureIds)
         : null
       if (String([...(focus ?? [])]) !== String([...(nextFocus ?? [])])) {
@@ -856,7 +861,7 @@ export function OrganViewer({
       const view =
         views.find((item) => item.structureIds?.includes(id)) ??
         views.find((item) => !item.structureIds?.length)
-      if (view) preset(view.name, true)
+      preset(view?.name ?? null, true)
     }
 
     let pointer: PointerEvent | null = null
