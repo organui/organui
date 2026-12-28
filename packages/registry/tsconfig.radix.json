@@ -24,9 +24,6 @@
       "@/components/ui/ecg-trace": [
         "./registry/base-nova/ecg-trace/ecg-trace.tsx"
       ],
-      "@/components/ui/body-map": [
-        "./registry/base-nova/body-map/body-map.tsx"
-      ],
       "@/components/ui/patient-banner": [
         "./registry/base-nova/patient-banner/patient-banner.tsx"
       ],
@@ -74,18 +71,6 @@
       ],
       "@/components/patient-dashboard": [
         "./registry/base-nova/blocks/dashboard-01/components/patient-dashboard.tsx"
-      ],
-      "@/components/heart-clinic": [
-        "./registry/base-nova/blocks/heart-clinic/components/heart-clinic.tsx"
-      ],
-      "@/components/ward-board": [
-        "./registry/base-nova/blocks/ward-board/components/ward-board.tsx"
-      ],
-      "@/components/anatomy-lesson": [
-        "./registry/base-nova/blocks/anatomy-lesson/components/anatomy-lesson.tsx"
-      ],
-      "@/components/symptom-check-in": [
-        "./registry/base-nova/blocks/symptom-check-in/components/symptom-check-in.tsx"
       ],
       "@/components/patient-record": [
         "./registry/base-nova/blocks/dashboard-02/components/patient-record.tsx"
