@@ -2279,6 +2279,36 @@
       "docs": "Medicines today: https://organui.com/templates#medicines-today. The prescriptions are fictional; connect your own, and have a pharmacist review the wording before patients use it."
     },
     {
+      "name": "one-breath",
+      "type": "registry:block",
+      "title": "One breath",
+      "description": "Visitors hold to breathe in and let go to breathe out. 3D lungs made of thousands of dots fill with them, and each breath goes deeper, to the air sacs and then around the Earth. Lungs licensed CC BY-SA 2.1 JP.",
+      "dependencies": ["three@^0.188.0"],
+      "devDependencies": ["@types/three@^0.188.0"],
+      "registryDependencies": ["button", "@organui/lungs"],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/one-breath/page.tsx",
+          "type": "registry:page",
+          "target": "app/one-breath/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/one-breath/components/one-breath.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/base-nova/blocks/one-breath/components/breath-scene.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/base-nova/blocks/one-breath/components/breath-forms.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "education"],
+      "docs": "One breath: https://organui.com/templates#one-breath. The air sacs are drawn, not scanned. Have a clinician review the facts before you publish them, and keep the lung model's credit visible."
+    },
+    {
       "name": "chart-area-ed-arrivals",
       "type": "registry:block",
       "title": "ED arrivals area chart",

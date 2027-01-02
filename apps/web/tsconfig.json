@@ -77,6 +77,15 @@
       "@/components/patient-dashboard": [
         "../../packages/registry/registry/base-nova/blocks/dashboard-01/components/patient-dashboard.tsx"
       ],
+      "@/components/one-breath": [
+        "../../packages/registry/registry/base-nova/blocks/one-breath/components/one-breath.tsx"
+      ],
+      "@/components/breath-scene": [
+        "../../packages/registry/registry/base-nova/blocks/one-breath/components/breath-scene.ts"
+      ],
+      "@/components/breath-forms": [
+        "../../packages/registry/registry/base-nova/blocks/one-breath/components/breath-forms.ts"
+      ],
       "@/components/heart-clinic": [
         "../../packages/registry/registry/base-nova/blocks/heart-clinic/components/heart-clinic.tsx"
       ],
