@@ -5,13 +5,15 @@
   "description": "Prepares anatomy models that OrganUI serves itself. Not a workspace, so the site never installs these.",
   "scripts": {
     "breast": "bun breast.ts",
-    "atlas": "bun atlas.ts"
+    "atlas": "bun atlas.ts",
+    "body": "bun body.ts"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/extensions": "4.5.1",
     "@gltf-transform/functions": "4.5.1",
     "meshoptimizer": "1.3.0",
-    "three": "0.188.0"
+    "three": "0.188.0",
+    "three-mesh-bvh": "0.9.15"
   }
 }

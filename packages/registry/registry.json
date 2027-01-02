@@ -2279,6 +2279,36 @@
       "docs": "Medicines today: https://organui.com/templates#medicines-today. The prescriptions are fictional; connect your own, and have a pharmacist review the wording before patients use it."
     },
     {
+      "name": "take-apart",
+      "type": "registry:block",
+      "title": "Take a body apart",
+      "description": "A whole 3D body that comes apart as you scroll: muscles, then bones, then organs, until every piece lies in rows and can be picked up. Then it goes back together. Body model licensed CC BY-SA 2.1 JP.",
+      "dependencies": ["cn@^0.5.0", "three@^0.188.0"],
+      "devDependencies": ["@types/three@^0.188.0"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/take-apart/page.tsx",
+          "type": "registry:page",
+          "target": "app/take-apart/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/take-apart/components/take-apart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/base-nova/blocks/take-apart/components/body-pieces.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/base-nova/blocks/take-apart/components/lay-out.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "education"],
+      "docs": "Take a body apart: https://organui.com/templates#take-apart. Have someone who teaches anatomy review the wording, and keep the model credit at the foot of the page."
+    },
+    {
       "name": "chart-area-ed-arrivals",
       "type": "registry:block",
       "title": "ED arrivals area chart",

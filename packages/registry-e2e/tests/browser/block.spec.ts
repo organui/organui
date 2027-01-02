@@ -347,6 +347,49 @@ test("medicines-today asks about one dose at a time", async ({ page }) => {
   await expectCleanPage(page)
 })
 
+test("take-apart lays every piece out to pick up", async ({ page }) => {
+  // Filling the screen with 3D is slow where there is no graphics card.
+  test.slow()
+  const pieces = [
+    { label: "Heart", kind: "organ", side: null },
+    { label: "Left femur", kind: "bone", side: "left" },
+    { label: "Right femur", kind: "bone", side: "right" },
+    { label: "Left deltoid", kind: "muscle", side: "left" },
+    { label: "Right deltoid", kind: "muscle", side: "right" },
+  ]
+  await page.route("https://organui.com/models/body.glb", (route) =>
+    route.fulfill({
+      body: Buffer.from(
+        fixtureGlb(
+          pieces.map(({ label }) => label),
+          pieces
+        )
+      ),
+      contentType: "model/gltf-binary",
+    })
+  )
+  await page.goto("/take-apart")
+  await expect(page.getByText("Scroll to begin. Drag to turn.")).toBeVisible({
+    timeout: 20_000,
+  })
+  const laid = page.getByRole("heading", { name: "One body, 5 pieces" })
+  await laid.evaluate((heading) =>
+    heading.closest("section")!.scrollIntoView({ block: "center" })
+  )
+  const pick = page.getByRole("button", { name: "Pick one for me" })
+  await pick.click()
+  const back = page.getByRole("button", { name: "Put it back" })
+  await expect(back).toBeFocused()
+  await expect(
+    page.getByRole("status").filter({ hasText: /^(Heart|Left|Right)/ })
+  ).toBeVisible()
+  await expectCleanPage(page)
+  await page.keyboard.press("Escape")
+  await expect(pick).toBeFocused()
+  await page.getByRole("button", { name: "Take it apart again" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport()
+})
+
 async function expectCleanPage(page: Page) {
   expect(
     await page.evaluate(

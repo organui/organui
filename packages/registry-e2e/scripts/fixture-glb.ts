@@ -1,7 +1,12 @@
 // A tiny stand-in for an organ GLB so tests never download real models: one
 // box per structure ID, the first at the centre and the rest in a ring around
 // it, so a click in the middle of a fitted view always picks the first ID.
-export function fixtureGlb(ids: readonly string[]): Uint8Array {
+// `extras` describes each box, and gives it the vertex colours and shading that
+// the take-apart template's body has.
+export function fixtureGlb(
+  ids: readonly string[],
+  extras?: readonly Record<string, unknown>[]
+): Uint8Array {
   const faces: [number[], number[], number[]][] = [
     [
       [1, 0, 0],
@@ -72,6 +77,7 @@ export function fixtureGlb(ids: readonly string[]): Uint8Array {
       return {
         name: id,
         mesh: 0,
+        extras: extras?.[i],
         translation:
           i === 0 ? [0, 0, 0] : [Math.cos(angle) * 2, Math.sin(angle) * 2, 0],
         scale: i === 0 ? [1.5, 1.5, 1.5] : [0.6, 0.6, 0.6],
@@ -80,7 +86,15 @@ export function fixtureGlb(ids: readonly string[]): Uint8Array {
     meshes: [
       {
         primitives: [
-          { attributes: { POSITION: 0, NORMAL: 1 }, indices: 2, material: 0 },
+          {
+            attributes: {
+              POSITION: 0,
+              NORMAL: 1,
+              ...(extras && { COLOR_0: 3, _SHELTER: 3 }),
+            },
+            indices: 2,
+            material: 0,
+          },
         ],
       },
     ],
@@ -110,6 +124,8 @@ export function fixtureGlb(ids: readonly string[]): Uint8Array {
       },
       { bufferView: 1, componentType: 5126, count: 24, type: "VEC3" },
       { bufferView: 2, componentType: 5123, count: 36, type: "SCALAR" },
+      // With no buffer view, every value is zero.
+      { componentType: 5126, count: 24, type: "VEC4" },
     ],
   }
   const pad = (bytes: Uint8Array, fill: number) => {
