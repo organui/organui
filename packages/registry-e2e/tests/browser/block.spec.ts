@@ -353,7 +353,7 @@ test("medicines-today asks about one dose at a time", async ({ page }) => {
   await expectCleanPage(page)
 })
 
-test("body-to-dna zooms in as you scroll and back out at the end", async ({
+test("body-to-dna goes in as you scroll and back out at the end", async ({
   page,
 }) => {
   await page.goto("/body-to-dna")
@@ -362,15 +362,14 @@ test("body-to-dna zooms in as you scroll and back out at the end", async ({
   ).toBeVisible()
   await expect(page.getByText("160 million times closer")).toBeVisible()
   await expectCleanPage(page)
+  // Draws only when the stop changes, which a machine without a GPU needs.
+  await page.emulateMedia({ reducedMotion: "reduce" })
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
   const out = page.getByRole("button", { name: "Zoom all the way out" })
   await expect(out).toBeInViewport()
   // The words come up once the zoom arrives.
-  await expect(out.locator("xpath=..")).toHaveCSS("opacity", "1", {
-    timeout: 20_000,
-  })
+  await expect(out.locator("xpath=..")).toHaveCSS("opacity", "1")
   await expectCleanPage(page)
-  await page.emulateMedia({ reducedMotion: "reduce" })
   await out.click()
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)

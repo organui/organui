@@ -965,6 +965,7 @@ export function createZoomScene(
   const thread = level(NANO)
   const dnaSpot = new Vector3()
   const arrived = { value: 0 }
+  const crowds: { mesh: InstancedMesh; away: number[] }[] = []
   {
     const { path, drums } = threadPath(12)
     const solid = (color: string, roughness = 0.35) =>
@@ -1165,13 +1166,21 @@ export function createZoomScene(
       ],
     ] as const) {
       const mesh = new InstancedMesh(geometry, material, places.length)
+      // Nearest the end of the zoom first, so the far ones can be left out.
+      const away = (matrix: Matrix4) =>
+        new Vector3().setFromMatrixPosition(matrix).distanceTo(dnaSpot)
+      places.sort((a, b) => away(a) - away(b))
       places.forEach((matrix, i) => mesh.setMatrixAt(i, matrix))
+      crowds.push({ mesh, away: places.map(away) })
       mesh.frustumCulled = false
       thread.group.add(mesh)
     }
   }
 
   // ---- Loading.
+
+  // Whether something has arrived or been resized since the last frame.
+  let changed = true
 
   const metres = (part: keyof typeof placed) => {
     const { scale, at } = placed[part]
@@ -1195,6 +1204,7 @@ export function createZoomScene(
     const surface = new Mesh(geometry, glass)
     surface.renderOrder = 4
     skin.add(front, surface)
+    changed = true
   }
 
   async function addLiver() {
@@ -1211,6 +1221,7 @@ export function createZoomScene(
     const mesh = new Mesh(geometry, liverMaterial)
     mesh.renderOrder = 1
     liver.group.add(mesh)
+    changed = true
 
     // Goes in high on the front, where the liver is smooth and faces ahead.
     const ray = new Raycaster(
@@ -1286,6 +1297,7 @@ export function createZoomScene(
       mesh.userData.id = id
     }
     cell.group.add(group)
+    changed = true
 
     // Goes into the strand of chromatin nearest the middle of the view.
     const shot = shots.find(({ at }) => at === "nucleus")
@@ -1461,6 +1473,12 @@ export function createZoomScene(
         .multiply(shade.setScalar(0.5 + 0.5 * fade(size, 1.1e-6, 9e-6)))
     }
     thread.group.visible = size < 1.4e-6
+    // Past this the haze has swallowed them.
+    const seen = (size / NANO) * 5 + 12
+    for (const { mesh, away } of crowds) {
+      const count = away.findIndex((distance) => distance > seen)
+      mesh.count = count < 0 ? away.length : count
+    }
     arrived.value = 1 - fade(size, 7e-7, 1.4e-6)
   }
 
@@ -1468,11 +1486,13 @@ export function createZoomScene(
   let ratio = 0
   let slowFrames = 0
   function resize() {
+    changed = true
     renderer.setPixelRatio(ratio)
     renderer.setSize(width, height, false)
     camera.aspect = width / height
   }
 
+  let drawn = -1
   let last = performance.now()
   let frame = 0
   function tick(now: number) {
@@ -1502,6 +1522,11 @@ export function createZoomScene(
       position += (aim - position) * (1 - Math.exp(-dt * 6))
       if (Math.abs(aim - position) < 1e-4) position = aim
     }
+    // With reduced motion nothing moves between stops, so there is no need to
+    // draw the same picture again.
+    if (still.matches && !changed && position === drawn) return
+    changed = false
+    drawn = position
     const size = frameShot()
     renderer.render(scene, camera)
     onFrame({
