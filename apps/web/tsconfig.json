@@ -77,6 +77,12 @@
       "@/components/patient-dashboard": [
         "../../packages/registry/registry/base-nova/blocks/dashboard-01/components/patient-dashboard.tsx"
       ],
+      "@/components/body-to-dna": [
+        "../../packages/registry/registry/base-nova/blocks/body-to-dna/components/body-to-dna.tsx"
+      ],
+      "@/components/zoom-scene": [
+        "../../packages/registry/registry/base-nova/blocks/body-to-dna/components/zoom-scene.ts"
+      ],
       "@/components/heart-clinic": [
         "../../packages/registry/registry/base-nova/blocks/heart-clinic/components/heart-clinic.tsx"
       ],
