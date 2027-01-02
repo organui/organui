@@ -1,5 +1,11 @@
 # @workspace/registry
 
+## 0.9.0
+
+### Minor Changes
+
+- 338e330: Add eight templates, whole pages to start from: `heart-clinic` and `lung-study` (landing pages), `ward-board` and `operating-rooms` (dashboards), `anatomy-lesson` and `anatomy-quiz` (education), and `symptom-check-in` and `medicines-today` (patient apps).
+
 ## 0.8.0
 
 ### Minor Changes
