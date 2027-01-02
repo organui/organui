@@ -2290,7 +2290,7 @@
         {
           "path": "registry/base-nova/blocks/one-breath/page.tsx",
           "type": "registry:page",
-          "target": "app/one-breath/page.tsx"
+          "target": "app/breath/page.tsx"
         },
         {
           "path": "registry/base-nova/blocks/one-breath/components/one-breath.tsx",
