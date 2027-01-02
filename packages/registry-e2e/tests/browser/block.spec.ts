@@ -380,6 +380,8 @@ test("one-heartbeat beats at the pulse you tap", async ({ page }) => {
     }
   })
   await expect(status).toHaveText("75 beats a minute Scroll to follow one")
+  // Held still from here: drawing every frame in software starves the checks.
+  await page.emulateMedia({ reducedMotion: "reduce" })
   await expectCleanPage(page)
   const last = page.getByRole("heading", { name: "since you got here" })
   await last.scrollIntoViewIfNeeded()

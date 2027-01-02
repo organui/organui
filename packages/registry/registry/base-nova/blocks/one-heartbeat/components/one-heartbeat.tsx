@@ -268,7 +268,7 @@ export function OneHeartbeat({
       <main className="relative z-10 -mt-[100svh]">
         <p
           className={cn(
-            "pointer-events-none fixed right-5 bottom-5 z-20 text-sm text-muted-foreground transition-opacity duration-500 max-sm:top-5 max-sm:bottom-auto max-sm:left-5 sm:right-8 sm:bottom-7",
+            "pointer-events-none fixed right-5 bottom-5 z-20 text-sm text-muted-foreground transition-opacity duration-500 motion-reduce:hidden max-sm:top-5 max-sm:bottom-auto max-sm:left-5 sm:right-8 sm:bottom-7",
             slow ? "opacity-100" : "opacity-0"
           )}
         >

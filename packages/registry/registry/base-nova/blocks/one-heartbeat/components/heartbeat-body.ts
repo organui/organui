@@ -590,7 +590,10 @@ export function createHeartbeatBody(
   // Draws fewer pixels on a device that can't keep up.
   let ratio = 0
   let slowFrames = 0
+  // What the last still picture showed, so it is only drawn when it changes.
+  let drawn = ""
   function resize() {
+    drawn = ""
     renderer.setPixelRatio(ratio)
     renderer.setSize(width, height, false)
     composer.setPixelRatio(ratio)
@@ -602,13 +605,19 @@ export function createHeartbeatBody(
   let frame = 0
   function tick(now: number) {
     frame = requestAnimationFrame(tick)
-    const dt = Math.min(0.1, (now - last) / 1000)
+    const passed = (now - last) / 1000
+    const dt = Math.min(0.1, passed)
     last = now
     if (!width) return
     clock += dt
-    slowFrames = dt > 0.03 ? slowFrames + 1 : Math.max(0, slowFrames - 1)
-    if (slowFrames > 40 && ratio > 1) {
-      ratio = Math.max(1, ratio - 0.375)
+    // A very slow frame counts for several, so a struggling device recovers in
+    // seconds. A long gap is only the tab coming back.
+    if (passed < 0.03) slowFrames = Math.max(0, slowFrames - 1)
+    else if (passed < 2) slowFrames += Math.min(10, passed / 0.03)
+    // Below one pixel for each point only when it is close to unusable.
+    const least = passed > 0.1 ? 0.5 : 1
+    if (slowFrames > 40 && ratio > least) {
+      ratio = Math.max(least, ratio - 0.375)
       slowFrames = 0
       resize()
     }
@@ -617,7 +626,13 @@ export function createHeartbeatBody(
       ages.fill(100)
       ages[0] = 0.22
       position = Math.round(aim)
+      for (const { material, to } of fades)
+        material.uniforms.opacity!.value = to
+      const picture = `${position} ${body.children.length}`
+      if (picture === drawn) return
+      drawn = picture
     } else {
+      drawn = ""
       const step = dt * speed
       for (let i = 0; i < BEATS; i++) ages[i]! += step
       wait -= step
