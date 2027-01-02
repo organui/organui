@@ -25,10 +25,15 @@ export type Operation = {
   ends?: string
   /** What the room needs to know. */
   note?: string
-  /** The organ shown beside the details, and the part operated on. */
+  /** The organ shown with the details, and the parts operated on. */
   model: OrganModel
-  structureId?: string
-  view?: string
+  structureIds: readonly string[]
+  /** Where to look from, such as [0, 0, -1] for the back. */
+  direction?: readonly [number, number, number]
+  /** Drawn see-through, because they are in front. */
+  throughIds?: readonly string[]
+  /** Moves in on these parts, for an organ that is small in its model. */
+  frame?: readonly string[]
 }
 
 export type OperatingRoom = {
@@ -48,6 +53,8 @@ export type OperatingDay = {
   turnover: number
   rooms: readonly OperatingRoom[]
 }
+
+const neck = ["right-lobe", "left-lobe", "isthmus", "thyroid-cartilage"]
 
 // Fictional operations, so the board reads as a real one before you add yours.
 export const exampleOperatingDay: OperatingDay = {
@@ -71,7 +78,8 @@ export const exampleOperatingDay: OperatingDay = {
           ends: "10:20",
           note: "Calcium checked at 18:00 on the ward.",
           model: thyroidModel,
-          structureId: "right-lobe",
+          structureIds: ["right-lobe"],
+          frame: neck,
         },
         {
           id: "parathyroid",
@@ -84,8 +92,10 @@ export const exampleOperatingDay: OperatingDay = {
           ends: "12:30",
           note: "Hormone sample goes to the lab ten minutes after removal.",
           model: thyroidModel,
-          structureId: "left-inferior-parathyroid",
-          view: "Posterior",
+          structureIds: ["left-inferior-parathyroid"],
+          direction: [0.7, 0.1, -1],
+          throughIds: ["left-lobe"],
+          frame: ["left-lobe", "left-superior-parathyroid"],
         },
         {
           id: "thyroid-whole",
@@ -96,7 +106,8 @@ export const exampleOperatingDay: OperatingDay = {
           end: "16:00",
           note: "Nerve monitor booked.",
           model: thyroidModel,
-          structureId: "isthmus",
+          structureIds: ["right-lobe", "isthmus", "left-lobe"],
+          frame: neck,
         },
       ],
     },
@@ -114,7 +125,7 @@ export const exampleOperatingDay: OperatingDay = {
           ends: "12:10",
           note: "Changed from keyhole to open at 10:15. Two units of blood are in the room fridge.",
           model: intestinesModel,
-          structureId: "ascending-colon",
+          structureIds: ["ascending-colon"],
         },
         {
           id: "gallbladder",
@@ -125,7 +136,8 @@ export const exampleOperatingDay: OperatingDay = {
           end: "13:00",
           note: "Fasting since midnight.",
           model: gallbladderModel,
-          structureId: "gallbladder",
+          structureIds: ["gallbladder"],
+          direction: [-0.25, -0.75, 1],
         },
         {
           id: "appendix",
@@ -136,7 +148,7 @@ export const exampleOperatingDay: OperatingDay = {
           end: "14:30",
           note: "Added this morning. Needs to happen today.",
           model: intestinesModel,
-          structureId: "appendix",
+          structureIds: ["appendix"],
         },
       ],
     },
@@ -154,7 +166,7 @@ export const exampleOperatingDay: OperatingDay = {
           ends: "10:40",
           note: "Stone sent for analysis.",
           model: kidneysModel,
-          structureId: "left-kidney",
+          structureIds: ["left-kidney"],
         },
         {
           id: "ureter",
@@ -165,7 +177,8 @@ export const exampleOperatingDay: OperatingDay = {
           end: "13:00",
           note: "Right side. Allergic to latex.",
           model: kidneysModel,
-          structureId: "right-ureter",
+          structureIds: ["right-ureter"],
+          direction: [0.3, 0, -1],
         },
       ],
     },
@@ -183,7 +196,7 @@ export const exampleOperatingDay: OperatingDay = {
           ends: "13:10",
           note: "On bypass since 09:20. Intensive care bed 3 is ready.",
           model: heartModel,
-          structureId: "ascending-aorta",
+          structureIds: ["ascending-aorta"],
         },
       ],
     },
@@ -237,6 +250,46 @@ export function planDay({ rooms, turnover, now }: OperatingDay): Planned[] {
   })
 }
 
+// The details are the green of the room itself, in light and dark alike, and so
+// is the operation they belong to.
+const green = {
+  "--background": "oklch(0.36 0.075 172)",
+  "--foreground": "oklch(0.97 0.02 160)",
+  "--muted": "oklch(0.42 0.075 172)",
+  "--muted-foreground": "oklch(0.82 0.05 165)",
+  "--border": "oklch(0.97 0.02 160 / 25%)",
+  "--ring": "oklch(0.97 0.02 160)",
+}
+
+/** The organ in pale plaster, with only the parts operated on in colour. */
+function operationModel({
+  model,
+  structureIds,
+  direction = [0, 0, 1],
+  throughIds,
+  frame,
+}: Operation): OrganModel {
+  return {
+    ...model,
+    hiddenIds: undefined,
+    translucentIds: throughIds,
+    structures: model.structures.map((structure) => ({
+      ...structure,
+      color: structureIds.includes(structure.id) ? "#ff9d2e" : "#dfe5dc",
+    })),
+    views: [{ name: "Operation", direction, structureIds: frame }],
+    defaultView: "Operation",
+  }
+}
+
+function inHours(value: number) {
+  const hours = Math.floor(value / 60)
+  const rest = value % 60
+  return [hours && `${hours} h`, (rest || !hours) && `${rest} min`]
+    .filter(Boolean)
+    .join(" ")
+}
+
 const stateLabel = { done: "Done", now: "Now", next: "Waiting" }
 
 /** Delays shorter than this aren't worth a room's attention. */
@@ -256,6 +309,13 @@ export function OperatingRooms({
   )
   const details = React.useRef<HTMLElement>(null)
   const operation = operations.find(({ id }) => id === chosen)
+  const now = toMinutes(day.now)
+  const model = React.useMemo(() => {
+    const chosenOperation = day.rooms
+      .flatMap((room) => room.operations)
+      .find(({ id }) => id === chosen)
+    return chosenOperation && operationModel(chosenOperation)
+  }, [day.rooms, chosen])
   const hours = Array.from(
     { length: day.closes - day.opens + 1 },
     (_, index) => day.opens + index
@@ -264,7 +324,15 @@ export function OperatingRooms({
     `${((value / 60 - day.opens) / (day.closes - day.opens)) * 100}%`
 
   return (
-    <main className="flex min-h-svh flex-col">
+    <main
+      style={
+        {
+          "--room": green["--background"],
+          "--on-room": green["--foreground"],
+        } as React.CSSProperties
+      }
+      className="flex min-h-svh flex-col"
+    >
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-5 pt-6 pb-8 sm:px-8 lg:pt-8">
         <h1 className="text-4xl leading-[0.95] font-semibold tracking-tighter text-balance sm:text-5xl lg:text-7xl">
           {delayed
@@ -299,7 +367,7 @@ export function OperatingRooms({
           >
             <span
               className="absolute -top-2 bottom-0 border-l border-destructive"
-              style={{ left: percent(toMinutes(day.now)) }}
+              style={{ left: percent(now) }}
             />
           </div>
           <ul>
@@ -341,7 +409,7 @@ export function OperatingRooms({
                             item.state === "now" &&
                               "lg:border-foreground lg:bg-muted",
                             item.id === chosen &&
-                              "lg:border-foreground lg:bg-foreground lg:text-background"
+                              "lg:border-(--room) lg:bg-(--room) lg:text-(--on-room)"
                           )}
                         >
                           <span
@@ -361,7 +429,7 @@ export function OperatingRooms({
                                   "font-medium text-destructive",
                                   // Red is too faint on the grey of a room in use.
                                   item.state === "now" && "lg:text-foreground",
-                                  item.id === chosen && "lg:text-background"
+                                  item.id === chosen && "lg:text-(--on-room)"
                                 )}
                               >
                                 {" "}
@@ -382,50 +450,73 @@ export function OperatingRooms({
         </div>
       </section>
 
-      {operation && (
+      {operation && model && (
         <section
           ref={details}
           aria-labelledby="operation-title"
-          className="grid flex-1 border-t lg:grid-cols-2"
+          style={green as React.CSSProperties}
+          className="grid flex-1 bg-background text-foreground lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)]"
         >
-          <div className="flex flex-col justify-between gap-10 px-5 py-8 sm:px-8 lg:py-10">
-            <div className="flex flex-col gap-4">
-              <h2
-                id="operation-title"
-                className="text-4xl leading-none font-semibold tracking-tighter text-balance lg:text-6xl"
-              >
-                {operation.title}
-              </h2>
-              <p className="max-w-md text-lg leading-snug text-pretty">
-                {operation.note}
-              </p>
-            </div>
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-              {[
-                ["Patient", operation.patient],
-                ["Surgeon", operation.surgeon],
-                ["Planned", `${operation.start} to ${operation.end}`],
-                [
-                  operation.state === "done" ? "Took place" : "Now expected",
-                  `${toTime(operation.from)} to ${toTime(operation.to)}`,
-                ],
-              ].map(([term, detail]) => (
-                <div key={term}>
-                  <dt className="text-sm text-muted-foreground">{term}</dt>
-                  <dd className="font-medium tabular-nums">{detail}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="flex flex-col gap-5 px-5 pt-8 sm:px-8 lg:py-10">
+            <h2
+              id="operation-title"
+              className="text-5xl leading-[0.92] font-semibold tracking-tighter text-balance lg:text-7xl"
+            >
+              {operation.title}
+            </h2>
+            <p className="max-w-sm text-lg leading-snug text-pretty">
+              {operation.note}
+            </p>
           </div>
           <OrganViewer
             key={operation.id}
-            model={operation.model}
-            selectedId={operation.structureId}
-            defaultView={operation.view}
+            model={model}
             controls={false}
-            label={`${operation.model.name}, in 3D`}
-            className="h-80 rounded-none border-0 bg-transparent lg:h-full lg:min-h-80 [&>p[aria-hidden]]:hidden"
+            label={`${model.name}, in 3D`}
+            className={cn(
+              "my-6 h-80 rounded-none border-0 bg-transparent lg:my-0 lg:h-full lg:min-h-96 [&>p[aria-hidden]]:hidden",
+              // Moved in, the rest of the model runs out of the picture.
+              operation.frame &&
+                "[&_canvas]:mask-y-from-85% [&_canvas]:mask-y-to-100%"
+            )}
           />
+          <dl className="flex flex-col justify-end px-5 pb-8 sm:px-8 lg:py-10">
+            <div className="flex flex-col-reverse gap-1 pb-6">
+              <dt className="text-muted-foreground">
+                {operation.state === "done"
+                  ? "since it finished"
+                  : operation.state === "now"
+                    ? "left"
+                    : "until it starts"}
+              </dt>
+              <dd className="text-5xl leading-none font-semibold tracking-tighter tabular-nums lg:text-6xl">
+                {inHours(
+                  Math.abs(
+                    (operation.state === "next"
+                      ? operation.from
+                      : operation.to) - now
+                  )
+                )}
+              </dd>
+            </div>
+            {[
+              ["Patient", operation.patient],
+              ["Surgeon", operation.surgeon],
+              ["Planned", `${operation.start} to ${operation.end}`],
+              [
+                operation.state === "done" ? "Took place" : "Now expected",
+                `${toTime(operation.from)} to ${toTime(operation.to)}`,
+              ],
+            ].map(([term, detail]) => (
+              <div
+                key={term}
+                className="flex justify-between gap-6 border-t py-2.5"
+              >
+                <dt className="text-muted-foreground">{term}</dt>
+                <dd className="text-end font-medium tabular-nums">{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       )}
     </main>

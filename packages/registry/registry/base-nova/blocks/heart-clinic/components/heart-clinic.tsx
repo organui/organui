@@ -84,6 +84,21 @@ export const exampleClinic: Clinic = {
   ],
 }
 
+// The page's own colours, in place of the theme's, in light and dark alike.
+const palette = {
+  "--background": "oklch(0.25 0.09 18)",
+  "--foreground": "oklch(0.96 0.025 75)",
+  "--card": "oklch(0.25 0.09 18)",
+  "--card-foreground": "oklch(0.96 0.025 75)",
+  "--muted": "oklch(0.34 0.1 18)",
+  "--muted-foreground": "oklch(0.78 0.065 35)",
+  "--primary": "oklch(0.96 0.025 75)",
+  "--primary-foreground": "oklch(0.25 0.09 18)",
+  "--border": "oklch(0.96 0.025 75 / 22%)",
+  "--input": "oklch(0.96 0.025 75 / 40%)",
+  "--ring": "oklch(0.78 0.065 35)",
+} as React.CSSProperties
+
 const minutes = (time: string) => {
   const [hour, minute] = time.split(":").map(Number)
   return hour! * 60 + minute!
@@ -111,7 +126,10 @@ export function HeartClinic({
   const phone = `tel:${clinic.phone.replaceAll(" ", "")}`
 
   return (
-    <div className="bg-background text-foreground">
+    <div
+      style={palette}
+      className="dark bg-background text-foreground scheme-dark"
+    >
       <header className="flex items-center justify-between gap-6 px-5 py-5 text-sm sm:px-8">
         <span className="text-base font-semibold tracking-tight">
           {clinic.name}
@@ -142,11 +160,13 @@ export function HeartClinic({
             onWheelCapture={(event) => {
               if (!event.ctrlKey) event.stopPropagation()
             }}
-            className="absolute inset-x-0 top-[12%] bottom-[36%] sm:top-0 sm:bottom-16"
+            className="absolute inset-x-0 top-[12%] bottom-[36%] sm:-top-6 sm:bottom-44"
           >
             <OrganViewer
               model={heartModel}
               controls={false}
+              // Credited in the footer instead, clear of the headline.
+              attribution={false}
               label="The heart, in 3D"
               className="size-full min-h-0 rounded-none border-0 bg-transparent pointer-coarse:[&_canvas]:pointer-events-none [&>p[aria-hidden]]:hidden"
             />
@@ -256,7 +276,16 @@ export function HeartClinic({
         <p>
           {clinic.address}. {clinic.hours}.
         </p>
-        <p>A fictional clinic, with a synthetic ECG.</p>
+        <p>
+          A fictional clinic, with a synthetic ECG. 3D heart:{" "}
+          <a
+            href={heartModel.attribution.source}
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            {heartModel.attribution.credit}, {heartModel.attribution.license}
+          </a>
+          .
+        </p>
       </footer>
     </div>
   )

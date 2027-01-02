@@ -5,9 +5,11 @@ import { gallbladderModel } from "@workspace/registry/gallbladder"
 import { heartModel } from "@workspace/registry/heart"
 import { intestinesModel } from "@workspace/registry/intestines"
 import { kidneysModel } from "@workspace/registry/kidneys"
+import { liverModel } from "@workspace/registry/liver"
 import { lungsModel } from "@workspace/registry/lungs"
 import { pancreasModel } from "@workspace/registry/pancreas"
 import { stomachModel } from "@workspace/registry/stomach"
+import { thyroidModel } from "@workspace/registry/thyroid"
 import { fixtureGlb } from "../../scripts/fixture-glb.js"
 
 // Installed blocks: Next.js serves the pages the CLI installed, Vite a harness
@@ -23,9 +25,11 @@ test.beforeEach(async ({ page }) => {
     heartModel,
     intestinesModel,
     kidneysModel,
+    liverModel,
     lungsModel,
     pancreasModel,
     stomachModel,
+    thyroidModel,
   ])
     await page.route(model.src, (route) =>
       route.fulfill({
@@ -331,6 +335,8 @@ test("anatomy-quiz keeps score", async ({ page }) => {
 })
 
 test("medicines-today asks about one dose at a time", async ({ page }) => {
+  // Without the fade between skies, which axe would catch halfway.
+  await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/medicines")
   const heading = page.getByRole("heading", { level: 1 })
   await expect(heading).toHaveText("Did you take ramipril at 13:00?")

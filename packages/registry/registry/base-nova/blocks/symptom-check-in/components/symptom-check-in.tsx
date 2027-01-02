@@ -152,6 +152,26 @@ function sentence(draft: Draft) {
     .join("")
 }
 
+// The page's own colours, in light and dark alike. It starts yellow and runs
+// hotter with the pain.
+function palette(severity: number | null) {
+  const heat = (severity ?? 0) / 10
+  const ink = "oklch(0.2 0.04 50)"
+  return {
+    "--background": `oklch(${0.87 - 0.14 * heat} ${0.17 + 0.015 * heat} ${92 - 56 * heat})`,
+    "--foreground": ink,
+    "--muted": "oklch(0.2 0.04 50 / 8%)",
+    "--muted-foreground": "oklch(0.35 0.06 50)",
+    "--primary": ink,
+    "--primary-foreground": "oklch(0.98 0.02 92)",
+    "--border": "oklch(0.2 0.04 50 / 25%)",
+    "--input": "oklch(0.2 0.04 50 / 40%)",
+    "--ring": ink,
+    // The words of the sentence that are not the patient's.
+    "--unsaid": "oklch(0.47 0.09 60)",
+  } as React.CSSProperties
+}
+
 export function SymptomCheckIn({
   clinician = "Dr Lena Moreau",
   time = "Tuesday at 10:20",
@@ -186,7 +206,10 @@ export function SymptomCheckIn({
   }
 
   return (
-    <main className="mx-auto grid min-h-svh w-full max-w-[90rem] grid-rows-[auto_1fr_auto] px-5 sm:px-8 lg:px-12">
+    <main
+      style={palette(draft.severity)}
+      className="grid min-h-svh grid-rows-[auto_1fr_auto] bg-background px-5 text-foreground transition-colors duration-700 motion-reduce:transition-none sm:px-8 lg:px-12"
+    >
       <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 text-sm">
         <p className="font-medium">Check-in</p>
         <p className="text-muted-foreground">
@@ -217,7 +240,7 @@ export function SymptomCheckIn({
                 value={draft.regions}
                 onValueChange={(regions) => setDraft({ ...draft, regions })}
                 label={questions.where}
-                className="[&_[role=status]]:sr-only [&_svg]:max-w-52 [&_ul]:hidden"
+                className="[--primary:oklch(0.6_0.24_27)] [&_[role=checkbox][aria-checked=false]]:fill-foreground [&_[role=checkbox][aria-checked=false]]:hover:fill-foreground/70 [&_[role=status]]:sr-only [&_svg]:max-w-52 lg:[&_svg]:max-w-[min(17rem,25svh)] [&_ul]:hidden"
               />
               <Next
                 disabled={draft.regions.length === 0}
@@ -320,7 +343,7 @@ function Sentence({
   const answer = phrases(draft)
   const join = joins(draft)
   return (
-    <h1 className="text-[2.125rem] leading-[1.12] font-semibold tracking-tighter text-pretty text-muted-foreground sm:text-5xl lg:text-6xl xl:text-7xl xl:leading-[1.08]">
+    <h1 className="text-[2.125rem] leading-[1.12] font-semibold tracking-tighter text-pretty text-(--unsaid) sm:text-5xl lg:text-6xl xl:text-7xl xl:leading-[1.08]">
       {steps.map((name) => {
         const [before, after] = join[name]
         const text = answer[name]
@@ -346,7 +369,7 @@ function Sentence({
             ) : (
               <span
                 className={cn(
-                  "inline-block w-[2.6em] border-b-2",
+                  "inline-block w-[2.6em] border-b-2 border-foreground/30",
                   current && "border-foreground"
                 )}
               >
