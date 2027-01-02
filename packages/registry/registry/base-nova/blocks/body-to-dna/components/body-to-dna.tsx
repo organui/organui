@@ -197,7 +197,9 @@ export function BodyToDna({ stops = exampleStops }: BodyToDnaProps) {
           words.current.forEach((element, index) => {
             if (!element) return
             const away = Math.abs(position - index)
-            element.style.opacity = String(Math.max(0, 1 - away * 5))
+            element.style.opacity = String(
+              Math.min(1, Math.max(0, 1.1 - away * 5))
+            )
           })
           root.current?.toggleAttribute("data-inside", height < 4e-3)
         },

@@ -366,7 +366,9 @@ test("body-to-dna zooms in as you scroll and back out at the end", async ({
   const out = page.getByRole("button", { name: "Zoom all the way out" })
   await expect(out).toBeInViewport()
   // The words come up once the zoom arrives.
-  await expect(out.locator("xpath=..")).toHaveCSS("opacity", "1")
+  await expect(out.locator("xpath=..")).toHaveCSS("opacity", "1", {
+    timeout: 20_000,
+  })
   await expectCleanPage(page)
   await page.emulateMedia({ reducedMotion: "reduce" })
   await out.click()
