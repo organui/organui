@@ -24,6 +24,9 @@
       "@/components/ui/ecg-trace": [
         "../../packages/registry/registry/base-nova/ecg-trace/ecg-trace.tsx"
       ],
+      "@/components/ui/body-map": [
+        "../../packages/registry/registry/base-nova/body-map/body-map.tsx"
+      ],
       "@/components/ui/patient-banner": [
         "../../packages/registry/registry/base-nova/patient-banner/patient-banner.tsx"
       ],
@@ -73,6 +76,30 @@
       ],
       "@/components/patient-dashboard": [
         "../../packages/registry/registry/base-nova/blocks/dashboard-01/components/patient-dashboard.tsx"
+      ],
+      "@/components/heart-clinic": [
+        "../../packages/registry/registry/base-nova/blocks/heart-clinic/components/heart-clinic.tsx"
+      ],
+      "@/components/ward-board": [
+        "../../packages/registry/registry/base-nova/blocks/ward-board/components/ward-board.tsx"
+      ],
+      "@/components/anatomy-lesson": [
+        "../../packages/registry/registry/base-nova/blocks/anatomy-lesson/components/anatomy-lesson.tsx"
+      ],
+      "@/components/symptom-check-in": [
+        "../../packages/registry/registry/base-nova/blocks/symptom-check-in/components/symptom-check-in.tsx"
+      ],
+      "@/components/lung-study": [
+        "../../packages/registry/registry/base-nova/blocks/lung-study/components/lung-study.tsx"
+      ],
+      "@/components/operating-rooms": [
+        "../../packages/registry/registry/base-nova/blocks/operating-rooms/components/operating-rooms.tsx"
+      ],
+      "@/components/anatomy-quiz": [
+        "../../packages/registry/registry/base-nova/blocks/anatomy-quiz/components/anatomy-quiz.tsx"
+      ],
+      "@/components/medicines-today": [
+        "../../packages/registry/registry/base-nova/blocks/medicines-today/components/medicines-today.tsx"
       ],
       "@/components/patient-record": [
         "../../packages/registry/registry/base-nova/blocks/dashboard-02/components/patient-record.tsx"
