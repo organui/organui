@@ -1008,6 +1008,9 @@ test("the templates page lists every template", async ({ page, request }) => {
   await expect(main.getByRole("heading", { level: 2 })).toHaveCount(
     templates.length
   )
+  await expect(
+    main.getByRole("list", { name: "Kinds of templates" })
+  ).toHaveCount(templates.length ? 0 : 1)
   for (const { name } of templates) {
     await expect(main.locator(`#${name}`).getByRole("link")).toHaveAttribute(
       "href",

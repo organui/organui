@@ -215,12 +215,13 @@ export function installedPath(file: {
     : `components/${name}`
 }
 
-// Every template carries one of these categories.
-const templateKinds = [
-  { id: "landing", title: "Landing page" },
-  { id: "dashboard", title: "Dashboard" },
-  { id: "education", title: "Education" },
-  { id: "patient", title: "Patient app" },
+// Every template carries one of these categories. /templates lists the plurals
+// until the first template is added.
+export const templateKinds = [
+  { id: "landing", title: "Landing page", plural: "Landing pages" },
+  { id: "dashboard", title: "Dashboard", plural: "Dashboards" },
+  { id: "education", title: "Education", plural: "Education" },
+  { id: "patient", title: "Patient app", plural: "Patient apps" },
 ]
 
 // Blocks and templates both install a page, previewed at /view/<name>.
