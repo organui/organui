@@ -1,11 +1,14 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 import { brainModel } from "@workspace/registry/brain"
+import { cellModel } from "@workspace/registry/cell"
 import { gallbladderModel } from "@workspace/registry/gallbladder"
 import { heartModel } from "@workspace/registry/heart"
 import { intestinesModel } from "@workspace/registry/intestines"
 import { kidneysModel } from "@workspace/registry/kidneys"
+import { liverModel } from "@workspace/registry/liver"
 import { lungsModel } from "@workspace/registry/lungs"
+import { musclesModel } from "@workspace/registry/muscles"
 import { pancreasModel } from "@workspace/registry/pancreas"
 import { stomachModel } from "@workspace/registry/stomach"
 import { fixtureGlb } from "../../scripts/fixture-glb.js"
@@ -19,11 +22,14 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message))
   for (const model of [
     brainModel,
+    cellModel,
     gallbladderModel,
     heartModel,
     intestinesModel,
     kidneysModel,
+    liverModel,
     lungsModel,
+    musclesModel,
     pancreasModel,
     stomachModel,
   ])
@@ -345,6 +351,28 @@ test("medicines-today asks about one dose at a time", async ({ page }) => {
     .click()
   await expect(heading).toHaveText("Did you take ramipril at 13:00?")
   await expectCleanPage(page)
+})
+
+test("body-to-dna goes in as you scroll and back out at the end", async ({
+  page,
+}) => {
+  await page.goto("/body-to-dna")
+  await expect(
+    page.getByRole("heading", { name: "From your body to your DNA", level: 1 })
+  ).toBeVisible()
+  await expect(page.getByText("160 million times closer")).toBeVisible()
+  await expectCleanPage(page)
+  // Draws only when the stop changes, which a machine without a GPU needs.
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+  const out = page.getByRole("button", { name: "Zoom all the way out" })
+  await expect(out).toBeInViewport()
+  // The words come up once the zoom arrives.
+  await expect(out.locator("xpath=..")).toHaveCSS("opacity", "1")
+  await expectCleanPage(page)
+  await out.click()
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 
 async function expectCleanPage(page: Page) {
