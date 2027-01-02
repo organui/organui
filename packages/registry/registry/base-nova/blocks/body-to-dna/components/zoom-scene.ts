@@ -276,13 +276,14 @@ const bloodShader = {
 // One spool of DNA, too far off to draw its thread: two pale bands on a drum.
 const beadShader = {
   vertexShader: /* glsl */ `
+    uniform float arrived;
     varying vec3 vAt;
     varying vec3 vNormal;
     varying vec3 vWorld;
     void main() {
       mat4 m = modelMatrix * instanceMatrix;
       vAt = position;
-      vec4 world = m * vec4(position, 1.0);
+      vec4 world = m * vec4(position * arrived, 1.0);
       vWorld = world.xyz;
       vNormal = normalize(mat3(m) * normal);
       gl_Position = projectionMatrix * viewMatrix * world;
@@ -291,7 +292,6 @@ const beadShader = {
   fragmentShader: /* glsl */ `
     uniform vec3 core;
     uniform vec3 band;
-    uniform float arrived;
     varying vec3 vAt;
     varying vec3 vNormal;
     varying vec3 vWorld;
@@ -305,7 +305,7 @@ const beadShader = {
       vec3 color = mix(core, band, ring) * mix(0.25, 1.1, lit);
       color += band * pow(1.0 - max(dot(n, eye), 0.0), 3.0) * 0.35 * lit;
       color = intoHaze(color, distance(cameraPosition, vWorld));
-      gl_FragColor = vec4(mix(back, color, arrived), 1.0);
+      gl_FragColor = vec4(color, 1.0);
       #include <colorspace_fragment>
     }
   `,
