@@ -118,6 +118,21 @@ export default async function Page() {
           from <code>{site.url}/models/</code>, each with an attribution file
           describing its sources and changes.
         </p>
+        <p className="text-sm text-muted-foreground">
+          The body in the{" "}
+          <Link href="/templates#take-apart" className="underline">
+            Take a body apart
+          </Link>{" "}
+          template is joined from several of these models and shared under CC
+          BY-SA 2.1 JP. BodyParts3D, © The Database Center for Life Science.
+          Adapted by OrganUI.{" "}
+          <a
+            className="underline"
+            href={`${site.repository}/blob/master/apps/web/public/models/body.ATTRIBUTION.md`}
+          >
+            Source
+          </a>
+        </p>
       </section>
       <section className="flex flex-col gap-4">
         <DocsHeading id="data">Sample data</DocsHeading>
