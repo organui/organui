@@ -2296,7 +2296,7 @@
         {
           "path": "registry/base-nova/blocks/one-heartbeat/page.tsx",
           "type": "registry:page",
-          "target": "app/one-heartbeat/page.tsx"
+          "target": "app/heartbeat/page.tsx"
         },
         {
           "path": "registry/base-nova/blocks/one-heartbeat/components/one-heartbeat.tsx",
