@@ -134,7 +134,7 @@ export function TakeApart({
   }
 
   return (
-    <div
+    <main
       style={palette}
       className="dark relative touch-pan-y bg-background text-foreground scheme-dark select-none"
       onPointerDown={(event) => {
@@ -194,7 +194,7 @@ export function TakeApart({
         </p>
       </div>
 
-      <main className="pointer-events-none relative z-10 -mt-[100svh]">
+      <div className="pointer-events-none relative z-10 -mt-[100svh]">
         <section
           ref={(node) => {
             sections.current[0] = node
@@ -324,8 +324,8 @@ export function TakeApart({
             .
           </p>
         </section>
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }
 
