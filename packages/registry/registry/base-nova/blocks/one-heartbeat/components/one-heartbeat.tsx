@@ -265,25 +265,25 @@ export function OneHeartbeat({
         />
       </div>
 
-      <p
-        className={cn(
-          "pointer-events-none fixed right-5 bottom-5 z-20 text-sm text-muted-foreground transition-opacity duration-500 max-sm:top-5 max-sm:bottom-auto max-sm:left-5 sm:right-8 sm:bottom-7",
-          slow ? "opacity-100" : "opacity-0"
-        )}
-      >
-        Slowed down 4 times
-      </p>
-
-      <Button
-        variant="ghost"
-        aria-pressed={sound}
-        onClick={toggleSound}
-        className="fixed top-3 right-3 z-20 sm:top-5 sm:right-5"
-      >
-        {sound ? "Sound on" : "Sound off"}
-      </Button>
-
       <main className="relative z-10 -mt-[100svh]">
+        <p
+          className={cn(
+            "pointer-events-none fixed right-5 bottom-5 z-20 text-sm text-muted-foreground transition-opacity duration-500 max-sm:top-5 max-sm:bottom-auto max-sm:left-5 sm:right-8 sm:bottom-7",
+            slow ? "opacity-100" : "opacity-0"
+          )}
+        >
+          Slowed down 4 times
+        </p>
+
+        <Button
+          variant="ghost"
+          aria-pressed={sound}
+          onClick={toggleSound}
+          className="fixed top-3 right-3 z-20 sm:top-5 sm:right-5"
+        >
+          {sound ? "Sound on" : "Sound off"}
+        </Button>
+
         <section
           ref={(node) => {
             sections.current[0] = node
