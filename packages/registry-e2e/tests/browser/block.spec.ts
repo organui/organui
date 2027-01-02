@@ -347,6 +347,34 @@ test("medicines-today asks about one dose at a time", async ({ page }) => {
   await expectCleanPage(page)
 })
 
+test("one-breath follows the breath you hold", async ({ page }) => {
+  // The page breathes in real time, and slower where the 3D draws slowly.
+  test.slow()
+  await page.goto("/breath")
+  const said = page.getByRole("status")
+  await expect(said).toHaveText("Hold to breathe in")
+  await expectCleanPage(page)
+  const hold = page.getByRole("button", { name: "Hold to breathe in" })
+  await hold.dispatchEvent("keydown", { key: " " })
+  await expect(said).toHaveText("Breathe in")
+  await expect(
+    page.getByRole("heading", { name: "Half a litre of air" })
+  ).toBeVisible()
+  await hold.dispatchEvent("keyup", { key: " " })
+  await expect(said).toHaveText("Hold a little longer")
+  await hold.dispatchEvent("keydown", { key: " " })
+  await expect(said).toHaveText("Let go", { timeout: 30_000 })
+  await hold.dispatchEvent("keyup", { key: " " })
+  await expect(said).toHaveText("Breathe out")
+  await expect(said).toHaveText("Hold to breathe in", { timeout: 30_000 })
+  // The next breath goes deeper.
+  await page.getByRole("button", { name: "Breathe for me" }).click()
+  await expect(
+    page.getByRole("heading", { name: "A tree, upside down" })
+  ).toBeVisible()
+  await expectCleanPage(page)
+})
+
 async function expectCleanPage(page: Page) {
   expect(
     await page.evaluate(

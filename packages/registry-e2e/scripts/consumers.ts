@@ -206,6 +206,7 @@ import { WardBoard } from "@/components/ward-board"
 import { AnatomyLesson } from "@/components/anatomy-lesson"
 import { SymptomCheckIn } from "@/components/symptom-check-in"
 import { LungStudy } from "@/components/lung-study"
+import { OneBreath } from "@/components/one-breath"
 import { OperatingRooms } from "@/components/operating-rooms"
 import { AnatomyQuiz } from "@/components/anatomy-quiz"
 import { MedicinesToday } from "@/components/medicines-today"
@@ -219,6 +220,7 @@ export default function BlockHarness({path}:{path:string}){
  if(path==="/lesson")return <AnatomyLesson/>
  if(path==="/check-in")return <SymptomCheckIn/>
  if(path==="/study")return <LungStudy/>
+ if(path==="/breath")return <OneBreath/>
  if(path==="/operating-rooms")return <OperatingRooms/>
  if(path==="/quiz")return <AnatomyQuiz/>
  if(path==="/medicines")return <MedicinesToday/>
@@ -267,6 +269,7 @@ const blocks = [
   "anatomy-lesson",
   "symptom-check-in",
   "lung-study",
+  "one-breath",
   "operating-rooms",
   "anatomy-quiz",
   "medicines-today",
@@ -282,6 +285,7 @@ const pages = [
   "lesson",
   "check-in",
   "study",
+  "breath",
   "operating-rooms",
   "quiz",
   "medicines",
@@ -498,7 +502,7 @@ try {
       await put(
         dir,
         "src/main.tsx",
-        'import React from "react";import {createRoot} from "react-dom/client";import Harness from "./harness";import OrganHarness from "./organ-harness";import MoleculeHarness from "./molecule-harness";import EcgHarness from "./ecg-harness";import GrowthHarness from "./growth-harness";import BodyMapHarness from "./body-map-harness";import DermatomeHarness from "./dermatome-harness";import BlockHarness from "./block-harness";import LabHarness from "./lab-harness";import MedicationHarness from "./medication-harness";import VitalsHarness from "./vitals-harness";import ImageHarness from "./image-harness";import "./globals.css";const path=location.pathname;createRoot(document.getElementById("root")!).render(path==="/organ"?<OrganHarness/>:path==="/ecg"?<EcgHarness/>:path==="/growth"?<GrowthHarness/>:path==="/body-map"?<BodyMapHarness/>:path==="/dermatome"?<DermatomeHarness/>:path==="/molecule"?<MoleculeHarness/>:path==="/lab"?<LabHarness/>:path==="/medication"?<MedicationHarness/>:path==="/vitals"?<VitalsHarness/>:path==="/image"?<ImageHarness/>:["/explorer","/workspace","/organs","/dashboard","/record","/heart-clinic","/ward","/lesson","/check-in","/study","/operating-rooms","/quiz","/medicines"].includes(path)?<BlockHarness path={path}/>:<Harness/>);'
+        'import React from "react";import {createRoot} from "react-dom/client";import Harness from "./harness";import OrganHarness from "./organ-harness";import MoleculeHarness from "./molecule-harness";import EcgHarness from "./ecg-harness";import GrowthHarness from "./growth-harness";import BodyMapHarness from "./body-map-harness";import DermatomeHarness from "./dermatome-harness";import BlockHarness from "./block-harness";import LabHarness from "./lab-harness";import MedicationHarness from "./medication-harness";import VitalsHarness from "./vitals-harness";import ImageHarness from "./image-harness";import "./globals.css";const path=location.pathname;createRoot(document.getElementById("root")!).render(path==="/organ"?<OrganHarness/>:path==="/ecg"?<EcgHarness/>:path==="/growth"?<GrowthHarness/>:path==="/body-map"?<BodyMapHarness/>:path==="/dermatome"?<DermatomeHarness/>:path==="/molecule"?<MoleculeHarness/>:path==="/lab"?<LabHarness/>:path==="/medication"?<MedicationHarness/>:path==="/vitals"?<VitalsHarness/>:path==="/image"?<ImageHarness/>:["/explorer","/workspace","/organs","/dashboard","/record","/heart-clinic","/ward","/lesson","/check-in","/study","/breath","/operating-rooms","/quiz","/medicines"].includes(path)?<BlockHarness path={path}/>:<Harness/>);'
       )
       await put(dir, "src/block-harness.tsx", source(blockHarness))
       await put(
