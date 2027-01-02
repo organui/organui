@@ -28,6 +28,12 @@ export const lungsModel: OrganModel = {
       name: "Right lateral",
       direction: [-1, 0, 0],
     },
+    {
+      name: "Airways",
+      direction: [0, 0.16, 1],
+      structureIds: ["FMA7394", "FMA26661", "FMA26662"],
+      focus: true,
+    },
   ],
   structures: [
     {

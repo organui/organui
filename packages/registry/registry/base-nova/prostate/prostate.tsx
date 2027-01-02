@@ -10,8 +10,15 @@ export const prostateModel: OrganModel = {
   name: "Prostate",
   src: "https://cdn.jsdelivr.net/gh/organui/prostate-3d@82e0bd76962451b63b303681f8d1558ceb0c3653/public/models/prostate.glb",
   bytes: 248812,
-  defaultView: "Anterior",
+  defaultView: "Prostate and bladder",
+  translucentIds: ["urinary-bladder", "rectum"],
   views: [
+    {
+      name: "Prostate and bladder",
+      direction: [0, 0.17, 1],
+      structureIds: ["prostate", "urinary-bladder", "seminal-vesicles"],
+      focus: true,
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],

@@ -11,6 +11,7 @@ export const eyeModel: OrganModel = {
   src: "https://cdn.jsdelivr.net/gh/organui/eye-3d@812191cf01f605952cc0e7be4962421493b980f6/public/models/eye.glb",
   bytes: 740596,
   defaultView: "Anterior",
+  translucentIds: ["cornea", "anterior-chamber"],
   views: [
     {
       name: "Anterior",
@@ -24,13 +25,25 @@ export const eyeModel: OrganModel = {
       name: "Superior",
       direction: [0, 1, 0.08],
     },
+    {
+      name: "Iris and lens",
+      direction: [-1, 0.15, 0.45],
+      structureIds: [
+        "cornea",
+        "anterior-chamber",
+        "iris",
+        "lens",
+        "suspensory-ligament",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {
       id: "cornea",
       label: "Cornea",
       group: "Wall of the eyeball",
-      color: "#a9c4cf",
+      color: "#6a9da5",
       description:
         "The clear, curved front window of the eye. It lets light in and does most of the focusing.",
     },
@@ -62,7 +75,7 @@ export const eyeModel: OrganModel = {
       id: "iris",
       label: "Iris",
       group: "Wall of the eyeball",
-      color: "#6f8f7a",
+      color: "#327975",
       description:
         "The coloured ring behind the cornea. Its muscles change the size of the pupil to control how much light enters.",
     },
@@ -78,7 +91,7 @@ export const eyeModel: OrganModel = {
       id: "lens",
       label: "Lens",
       group: "Inside the eyeball",
-      color: "#e0c98f",
+      color: "#3b4c59",
       description:
         "A clear, flexible structure behind the iris that fine-tunes focus for near and far objects.",
     },

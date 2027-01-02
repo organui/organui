@@ -23,11 +23,13 @@ export const urethraModel: OrganModel = {
       name: "Left lateral",
       direction: [1, 0, 0.1],
       structureIds: ["urethra", "bladder"],
+      focus: true,
     },
     {
       name: "Anterior",
       direction: [0.3, 0.1, 1],
       structureIds: ["urethra", "bladder"],
+      focus: true,
     },
     {
       name: "Through the prostate",

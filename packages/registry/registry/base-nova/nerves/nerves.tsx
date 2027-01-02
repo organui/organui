@@ -10,8 +10,23 @@ export const nervesModel: OrganModel = {
   name: "Nerves",
   src: "https://organui.com/models/nerves.glb",
   bytes: 3478352,
-  defaultView: "Anterior",
+  defaultView: "Brachial plexus",
   views: [
+    {
+      name: "Brachial plexus",
+      direction: [0.25, 0.15, 1],
+      structureIds: [
+        "brachial-plexus",
+        "dorsal-scapular-nerves",
+        "long-thoracic-nerves",
+        "suprascapular-nerves",
+        "pectoral-nerves",
+        "subscapular-nerves",
+        "thoracodorsal-nerves",
+        "axillary-nerves",
+      ],
+      focus: true,
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],
@@ -39,6 +54,7 @@ export const nervesModel: OrganModel = {
         "glossopharyngeal-nerves",
         "hypoglossal-nerves",
       ],
+      focus: true,
     },
     {
       name: "Arms",
@@ -52,6 +68,7 @@ export const nervesModel: OrganModel = {
         "ulnar-nerves",
         "medial-cutaneous-nerves",
       ],
+      focus: true,
     },
     {
       name: "Legs",
@@ -64,6 +81,7 @@ export const nervesModel: OrganModel = {
         "tibial-nerves",
         "common-fibular-nerves",
       ],
+      focus: true,
     },
   ],
   structures: [

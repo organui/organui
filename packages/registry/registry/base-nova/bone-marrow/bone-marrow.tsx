@@ -26,6 +26,19 @@ export const boneMarrowModel: OrganModel = {
       structureIds: ["left-ilium-marrow", "left-ilium-cortex"],
       focus: true,
     },
+    {
+      name: "Pelvic marrow",
+      direction: [0.3, 0.22, 1],
+      structureIds: [
+        "left-ilium-marrow",
+        "right-ilium-marrow",
+        "left-ischium-marrow",
+        "right-ischium-marrow",
+        "left-pubis-marrow",
+        "right-pubis-marrow",
+      ],
+      focus: true,
+    },
   ],
   structures: [
     {

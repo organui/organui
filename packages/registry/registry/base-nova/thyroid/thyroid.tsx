@@ -24,6 +24,12 @@ export const thyroidModel: OrganModel = {
       name: "Right lateral",
       direction: [-1, 0, 0],
     },
+    {
+      name: "Thyroid gland",
+      direction: [0, 0.12, 1],
+      structureIds: ["right-lobe", "left-lobe", "isthmus"],
+      focus: true,
+    },
   ],
   structures: [
     {

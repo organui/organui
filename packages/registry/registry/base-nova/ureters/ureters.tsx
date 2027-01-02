@@ -24,10 +24,11 @@ export const uretersModel: OrganModel = {
         "left-major-calyces",
         "left-minor-calyces",
       ],
+      focus: true,
     },
     {
       name: "Openings into the bladder",
-      direction: [0, 0.45, -1],
+      direction: [0, 0.78, -1],
       structureIds: ["bladder", "trigone", "ureteral-orifices"],
     },
   ],

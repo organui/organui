@@ -24,6 +24,23 @@ export const heartModel: OrganModel = {
       name: "Left lateral",
       direction: [1, 0, 0],
     },
+    {
+      name: "Chambers",
+      direction: [0.45, 0.4, 1],
+      structureIds: [
+        "right-atrium",
+        "left-atrium",
+        "right-ventricle",
+        "left-ventricle",
+      ],
+      focus: true,
+    },
+    {
+      name: "Coronary arteries",
+      direction: [0.25, 0.05, 1],
+      structureIds: ["left-coronary", "right-coronary"],
+      focus: true,
+    },
   ],
   structures: [
     {
@@ -70,14 +87,14 @@ export const heartModel: OrganModel = {
       id: "ascending-aorta",
       label: "Ascending aorta",
       group: "Great vessels",
-      color: "#c37f6a",
+      color: "#bb584a",
       description: "The aorta carries blood away from the heart to the body.",
     },
     {
       id: "aortic-arch",
       label: "Aortic arch",
       group: "Great vessels",
-      color: "#ca8d78",
+      color: "#c96959",
       description:
         "Part of the aorta, the main artery carrying blood from the heart.",
     },
@@ -85,14 +102,14 @@ export const heartModel: OrganModel = {
       id: "pulmonary-trunk",
       label: "Pulmonary trunk",
       group: "Great vessels",
-      color: "#789aab",
+      color: "#598aaa",
       description: "Carries blood from the right ventricle toward the lungs.",
     },
     {
       id: "superior-vena-cava",
       label: "Superior vena cava",
       group: "Great vessels",
-      color: "#8c9fab",
+      color: "#62839e",
       description:
         "One of the large veins returning blood from the body to the right atrium.",
     },
@@ -100,7 +117,7 @@ export const heartModel: OrganModel = {
       id: "left-coronary",
       label: "Left coronary artery",
       group: "Coronary arteries",
-      color: "#dfb58a",
+      color: "#f1bc72",
       description:
         "Supplies the heart muscle, including parts of the left heart and ventricular septum.",
     },
@@ -108,7 +125,7 @@ export const heartModel: OrganModel = {
       id: "right-coronary",
       label: "Right coronary artery",
       group: "Coronary arteries",
-      color: "#d4a777",
+      color: "#e8a763",
       description: "Supplies the right atrium and parts of both ventricles.",
     },
   ],

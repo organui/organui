@@ -76,6 +76,7 @@ export const spinalCordModel: OrganModel = {
         "disc-c7-t1",
         "vertebral-arteries",
       ],
+      focus: true,
     },
     {
       name: "Thoracic",
@@ -106,6 +107,7 @@ export const spinalCordModel: OrganModel = {
         "disc-t11-t12",
         "disc-t12-l1",
       ],
+      focus: true,
     },
     {
       name: "Lumbar and sacrum",
@@ -123,6 +125,7 @@ export const spinalCordModel: OrganModel = {
         "disc-l4-l5",
         "disc-l5-s1",
       ],
+      focus: true,
     },
     {
       name: "Cauda equina",

@@ -15,15 +15,15 @@ export const tonsilsModel: OrganModel = {
   views: [
     {
       name: "In the throat",
-      direction: [0.75, 0.12, 1],
+      direction: [0.4, 0, 1],
       structureIds: [
         "left-palatine-tonsil",
         "right-palatine-tonsil",
         "epiglottis",
         "thyroid-cartilage",
         "cricoid-cartilage",
-        "cervical-spine",
       ],
+      focus: true,
     },
     { name: "Anterior", direction: [0, 0, 1] },
     { name: "Left lateral", direction: [1, 0, 0] },

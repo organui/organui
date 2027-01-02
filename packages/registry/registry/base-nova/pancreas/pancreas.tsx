@@ -14,7 +14,15 @@ export const pancreasModel: OrganModel = {
   views: [
     {
       name: "Anterior",
-      direction: [0, 0, 1],
+      direction: [0.15, 0.35, 1],
+      structureIds: [
+        "pancreatic-head",
+        "pancreatic-body-and-tail",
+        "pancreatic-duct",
+        "duodenum",
+        "spleen",
+        "celiac-trunk",
+      ],
     },
     {
       name: "Posterior",
@@ -23,6 +31,23 @@ export const pancreasModel: OrganModel = {
     {
       name: "Inferior",
       direction: [0, -1, 0.35],
+    },
+    {
+      name: "Pancreas and duodenum",
+      direction: [0.12, 0.28, 1],
+      structureIds: [
+        "pancreatic-head",
+        "pancreatic-body-and-tail",
+        "pancreatic-duct",
+        "duodenum",
+      ],
+      focus: true,
+    },
+    {
+      name: "Pancreatic duct",
+      direction: [0.1, 0.2, 1],
+      structureIds: ["pancreatic-duct", "duodenum"],
+      focus: true,
     },
   ],
   structures: [

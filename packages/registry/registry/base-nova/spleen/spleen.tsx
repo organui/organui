@@ -11,6 +11,7 @@ export const spleenModel: OrganModel = {
   src: "https://cdn.jsdelivr.net/gh/organui/spleen-3d@5610ab89f739df6c90539756cacaf3595712ec9b/public/models/spleen.glb",
   bytes: 311220,
   defaultView: "Posterior",
+  translucentIds: ["stomach", "left-kidney"],
   views: [
     {
       name: "Anterior",

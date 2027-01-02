@@ -10,8 +10,9 @@ export const appendixModel: OrganModel = {
   name: "Appendix",
   src: "https://organui.com/models/appendix.glb",
   bytes: 1786832,
-  // From below and medially, where the terminal ileum does not hide it.
   defaultView: "Appendix",
+  // Show the tip of the appendix through the overlying terminal ileum.
+  translucentIds: ["ileum"],
   views: [
     {
       name: "Appendix",

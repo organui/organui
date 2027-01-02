@@ -10,9 +10,22 @@ export const diaphragmModel: OrganModel = {
   name: "Diaphragm",
   src: "https://organui.com/models/diaphragm.glb",
   bytes: 3649120,
-  defaultView: "Anterior",
+  defaultView: "Domes",
   hiddenIds: ["right-lung-lower-lobe", "left-lung-lower-lobe"],
+  translucentIds: ["heart", "liver", "stomach", "spleen"],
   views: [
+    {
+      name: "Domes",
+      direction: [-0.35, 0.6, 1],
+      structureIds: [
+        "right-hemidiaphragm",
+        "left-hemidiaphragm",
+        "esophagus",
+        "inferior-vena-cava",
+        "descending-aorta",
+        "heart",
+      ],
+    },
     {
       name: "Anterior",
       direction: [0, 0.25, 1],

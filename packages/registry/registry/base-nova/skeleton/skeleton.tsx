@@ -52,6 +52,7 @@ export const skeletonModel: OrganModel = {
         "mandible",
         "hyoid-bone",
       ],
+      focus: true,
     },
     {
       name: "Thorax",
@@ -101,6 +102,7 @@ export const skeletonModel: OrganModel = {
         "left-seventh-costal-cartilage",
         "left-lower-costal-cartilages",
       ],
+      focus: true,
     },
     {
       name: "Spine",
@@ -155,6 +157,7 @@ export const skeletonModel: OrganModel = {
         "intervertebral-disc-l4-l5",
         "intervertebral-disc-l5-s1",
       ],
+      focus: true,
     },
     {
       name: "Right hand",
@@ -188,6 +191,7 @@ export const skeletonModel: OrganModel = {
         "right-ring-finger-distal-phalanx",
         "right-little-finger-distal-phalanx",
       ],
+      focus: true,
     },
     {
       name: "Right foot",
@@ -221,6 +225,7 @@ export const skeletonModel: OrganModel = {
         "right-little-toe-distal-phalanx",
         "right-sesamoid-bones-of-the-foot",
       ],
+      focus: true,
     },
   ],
   structures: [

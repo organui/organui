@@ -41,6 +41,7 @@ export const jointsModel: OrganModel = {
         "median-cricothyroid-ligament",
         "cricopharyngeal-ligament",
       ],
+      focus: true,
     },
     {
       name: "Spine",
@@ -59,6 +60,7 @@ export const jointsModel: OrganModel = {
         "lumbar-intervertebral-discs",
         "sacrococcygeal-symphysis",
       ],
+      focus: true,
     },
     {
       name: "Shoulders",
@@ -86,6 +88,7 @@ export const jointsModel: OrganModel = {
         "coracohumeral-ligament",
         "transverse-humeral-ligament",
       ],
+      focus: true,
     },
     {
       name: "Pelvis and hips",
@@ -112,6 +115,7 @@ export const jointsModel: OrganModel = {
         "zona-orbicularis",
         "frenula-capsulae",
       ],
+      focus: true,
     },
     {
       name: "Knees",
@@ -139,6 +143,7 @@ export const jointsModel: OrganModel = {
         "anterior-ligament-of-fibular-head",
         "posterior-ligament-of-fibular-head",
       ],
+      focus: true,
     },
     {
       name: "Feet",
@@ -183,6 +188,7 @@ export const jointsModel: OrganModel = {
         "collateral-interphalangeal-ligaments-of-foot",
         "plantar-interphalangeal-ligaments",
       ],
+      focus: true,
     },
   ],
   structures: [

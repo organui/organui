@@ -10,8 +10,21 @@ export const teethModel: OrganModel = {
   name: "Teeth",
   src: "https://cdn.jsdelivr.net/gh/organui/teeth-3d@be35808c26263900b4b98c3c50b7126d66fad680/public/models/teeth.glb",
   bytes: 349528,
-  defaultView: "Anterior",
+  defaultView: "Dental arches",
+  translucentIds: ["right-maxilla", "left-maxilla", "mandible"],
   views: [
+    {
+      name: "Dental arches",
+      direction: [0.32, -0.12, 1],
+      structureIds: [
+        "upper-gum",
+        "lower-gum",
+        "upper-right-canine",
+        "upper-left-canine",
+        "lower-right-canine",
+        "lower-left-canine",
+      ],
+    },
     {
       name: "Anterior",
       direction: [0, 0, 1],

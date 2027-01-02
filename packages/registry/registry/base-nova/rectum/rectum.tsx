@@ -13,7 +13,7 @@ export const rectumModel: OrganModel = {
   defaultView: "Left lateral",
   translucentIds: ["sacrum"],
   views: [
-    { name: "Left lateral", direction: [1, 0.1, 0.15] },
+    { name: "Left lateral", direction: [1, 0.28, 0.42] },
     { name: "Anterior", direction: [0, 0.1, 1] },
     {
       name: "Inferior",
@@ -30,6 +30,7 @@ export const rectumModel: OrganModel = {
         "left-coccygeus",
         "right-coccygeus",
       ],
+      focus: true,
     },
     {
       name: "Sphincter and sling",
