@@ -496,10 +496,13 @@ export function createHeartbeatBody(
     body.add(group)
   }
 
-  // The vessels and heart carry the page, so they come first.
+  // The vessels and heart carry the page, so they come first. Nothing is drawn
+  // before then, which leaves a slow device free to load them.
+  let ready = false
   Promise.all([add("vessels"), add("heart")])
     .then(() => {
       if (abort.signal.aborted) return
+      ready = true
       onReady()
       return Promise.all([add("skeleton"), add("brain")])
     })
@@ -608,7 +611,7 @@ export function createHeartbeatBody(
     const passed = (now - last) / 1000
     const dt = Math.min(0.1, passed)
     last = now
-    if (!width) return
+    if (!width || !ready) return
     clock += dt
     // A very slow frame counts for several, so a struggling device recovers in
     // seconds. A long gap is only the tab coming back.
