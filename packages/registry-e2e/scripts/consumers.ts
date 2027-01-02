@@ -209,6 +209,7 @@ import { LungStudy } from "@/components/lung-study"
 import { OperatingRooms } from "@/components/operating-rooms"
 import { AnatomyQuiz } from "@/components/anatomy-quiz"
 import { MedicinesToday } from "@/components/medicines-today"
+import { TakeApart } from "@/components/take-apart"
 import { heartModel } from "@/components/heart"
 import { kidneysModel } from "@/components/kidneys"
 import { pancreasModel } from "@/components/pancreas"
@@ -222,6 +223,7 @@ export default function BlockHarness({path}:{path:string}){
  if(path==="/operating-rooms")return <OperatingRooms/>
  if(path==="/quiz")return <AnatomyQuiz/>
  if(path==="/medicines")return <MedicinesToday/>
+ if(path==="/take-apart")return <TakeApart/>
  if(path==="/workspace")return <AnatomyWorkspace model={heartModel}/>
  if(path==="/dashboard")return <main className="mx-auto w-full max-w-7xl p-4 md:p-6"><PatientDashboard patient={examplePatient}/></main>
  if(path==="/record")return <main className="mx-auto w-full max-w-7xl p-4 md:p-6"><PatientRecord record={examplePatientRecord}/></main>
@@ -270,6 +272,7 @@ const blocks = [
   "operating-rooms",
   "anatomy-quiz",
   "medicines-today",
+  "take-apart",
 ]
 const pages = [
   "explorer",
@@ -285,6 +288,7 @@ const pages = [
   "operating-rooms",
   "quiz",
   "medicines",
+  "take-apart",
 ]
 // Deliberately use distinct theme values to detect accidental theme overwrites.
 const css = `@import "tailwindcss";
@@ -498,7 +502,7 @@ try {
       await put(
         dir,
         "src/main.tsx",
-        'import React from "react";import {createRoot} from "react-dom/client";import Harness from "./harness";import OrganHarness from "./organ-harness";import MoleculeHarness from "./molecule-harness";import EcgHarness from "./ecg-harness";import GrowthHarness from "./growth-harness";import BodyMapHarness from "./body-map-harness";import DermatomeHarness from "./dermatome-harness";import BlockHarness from "./block-harness";import LabHarness from "./lab-harness";import MedicationHarness from "./medication-harness";import VitalsHarness from "./vitals-harness";import ImageHarness from "./image-harness";import "./globals.css";const path=location.pathname;createRoot(document.getElementById("root")!).render(path==="/organ"?<OrganHarness/>:path==="/ecg"?<EcgHarness/>:path==="/growth"?<GrowthHarness/>:path==="/body-map"?<BodyMapHarness/>:path==="/dermatome"?<DermatomeHarness/>:path==="/molecule"?<MoleculeHarness/>:path==="/lab"?<LabHarness/>:path==="/medication"?<MedicationHarness/>:path==="/vitals"?<VitalsHarness/>:path==="/image"?<ImageHarness/>:["/explorer","/workspace","/organs","/dashboard","/record","/heart-clinic","/ward","/lesson","/check-in","/study","/operating-rooms","/quiz","/medicines"].includes(path)?<BlockHarness path={path}/>:<Harness/>);'
+        'import React from "react";import {createRoot} from "react-dom/client";import Harness from "./harness";import OrganHarness from "./organ-harness";import MoleculeHarness from "./molecule-harness";import EcgHarness from "./ecg-harness";import GrowthHarness from "./growth-harness";import BodyMapHarness from "./body-map-harness";import DermatomeHarness from "./dermatome-harness";import BlockHarness from "./block-harness";import LabHarness from "./lab-harness";import MedicationHarness from "./medication-harness";import VitalsHarness from "./vitals-harness";import ImageHarness from "./image-harness";import "./globals.css";const path=location.pathname;createRoot(document.getElementById("root")!).render(path==="/organ"?<OrganHarness/>:path==="/ecg"?<EcgHarness/>:path==="/growth"?<GrowthHarness/>:path==="/body-map"?<BodyMapHarness/>:path==="/dermatome"?<DermatomeHarness/>:path==="/molecule"?<MoleculeHarness/>:path==="/lab"?<LabHarness/>:path==="/medication"?<MedicationHarness/>:path==="/vitals"?<VitalsHarness/>:path==="/image"?<ImageHarness/>:["/explorer","/workspace","/organs","/dashboard","/record","/heart-clinic","/ward","/lesson","/check-in","/study","/operating-rooms","/quiz","/medicines","/take-apart"].includes(path)?<BlockHarness path={path}/>:<Harness/>);'
       )
       await put(dir, "src/block-harness.tsx", source(blockHarness))
       await put(

@@ -75,6 +75,15 @@
       "@/components/patient-dashboard": [
         "./registry/base-nova/blocks/dashboard-01/components/patient-dashboard.tsx"
       ],
+      "@/components/take-apart": [
+        "./registry/base-nova/blocks/take-apart/components/take-apart.tsx"
+      ],
+      "@/components/body-pieces": [
+        "./registry/base-nova/blocks/take-apart/components/body-pieces.ts"
+      ],
+      "@/components/lay-out": [
+        "./registry/base-nova/blocks/take-apart/components/lay-out.ts"
+      ],
       "@/components/heart-clinic": [
         "./registry/base-nova/blocks/heart-clinic/components/heart-clinic.tsx"
       ],

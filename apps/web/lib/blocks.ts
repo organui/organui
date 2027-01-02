@@ -1,4 +1,4 @@
-import type { ComponentType } from "react"
+import { createElement, type ComponentType } from "react"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import Dashboard01 from "@workspace/registry/blocks/dashboard-01/page"
@@ -13,6 +13,7 @@ import SymptomCheckIn from "@workspace/registry/blocks/symptom-check-in/page"
 import LungStudy from "@workspace/registry/blocks/lung-study/page"
 import OperatingRooms from "@workspace/registry/blocks/operating-rooms/page"
 import AnatomyQuiz from "@workspace/registry/blocks/anatomy-quiz/page"
+import { TakeApart } from "@workspace/registry/blocks/take-apart/components/take-apart"
 import MedicinesToday from "@workspace/registry/blocks/medicines-today/page"
 
 // The page each block or template installs, rendered alone at /view/<name> for
@@ -32,6 +33,8 @@ export const blockPages: Record<string, ComponentType> = {
   "operating-rooms": OperatingRooms,
   "anatomy-quiz": AnatomyQuiz,
   "medicines-today": MedicinesToday,
+  // Shows the body model of the same commit, not the one that is live.
+  "take-apart": () => createElement(TakeApart, { src: "/models/body.glb" }),
 }
 
 // Source as shipped: the staged registry JSON the site serves under /r.

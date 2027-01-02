@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 import { brainModel } from "@workspace/registry/brain"
@@ -345,6 +346,33 @@ test("medicines-today asks about one dose at a time", async ({ page }) => {
     .click()
   await expect(heading).toHaveText("Did you take ramipril at 13:00?")
   await expectCleanPage(page)
+})
+
+test("take-apart lays every piece out to pick up", async ({ page }) => {
+  // The pieces carry their own names and shading, so this needs the real body.
+  await page.route("https://organui.com/models/body.glb", (route) =>
+    route.fulfill({
+      path: fileURLToPath(
+        new URL("../../../../apps/web/public/models/body.glb", import.meta.url)
+      ),
+      contentType: "model/gltf-binary",
+    })
+  )
+  await page.goto("/take-apart")
+  await expect(page.getByText("Scroll to begin. Drag to turn.")).toBeVisible()
+  const laid = page.getByRole("heading", { name: "One body, 616 pieces" })
+  await laid.evaluate((heading) =>
+    heading.closest("section")!.scrollIntoView({ block: "center" })
+  )
+  const pick = page.getByRole("button", { name: "Pick one for me" })
+  await pick.click()
+  const back = page.getByRole("button", { name: "Put it back" })
+  await expect(back).toBeFocused()
+  await expectCleanPage(page)
+  await page.keyboard.press("Escape")
+  await expect(pick).toBeFocused()
+  await page.getByRole("button", { name: "Take it apart again" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport()
 })
 
 async function expectCleanPage(page: Page) {
