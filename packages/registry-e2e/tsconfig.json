@@ -84,6 +84,12 @@
       "@/components/heart-clinic": [
         "../registry/registry/base-nova/blocks/heart-clinic/components/heart-clinic.tsx"
       ],
+      "@/components/one-heartbeat": [
+        "../registry/registry/base-nova/blocks/one-heartbeat/components/one-heartbeat.tsx"
+      ],
+      "@/components/heartbeat-body": [
+        "../registry/registry/base-nova/blocks/one-heartbeat/components/heartbeat-body.ts"
+      ],
       "@/components/ward-board": [
         "../registry/registry/base-nova/blocks/ward-board/components/ward-board.tsx"
       ],

@@ -13,6 +13,7 @@ import SymptomCheckIn from "@workspace/registry/blocks/symptom-check-in/page"
 import LungStudy from "@workspace/registry/blocks/lung-study/page"
 import OperatingRooms from "@workspace/registry/blocks/operating-rooms/page"
 import AnatomyQuiz from "@workspace/registry/blocks/anatomy-quiz/page"
+import OneHeartbeat from "@workspace/registry/blocks/one-heartbeat/page"
 import MedicinesToday from "@workspace/registry/blocks/medicines-today/page"
 
 // The page each block or template installs, rendered alone at /view/<name> for
@@ -32,6 +33,7 @@ export const blockPages: Record<string, ComponentType> = {
   "operating-rooms": OperatingRooms,
   "anatomy-quiz": AnatomyQuiz,
   "medicines-today": MedicinesToday,
+  "one-heartbeat": OneHeartbeat,
 }
 
 // Source as shipped: the staged registry JSON the site serves under /r.
