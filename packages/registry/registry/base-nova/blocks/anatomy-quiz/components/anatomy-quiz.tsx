@@ -21,6 +21,8 @@ export type QuizQuestion = {
   answer: string
   /** One sentence, shown once it is answered. */
   explanation: string
+  /** Structures taken away for this question, because they are in front. */
+  hiddenIds?: readonly string[]
 }
 
 export type Quiz = {
@@ -119,9 +121,32 @@ export const brainQuiz: Quiz = {
       answer: "Lateral ventricle",
       explanation:
         "It is a space filled with the fluid that cushions the brain.",
+      hiddenIds: [
+        "left-frontal",
+        "left-parietal",
+        "left-temporal",
+        "left-occipital",
+        "left-hippocampus",
+      ],
     },
   ],
 }
+
+// The page's own colours, in place of the theme's, in light and dark alike.
+const palette = {
+  "--background": "oklch(0.75 0.15 12)",
+  "--foreground": "oklch(0.19 0.06 275)",
+  "--muted": "oklch(0.82 0.1 12)",
+  "--muted-foreground": "oklch(0.34 0.09 330)",
+  "--primary": "oklch(0.19 0.06 275)",
+  "--primary-foreground": "oklch(0.98 0.01 12)",
+  "--border": "oklch(0.19 0.06 275 / 25%)",
+  "--ring": "oklch(0.19 0.06 275)",
+} as React.CSSProperties
+// The model is cast in plaster, with only the part in question in colour.
+const plaster = "#efe9df"
+const lit = "#2b3fe0"
+const missed = "#1b1a2e"
 
 /** A lit structure and four names, one question at a time. */
 export function AnatomyQuiz({
@@ -146,16 +171,30 @@ export function AnatomyQuiz({
     ({ answer }, index) => answers[index] === answer
   ).length
 
-  // The model names what it is pointed at, which would give the answer away.
-  const model = React.useMemo<OrganModel>(
-    () => ({
+  // The results colour every part that came up: lit if right, dark if missed.
+  // The model also names what it is pointed at, which would give answers away.
+  const model = React.useMemo<OrganModel>(() => {
+    const colors = new Map(
+      question || review
+        ? [[question?.structureId ?? review, lit]]
+        : questions.map(({ structureId, answer }, index) => [
+            structureId,
+            answers[index] === answer ? lit : missed,
+          ])
+    )
+    return {
       ...quiz.model,
       structures: quiz.model.structures.map((structure) => ({
         ...structure,
-        label: "What is it?",
+        label: question ? "What is it?" : structure.label,
+        color: colors.get(structure.id) ?? plaster,
       })),
-    }),
-    [quiz.model]
+    }
+  }, [quiz.model, questions, question, review, answers])
+  const shown =
+    question ?? questions.find(({ structureId }) => structureId === review)
+  const visibility = Object.fromEntries(
+    (shown?.hiddenIds ?? []).map((id) => [id, false])
   )
 
   // Answering puts focus on Next, so Enter carries on.
@@ -173,7 +212,8 @@ export function AnatomyQuiz({
 
   return (
     <main
-      className="flex min-h-svh flex-col"
+      style={palette}
+      className="flex min-h-svh flex-col bg-background text-foreground"
       onKeyDown={(event) => {
         const option = question?.options[Number(event.key) - 1]
         if (!option || given || event.ctrlKey || event.metaKey || event.altKey)
@@ -193,7 +233,7 @@ export function AnatomyQuiz({
           ref={viewer}
           model={model}
           defaultView={questions[0]?.view}
-          selectedId={question?.structureId ?? review}
+          visibility={visibility}
           controls={false}
           label={`${quiz.model.name}, in 3D`}
           className="absolute inset-0 h-full rounded-none border-0 bg-transparent [&>p[aria-hidden]]:hidden"

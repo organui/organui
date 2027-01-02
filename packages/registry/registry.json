@@ -2261,9 +2261,16 @@
       "name": "medicines-today",
       "type": "registry:block",
       "title": "Medicines today",
-      "description": "A patient answers for one medicine at a time: the dose that has passed first, then the next one, beside the rest of the day.",
+      "description": "A patient answers for one medicine at a time, beside the organ it helps, on a page that takes the colour of the sky at that hour. Models licensed CC BY 4.0 and CC BY-SA 2.1 JP.",
       "dependencies": ["cn@^0.5.0"],
-      "registryDependencies": ["button", "@organui/medication-schedule"],
+      "registryDependencies": [
+        "button",
+        "@organui/heart",
+        "@organui/liver",
+        "@organui/medication-schedule",
+        "@organui/organ-viewer",
+        "@organui/thyroid"
+      ],
       "files": [
         {
           "path": "registry/base-nova/blocks/medicines-today/page.tsx",
@@ -2276,7 +2283,7 @@
         }
       ],
       "categories": ["template", "patient"],
-      "docs": "Medicines today: https://organui.com/templates#medicines-today. The prescriptions are fictional; connect your own, and have a pharmacist review the wording before patients use it."
+      "docs": "Medicines today: https://organui.com/templates#medicines-today. The prescriptions are fictional; connect your own, and have a pharmacist review the wording before patients use it, and keep the organ viewer's model credit visible."
     },
     {
       "name": "chart-area-ed-arrivals",
