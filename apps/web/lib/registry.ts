@@ -215,7 +215,17 @@ export function installedPath(file: {
     : `components/${name}`
 }
 
-export const registryBlocks = catalog.items
+// Every template carries one of these categories. /templates lists the plurals
+// until the first template is added.
+export const templateKinds = [
+  { id: "landing", title: "Landing page", plural: "Landing pages" },
+  { id: "dashboard", title: "Dashboard", plural: "Dashboards" },
+  { id: "education", title: "Education", plural: "Education" },
+  { id: "patient", title: "Patient app", plural: "Patient apps" },
+]
+
+// Blocks and templates both install a page, previewed at /view/<name>.
+const catalogPages = catalog.items
   .filter(
     (item) =>
       item.type === "registry:block" && !item.categories?.includes("charts")
@@ -224,7 +234,9 @@ export const registryBlocks = catalog.items
     name: item.name,
     title: item.title ?? item.name,
     description: item.description,
-    href: `/blocks#${item.name}`,
+    template: Boolean(item.categories?.includes("template")),
+    // What a template is for, shown beside its title on /templates.
+    kind: templateKinds.find(({ id }) => item.categories?.includes(id))?.title,
     view: `/view/${item.name}`,
     // The height /blocks frames the block's page at on wide screens.
     frameHeight:
@@ -241,6 +253,16 @@ export const registryBlocks = catalog.items
       .filter((name) => name.startsWith("@organui/"))
       .map((name) => name.replace("@organui/", "")),
   }))
+
+export const registryBlocks = catalogPages
+  .filter(({ template }) => !template)
+  .map((item) => ({ ...item, href: `/blocks#${item.name}` }))
+
+// Whole pages, such as a landing page: blocks in the `template` category,
+// listed on /templates instead of /blocks.
+export const registryTemplates = catalogPages
+  .filter(({ template }) => template)
+  .map((item) => ({ ...item, href: `/templates#${item.name}` }))
 
 // The CLI fills {style} from components.json, so each project gets the
 // build for its library: Radix styles need this, Base UI styles work with or
@@ -404,6 +426,13 @@ export const conditionsPage: NavLink & { description: string } = {
     "Every condition by body system, each shown on the organ or tissue it affects.",
 }
 
+export const templatesPage: NavLink & { description: string } = {
+  title: "Templates",
+  href: "/templates",
+  description:
+    "Complete pages built with OrganUI, installed as source with the shadcn CLI.",
+}
+
 export const mainNav: NavLink[] = [
   { title: "Docs", href: "/docs" },
   { title: "Components", href: componentsIndex.href },
@@ -416,6 +445,7 @@ export const mainNav: NavLink[] = [
   // },
   // Blocks need additional work.
   // { title: "Blocks", href: "/blocks" },
+  { title: templatesPage.title, href: templatesPage.href },
   { title: "Create", href: "/create" },
 ].filter(({ href }) => !unlistedPages.has(href))
 

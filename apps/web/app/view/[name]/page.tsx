@@ -1,20 +1,22 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { blockPages } from "@/lib/blocks"
-import { registryBlocks } from "@/lib/registry"
+import { registryBlocks, registryTemplates } from "@/lib/registry"
 
 type Props = { params: Promise<{ name: string }> }
+
+const pages = [...registryBlocks, ...registryTemplates]
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return registryBlocks.map(({ name }) => ({ name }))
+  return pages.map(({ name }) => ({ name }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params
-  const block = registryBlocks.find((entry) => entry.name === name)
-  // Previews are framed by /blocks; the listing is the page to index.
+  const block = pages.find((entry) => entry.name === name)
+  // Previews open from /blocks and /templates; the listing is the page to index.
   return block
     ? {
         title: block.title,

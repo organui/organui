@@ -139,7 +139,7 @@ test("every item links its documentation after install", () => {
     const page = kind
       ? `${item.title}: https://organui.com/charts/${kind}#${item.name}`
       : item.type === "registry:block"
-        ? `${item.title}: https://organui.com/blocks#${item.name}`
+        ? `${item.title}: https://organui.com/${item.categories?.includes("template") ? "templates" : "blocks"}#${item.name}`
         : item.categories?.includes("utility")
           ? `${item.title} docs: https://organui.com/docs/utilities`
           : item.categories?.includes("helper")
@@ -258,6 +258,14 @@ for (const block of blocks) {
         ).toBe(true)
   })
 }
+
+// apps/web/lib/registry.ts names these on /templates.
+test("each template has one kind", () => {
+  const kinds = ["landing", "dashboard", "education", "patient"]
+  for (const { categories } of blocks)
+    if (categories?.includes("template"))
+      expect(categories.filter((name) => kinds.includes(name))).toHaveLength(1)
+})
 
 test("each chart has one chart type and installs one file", async () => {
   expect(charts.length).toBeGreaterThan(0)
