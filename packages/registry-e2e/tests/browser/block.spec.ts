@@ -7,7 +7,9 @@ import { intestinesModel } from "@workspace/registry/intestines"
 import { kidneysModel } from "@workspace/registry/kidneys"
 import { lungsModel } from "@workspace/registry/lungs"
 import { pancreasModel } from "@workspace/registry/pancreas"
+import { skeletonModel } from "@workspace/registry/skeleton"
 import { stomachModel } from "@workspace/registry/stomach"
+import { vesselsModel } from "@workspace/registry/vessels"
 import { fixtureGlb } from "../../scripts/fixture-glb.js"
 
 // Installed blocks: Next.js serves the pages the CLI installed, Vite a harness
@@ -25,7 +27,9 @@ test.beforeEach(async ({ page }) => {
     kidneysModel,
     lungsModel,
     pancreasModel,
+    skeletonModel,
     stomachModel,
+    vesselsModel,
   ])
     await page.route(model.src, (route) =>
       route.fulfill({
@@ -355,3 +359,35 @@ async function expectCleanPage(page: Page) {
   ).toBe(true)
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 }
+
+test("one-heartbeat beats at the pulse you tap", async ({ page }) => {
+  await page.goto("/heartbeat")
+  const status = page.getByRole("status")
+  await expect(status).toHaveText("Tap five times")
+  const tap = page.getByRole("button", { name: "Tap in time with your pulse" })
+  await tap.click({ position: { x: 20, y: 300 } })
+  await expect(status).toHaveText("4 more taps")
+  // Taps at exactly 75 a minute, however slowly the 3D draws here.
+  await page.evaluate(() => {
+    let now = performance.now() + 5000
+    performance.now = () => now
+    const button = document.querySelector<HTMLElement>(
+      '[aria-label="Tap in time with your pulse"]'
+    )
+    for (let i = 0; i < 5; i++) {
+      button?.click()
+      now += 800
+    }
+  })
+  await expect(status).toHaveText("75 beats a minute Scroll to follow one")
+  // Held still from here: drawing every frame in software starves the checks.
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expectCleanPage(page)
+  const last = page.getByRole("heading", { name: "since you got here" })
+  await last.scrollIntoViewIfNeeded()
+  await expect(
+    page.getByText("your heart will beat about 108,000 times today")
+  ).toBeVisible()
+  await page.getByRole("button", { name: "Tap again" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport()
+})

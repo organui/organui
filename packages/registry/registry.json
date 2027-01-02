@@ -2279,6 +2279,38 @@
       "docs": "Medicines today: https://organui.com/templates#medicines-today. The prescriptions are fictional; connect your own, and have a pharmacist review the wording before patients use it."
     },
     {
+      "name": "one-heartbeat",
+      "type": "registry:block",
+      "title": "One heartbeat",
+      "description": "Visitors tap along with their own pulse and a whole 3D body beats in time with them, then they follow one beat from the heart to the toes. Models licensed CC BY 4.0 and CC BY-SA 2.1 JP.",
+      "dependencies": ["three@^0.188.0"],
+      "devDependencies": ["@types/three@^0.188.0"],
+      "registryDependencies": [
+        "button",
+        "@organui/brain",
+        "@organui/heart",
+        "@organui/skeleton",
+        "@organui/vessels"
+      ],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/one-heartbeat/page.tsx",
+          "type": "registry:page",
+          "target": "app/heartbeat/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/one-heartbeat/components/one-heartbeat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/base-nova/blocks/one-heartbeat/components/heartbeat-body.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "education"],
+      "docs": "One heartbeat: https://organui.com/templates#one-heartbeat. The pulse is only what the visitor taps, so don't use it as a measurement, and keep the model credits at the foot of the page."
+    },
+    {
       "name": "chart-area-ed-arrivals",
       "type": "registry:block",
       "title": "ED arrivals area chart",
